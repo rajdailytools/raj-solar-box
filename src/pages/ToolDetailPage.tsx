@@ -19,6 +19,11 @@ import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SITE_URL, useSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';
+import {
+  Adsterra160x600,
+  Adsterra300x250,
+  AdsterraNativeBanner,
+} from '../components/ads';
 
 interface ToolDetailPageProps {
   isBookmarked: (slug: string) => boolean;
@@ -209,9 +214,11 @@ function ToolCalculatorView({
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
-      <div>
-        <Breadcrumbs
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_180px] xl:gap-8 xl:items-start">
+        <div className="min-w-0 space-y-10">
+          <div>
+            <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
             { label: 'Solar Tools', to: '/tools' },
@@ -637,8 +644,14 @@ function ToolCalculatorView({
         ))}
       </section>
 
+      {/* 300x250 Medium Rectangle Banner placed cleanly outside calculator form & controls */}
+      <Adsterra300x250 />
+
       {/* Tool FAQ Accordion */}
       <FaqAccordion items={tool.faqs} heading={`${tool.name} — FAQs`} />
+
+      {/* Native Banner before Related Solar Calculators */}
+      <AdsterraNativeBanner />
 
       {/* Related Solar Tools */}
       <section className="space-y-5 pt-2">
@@ -656,6 +669,13 @@ function ToolCalculatorView({
           ))}
         </div>
       </section>
+        </div>
+
+        {/* Desktop Right Sidebar — 160x600 Skyscraper Banner (outside calculator area) */}
+        <div className="hidden xl:block sticky top-24">
+          <Adsterra160x600 className="!flex" />
+        </div>
+      </div>
     </div>
   );
 }

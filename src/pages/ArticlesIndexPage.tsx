@@ -5,6 +5,7 @@ import { ARTICLE_CATEGORIES, SOLAR_ARTICLES } from '../data/articles';
 import { ArticleCategory } from '../types';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../utils/seo';
+import { Adsterra320x50, AdsterraNativeBanner } from '../components/ads';
 
 export function ArticlesIndexPage() {
   const [category, setCategory] = useState<ArticleCategory | 'All'>('All');
@@ -46,6 +47,8 @@ export function ArticlesIndexPage() {
           solar calculators—written for homeowners, students and small business owners.
         </p>
       </div>
+
+      <Adsterra320x50 className="mb-6" />
 
       {/* Filter Bar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
@@ -150,6 +153,10 @@ export function ArticlesIndexPage() {
           ))}
         </div>
       )}
+
+      <div className="mt-10">
+        <AdsterraNativeBanner />
+      </div>
     </div>
   );
 }

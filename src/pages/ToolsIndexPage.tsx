@@ -6,6 +6,7 @@ import { ToolCategory } from '../types';
 import { ToolCard } from '../components/ToolCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../utils/seo';
+import { Adsterra320x50, AdsterraNativeBanner } from '../components/ads';
 
 interface ToolsIndexPageProps {
   isBookmarked: (slug: string) => boolean;
@@ -81,6 +82,8 @@ export function ToolsIndexPage({ isBookmarked, onToggleBookmark }: ToolsIndexPag
         </p>
       </div>
 
+      <Adsterra320x50 className="mb-6" />
+
       {/* Search & Category Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
         <div className="relative flex-1 max-w-md">
@@ -154,6 +157,10 @@ export function ToolsIndexPage({ isBookmarked, onToggleBookmark }: ToolsIndexPag
           ))}
         </div>
       )}
+
+      <div className="mt-10">
+        <AdsterraNativeBanner />
+      </div>
     </div>
   );
 }

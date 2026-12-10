@@ -17,6 +17,7 @@ import {
 } from './pages/TrustPages';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useBookmarks, useTheme } from './utils/bookmarks';
+import { Adsterra320x50, AdsterraSocialBar } from './components/ads';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,8 +33,9 @@ function AppShell() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5FAF5] dark:bg-[#0B1710] text-[#172B20] dark:text-[#EFF7F1] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F5FAF5] dark:bg-[#0B1710] text-[#172B20] dark:text-[#EFF7F1] transition-colors duration-200">
       <ScrollToTop />
+      <AdsterraSocialBar />
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -80,6 +82,10 @@ function AppShell() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4">
+        <Adsterra320x50 />
+      </div>
 
       <Footer />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />

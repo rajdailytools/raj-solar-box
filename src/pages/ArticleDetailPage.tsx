@@ -7,6 +7,12 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SITE_URL, useSeo } from '../utils/seo';
 import { NotFoundPage } from './NotFoundPage';
+import {
+  Adsterra160x600,
+  Adsterra300x250,
+  Adsterra320x50,
+  AdsterraNativeBanner,
+} from '../components/ads';
 
 export function ArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -84,53 +90,59 @@ export function ArticleDetailPage() {
   }
 
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
-      <div>
-        <Breadcrumbs
-          items={[
-            { label: 'Home', to: '/' },
-            { label: 'Solar Articles', to: '/articles' },
-            { label: article.title },
-          ]}
-        />
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_180px] lg:gap-8 lg:items-start">
+        <article className="min-w-0 space-y-10">
+          <div>
+            <Breadcrumbs
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Solar Articles', to: '/articles' },
+                { label: article.title },
+              ]}
+            />
 
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#647568] dark:text-[#97B09F] mb-3">
-          <span className="font-semibold text-[#059669] dark:text-[#34D399]">
-            {article.category}
-          </span>
-          <span aria-hidden="true">&middot;</span>
-          <span>{article.readTime}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>Reviewed {article.reviewedDate}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span>By Raj Singh Sengar</span>
-        </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#647568] dark:text-[#97B09F] mb-3">
+              <span className="font-semibold text-[#059669] dark:text-[#34D399]">
+                {article.category}
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{article.readTime}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Reviewed {article.reviewedDate}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>By Raj Singh Sengar</span>
+            </div>
 
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight leading-tight mb-4 [text-wrap:balance]">
-          {article.title}
-        </h1>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight leading-tight mb-4 [text-wrap:balance]">
+              {article.title}
+            </h1>
 
-        <p className="text-base sm:text-lg text-[#647568] dark:text-[#97B09F] leading-relaxed mb-6">
-          {article.intro}
-        </p>
+            <p className="text-base sm:text-lg text-[#647568] dark:text-[#97B09F] leading-relaxed mb-6">
+              {article.intro}
+            </p>
 
-        <div className="rounded-2xl overflow-hidden border border-[#DCE9DE] dark:border-[#1E3A2A] aspect-[16/9] bg-[#14532D]/10">
-          <img
-            src={article.heroImage}
-            alt={article.heroAlt}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
+            <div className="rounded-2xl overflow-hidden border border-[#DCE9DE] dark:border-[#1E3A2A] aspect-[16/9] bg-[#14532D]/10">
+              <img
+                src={article.heroImage}
+                alt={article.heroAlt}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            </div>
 
-      {/* Article Body Sections */}
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-8 space-y-8">
-        {article.sections.map((section) => (
-          <section key={section.heading} className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
-              {section.heading}
-            </h2>
+            {/* Mobile-only 320x50 Banner below article intro */}
+            <Adsterra320x50 className="mt-6 mb-0" />
+          </div>
+
+          {/* Article Body Sections */}
+          <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-8 space-y-8">
+            {article.sections.map((section, sectionIndex) => (
+              <div key={section.heading} className="space-y-8">
+                <section className="space-y-4">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
+                    {section.heading}
+                  </h2>
 
             {section.paragraphs.map((para) => (
               <p
@@ -203,10 +215,14 @@ export function ArticleDetailPage() {
                     ))}
                   </tbody>
                 </table>
+                  </div>
+                )}
+                </section>
+
+                {/* 300x250 Medium Rectangle Banner after the first major article section */}
+                {sectionIndex === 0 && <Adsterra300x250 className="my-2" />}
               </div>
-            )}
-          </section>
-        ))}
+            ))}
 
         {/* Practical Example Box */}
         <section className="rounded-xl bg-[#F5FAF5] dark:bg-[#0F1F16] border border-[#DCE9DE] dark:border-[#1E3A2A] p-5 space-y-2.5">
@@ -248,6 +264,9 @@ export function ArticleDetailPage() {
         </section>
       )}
 
+      {/* Native Banner before FAQs and Related Articles */}
+      <AdsterraNativeBanner />
+
       {/* Article FAQs */}
       <FaqAccordion items={article.faqs} heading="Frequently Asked Questions" />
 
@@ -286,6 +305,13 @@ export function ArticleDetailPage() {
           ))}
         </div>
       </section>
-    </article>
+        </article>
+
+        {/* Desktop Right Sidebar — 160x600 Skyscraper Banner */}
+        <div className="hidden lg:block sticky top-24">
+          <Adsterra160x600 />
+        </div>
+      </div>
+    </div>
   );
 }

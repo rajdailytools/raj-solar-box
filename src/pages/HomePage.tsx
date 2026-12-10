@@ -16,6 +16,7 @@ import { ToolCategory } from '../types';
 import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SITE_URL, useSeo } from '../utils/seo';
+import { Adsterra300x250, Adsterra320x50, AdsterraNativeBanner } from '../components/ads';
 
 interface HomePageProps {
   isBookmarked: (slug: string) => boolean;
@@ -271,6 +272,11 @@ export function HomePage({ isBookmarked, onToggleBookmark, bookmarksCount }: Hom
         </div>
       </section>
 
+      {/* Mobile-only 320x50 Banner below Hero */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <Adsterra320x50 />
+      </div>
+
       {/* FEATURED SOLAR TOOLS (4 Core Calculators Requested) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -366,6 +372,11 @@ export function HomePage({ isBookmarked, onToggleBookmark, bookmarksCount }: Hom
         </div>
       </section>
 
+      {/* Native Banner between Tools Directory and Solar Knowledge Hub */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <AdsterraNativeBanner />
+      </div>
+
       {/* SOLAR KNOWLEDGE HUB (PREVIEW OF 30 SEO ARTICLES) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -430,6 +441,11 @@ export function HomePage({ isBookmarked, onToggleBookmark, bookmarksCount }: Hom
           ))}
         </div>
       </section>
+
+      {/* 300x250 Medium Rectangle Banner before Homepage FAQs */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <Adsterra300x250 />
+      </div>
 
       {/* HOMEPAGE FAQ ACCORDION */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
