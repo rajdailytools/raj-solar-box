@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajSolarBox – Solar Energy Calculators &amp; Tools</title>
+    <meta
+      name="description"
+      content="Free online solar energy calculators and tools to estimate solar system size, panel output, installation costs, battery backup, electricity savings and solar investment returns."
+    />
+    <link rel="canonical" href="https://rajsolarbox.online/" />
+    <meta name="theme-color" content="#14532D" />
+    <meta name="author" content="Raj Singh Sengar" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajSolarBox" />
+    <meta property="og:url" content="https://rajsolarbox.online/" />
+    <meta property="og:title" content="RajSolarBox – Solar Energy Calculators &amp; Tools" />
+    <meta
+      property="og:description"
+      content="Free online solar energy calculators and tools to estimate solar system size, panel output, installation costs, battery backup, electricity savings and solar investment returns."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajSolarBox – Solar Energy Calculators &amp; Tools" />
+    <meta
+      name="twitter:description"
+      content="Calculate solar panel requirements, system capacity, electricity generation, installation costs, battery backup and estimated savings with RajSolarBox."
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314532D'/%3E%3Ccircle cx='32' cy='23' r='8' fill='%23EAB308'/%3E%3Cpath d='M16 40h32l4 10H12l4-10z' fill='%23059669' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M26 40l-2 10M38 40l2 10M14 45h36' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E"
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajSolarBox",
+        "url": "https://rajsolarbox.online/",
+        "description": "Free online solar energy calculators and tools to estimate solar system size, panel output, installation costs, battery backup, electricity savings and solar investment returns.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RajToolBox Network",
+          "founder": {
+            "@type": "Person",
+            "name": "Raj Singh Sengar"
+          }
+        }
+      }
+    </script>
+
+    <!-- Prevent dark-mode flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rajsolarbox_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F5FAF5] text-[#172B20] dark:bg-[#0B1710] dark:text-[#EFF7F1] antialiased selection:bg-[#059669]/20 selection:text-[#14532D] dark:selection:bg-[#EAB308]/25 dark:selection:text-[#FEF08A]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

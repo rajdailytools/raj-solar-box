@@ -1,0 +1,6 @@
+{
+  "name": "RajSolarBox",
+  "description": "Free online solar energy calculators and tools to estimate solar system size, panel output, installation costs, battery backup, electricity savings and solar investment returns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
