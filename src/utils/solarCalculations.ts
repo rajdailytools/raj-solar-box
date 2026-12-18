@@ -10,8 +10,13 @@ export interface CalculationOutcome {
 const CURRENCY_SYMBOLS: Record<string, string> = {
   INR: '₹',
   USD: '$',
-  EUR: '€',
   GBP: '£',
+  CAD: 'CA$',
+  AUD: 'A$',
+  EUR: '€',
+  AED: 'AED ',
+  SGD: 'S$',
+  JPY: '¥',
 };
 
 function getSymbol(currency?: string): string {
@@ -28,16 +33,17 @@ function fmtNum(val: number, decimals = 2): string {
 
 function fmtCurrency(val: number, currency = 'INR', decimals = 0): string {
   const sym = getSymbol(currency);
+  const effectiveDecimals = currency === 'JPY' && decimals === 0 ? 0 : decimals;
   const abs = Math.abs(val);
   const formatted =
     currency === 'INR'
       ? abs.toLocaleString('en-IN', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals,
+          minimumFractionDigits: effectiveDecimals,
+          maximumFractionDigits: effectiveDecimals,
         })
       : abs.toLocaleString('en-US', {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals,
+          minimumFractionDigits: effectiveDecimals,
+          maximumFractionDigits: effectiveDecimals,
         });
   return `${val < 0 ? '-' : ''}${sym}${formatted}`;
 }
@@ -117,7 +123,7 @@ export function runSolarCalculation(
           breakdownRows: [
             { label: 'Target Daily Energy Need', value: `${fmtNum(dailyKwh.value, 2)} kWh/day` },
             { label: 'Peak Sun Hours Assumed', value: `${fmtNum(sunHours.value, 1)} hrs/day` },
-            { label: 'Overall System Efficiency (PR)', value: `${fmtNum(efficiency.value, 0)}%`, note: 'Includes inverter, wiring, dust & heat losses' },
+            { label: 'Overall System Efficiency (PR)', value: `${fmtNum(efficiency.value, 0)}%`, note: 'Includes inverter, wiring, dust & heat losses', barPct: efficiency.value },
             { label: 'Exact DC Capacity Needed', value: `${fmtNum(requiredKw, 2)} kW` },
             { label: 'Practical Array with Whole Panels', value: `${panelCount} × ${panelWatts.value} W = ${fmtNum(actualArrayKw, 2)} kW` },
           ],
@@ -164,8 +170,8 @@ export function runSolarCalculation(
           breakdownTitle: 'System Capacity Parameters (Estimate)',
           breakdownRows: [
             { label: 'Baseline Daily Consumption', value: `${fmtNum(dailyKwh, 2)} kWh/day` },
-            { label: 'Target Solar Offset', value: `${offset.value}% (${fmtNum(targetDailyKwh, 2)} kWh/day)` },
-            { label: 'Derating / System Losses', value: `${losses.value}% (Performance Ratio ${(effFactor * 100).toFixed(0)}%)` },
+            { label: 'Target Solar Offset', value: `${offset.value}% (${fmtNum(targetDailyKwh, 2)} kWh/day)`, barPct: Math.min(100, offset.value) },
+            { label: 'Derating / System Losses', value: `${losses.value}% (Performance Ratio ${(effFactor * 100).toFixed(0)}%)`, barPct: Math.round(effFactor * 100) },
             { label: 'Calculated DC System Capacity', value: `${fmtNum(systemKw, 2)} kW` },
             { label: 'Nearest 0.5 kW Standard Tier', value: `${fmtNum(recommendedTier, 1)} kW` },
           ],
@@ -290,10 +296,10 @@ export function runSolarCalculation(
           breakdownTitle: 'Generation Model Details (Estimate)',
           breakdownRows: [
             { label: 'Installed DC Capacity', value: `${fmtNum(capacityKw.value, 2)} kW` },
-            { label: 'Effective Performance Factor', value: `${fmtNum(performanceRatio * 100, 1)}%` },
+            { label: 'Effective Performance Factor', value: `${fmtNum(performanceRatio * 100, 1)}%`, barPct: Math.min(100, Math.round(performanceRatio * 100)) },
             { label: 'Specific Yield', value: `${fmtNum(yearlyKwh / capacityKw.value, 0)} kWh / kW / year` },
-            { label: 'Summer Peak Estimate (+15%)', value: `${fmtNum(dailyKwh * 1.15, 1)} kWh/day` },
-            { label: 'Monsoon / Winter Dip (-20%)', value: `${fmtNum(dailyKwh * 0.8, 1)} kWh/day` },
+            { label: 'Summer Peak Estimate (+15%)', value: `${fmtNum(dailyKwh * 1.15, 1)} kWh/day`, barPct: 100 },
+            { label: 'Overcast / Winter Dip (-20%)', value: `${fmtNum(dailyKwh * 0.8, 1)} kWh/day`, barPct: 70 },
           ],
           assumptions: [
             `Net efficiency combines ${losses.value}% system losses and ${orientation.value}% tilt/azimuth alignment.`,
@@ -311,9 +317,9 @@ export function runSolarCalculation(
       const watts = parseNum(values, 'panelWattage', 'Wattage per Panel', { min: 50, max: 1000 });
       if (watts.error) return { error: watts.error };
       const pricingMode = values.pricingMode || 'perWatt';
-      const unitPrice = parseNum(values, 'unitPrice', pricingMode === 'perWatt' ? 'Price per Watt' : 'Price per Panel', { min: 0.01, max: 1000000 });
+      const unitPrice = parseNum(values, 'unitPrice', pricingMode === 'perWatt' ? 'Price per Watt' : 'Price per Panel', { min: 0.01, max: 10000000 });
       if (unitPrice.error) return { error: unitPrice.error };
-      const taxRate = parseNum(values, 'taxRate', 'Tax / GST Rate', { min: 0, max: 40, allowZero: true });
+      const taxRate = parseNum(values, 'taxRate', 'Tax / GST / VAT Rate', { min: 0, max: 40, allowZero: true });
       if (taxRate.error) return { error: taxRate.error };
 
       const totalWatts = qty.value * watts.value;
@@ -332,16 +338,16 @@ export function runSolarCalculation(
           metrics: [
             { label: 'Total Array Capacity', value: `${fmtNum(totalKw, 2)} kW`, sublabel: `${totalWatts.toLocaleString()} W`, highlight: true },
             { label: 'Equipment Subtotal', value: fmtCurrency(subtotal, currency, 0), sublabel: 'Before taxes' },
-            { label: `Tax / GST (${taxRate.value}%)`, value: fmtCurrency(taxAmount, currency, 0), sublabel: 'User-entered rate' },
+            { label: `Tax / VAT (${taxRate.value}%)`, value: fmtCurrency(taxAmount, currency, 0), sublabel: 'User-entered rate' },
             { label: 'Effective Cost / Watt', value: `${fmtCurrency(effectivePerWatt, currency, 2)}/W`, sublabel: `${fmtCurrency(effectivePerPanel, currency, 0)}/panel` },
           ],
           breakdownTitle: 'Panel Equipment Cost Breakdown (Estimate)',
           breakdownRows: [
             { label: 'Panel Quantity & Rating', value: `${qty.value} × ${watts.value} W` },
             { label: 'Pricing Basis Entered', value: pricingMode === 'perWatt' ? `${fmtCurrency(unitPrice.value, currency, 2)} per Watt` : `${fmtCurrency(unitPrice.value, currency, 0)} per Panel` },
-            { label: 'Pre-Tax Panel Cost', value: fmtCurrency(subtotal, currency, 0) },
-            { label: 'Estimated Taxes', value: fmtCurrency(taxAmount, currency, 0) },
-            { label: 'Estimated Total Panel Cost', value: fmtCurrency(totalCost, currency, 0) },
+            { label: 'Pre-Tax Panel Cost', value: fmtCurrency(subtotal, currency, 0), barPct: Math.round((subtotal / totalCost) * 100) },
+            { label: 'Estimated Taxes', value: fmtCurrency(taxAmount, currency, 0), barPct: Math.round((taxAmount / totalCost) * 100) },
+            { label: 'Estimated Total Panel Cost', value: fmtCurrency(totalCost, currency, 0), barPct: 100 },
           ],
           assumptions: [
             'Covers photovoltaic modules only; does not include inverter, mounting structure, wiring, or installation labour.',
@@ -382,6 +388,7 @@ export function runSolarCalculation(
 
       const costPerKw = total / systemKw.value;
       const costPerWatt = costPerKw / 1000;
+      const pct = (v: number) => Math.round((v / total) * 100);
       const share = (v: number) => `${((v / total) * 100).toFixed(1)}% of total`;
 
       return {
@@ -397,16 +404,16 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Itemized Installation Cost Breakdown (Estimate)',
           breakdownRows: [
-            { label: 'Solar Panels', value: fmtCurrency(panelsCost.value, currency, 0), note: share(panelsCost.value) },
-            { label: 'Solar Inverter', value: fmtCurrency(inverterCost.value, currency, 0), note: share(inverterCost.value) },
-            { label: 'Mounting Structure', value: fmtCurrency(mountingCost.value, currency, 0), note: share(mountingCost.value) },
-            { label: 'Wiring, ACDB/DCDB & Earthing', value: fmtCurrency(wiringCost.value, currency, 0), note: share(wiringCost.value) },
-            { label: 'Installation Labour', value: fmtCurrency(labourCost.value, currency, 0), note: share(labourCost.value) },
-            { label: 'Permits, Metering & Misc', value: fmtCurrency(otherCost.value, currency, 0), note: share(otherCost.value) },
+            { label: 'Solar Panels', value: fmtCurrency(panelsCost.value, currency, 0), note: share(panelsCost.value), barPct: pct(panelsCost.value) },
+            { label: 'Solar Inverter', value: fmtCurrency(inverterCost.value, currency, 0), note: share(inverterCost.value), barPct: pct(inverterCost.value) },
+            { label: 'Mounting Structure', value: fmtCurrency(mountingCost.value, currency, 0), note: share(mountingCost.value), barPct: pct(mountingCost.value) },
+            { label: 'Wiring, ACDB/DCDB & Earthing', value: fmtCurrency(wiringCost.value, currency, 0), note: share(wiringCost.value), barPct: pct(wiringCost.value) },
+            { label: 'Installation Labour', value: fmtCurrency(labourCost.value, currency, 0), note: share(labourCost.value), barPct: pct(labourCost.value) },
+            { label: 'Permits, Metering & Misc', value: fmtCurrency(otherCost.value, currency, 0), note: share(otherCost.value), barPct: pct(otherCost.value) },
           ],
           assumptions: [
             'All line items reflect your locally entered supplier/installer quotes.',
-            'Does not assume any government subsidy or tax credit; verify current eligibility directly with local authorities before deducting incentives.',
+            'Does not assume any government subsidy or tax credit; verify current official scheme terms in your region before deducting incentives.',
           ],
         },
       };
@@ -445,6 +452,8 @@ export function runSolarCalculation(
         savings25Yr += yrSave;
       }
 
+      const billReductionPct = Math.min(100, Math.round((monthlySavings / currentMonthlyBill) * 100));
+
       return {
         result: {
           headlineLabel: 'Estimated Monthly Electricity Savings',
@@ -458,15 +467,27 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Monthly Energy & Savings Breakdown (Estimate)',
           breakdownRows: [
-            { label: 'Current Estimated Monthly Bill', value: fmtCurrency(currentMonthlyBill, currency, 0) },
-            { label: 'Solar Self-Consumed Energy', value: `${fmtNum(directUsedKwh, 0)} kWh (${fmtCurrency(monthlyDirectSavings, currency, 0)})` },
-            { label: 'Solar Exported to Grid', value: `${fmtNum(exportedKwh, 0)} kWh (${fmtCurrency(monthlyExportCredit, currency, 0)})` },
-            { label: 'Estimated Monthly Bill Reduction', value: `${((monthlySavings / currentMonthlyBill) * 100).toFixed(1)}%` },
+            { label: 'Current Estimated Monthly Bill', value: fmtCurrency(currentMonthlyBill, currency, 0), barPct: 100 },
+            {
+              label: 'Solar Self-Consumed Energy',
+              value: `${fmtNum(directUsedKwh, 0)} kWh (${fmtCurrency(monthlyDirectSavings, currency, 0)})`,
+              barPct: Math.min(100, Math.round((monthlyDirectSavings / currentMonthlyBill) * 100)),
+            },
+            {
+              label: 'Solar Exported to Grid',
+              value: `${fmtNum(exportedKwh, 0)} kWh (${fmtCurrency(monthlyExportCredit, currency, 0)})`,
+              barPct: Math.min(100, Math.round((monthlyExportCredit / currentMonthlyBill) * 100)),
+            },
+            {
+              label: 'Estimated Monthly Bill Reduction',
+              value: `${((monthlySavings / currentMonthlyBill) * 100).toFixed(1)}%`,
+              barPct: billReductionPct,
+            },
           ],
           assumptions: [
             'Fixed monthly utility connection/meter charges are not deducted and usually still apply even with solar.',
             'Multi-year projections include 0.5%/year panel degradation and your entered electricity tariff escalation rate.',
-            'Savings are estimates only and are not guaranteed; actual utility billing depends on your DISCOM net-metering policy.',
+            'Savings are estimates only and are not guaranteed; actual utility billing depends on your local net-metering policy.',
           ],
         },
       };
@@ -508,11 +529,11 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Investment Return Summary (Estimate)',
           breakdownRows: [
-            { label: 'Initial Net Capital Outlay', value: fmtCurrency(initialCost.value, currency, 0) },
+            { label: 'Initial Net Capital Outlay', value: fmtCurrency(initialCost.value, currency, 0), barPct: Math.min(100, Math.round((initialCost.value / totalSavings) * 100)) },
             { label: 'Year 1 Net Cash Benefit', value: fmtCurrency(annualSavings.value - annualMaint.value, currency, 0) },
-            { label: `Projected Gross Savings (${years.value} yrs)`, value: fmtCurrency(totalSavings, currency, 0) },
-            { label: `Projected Maintenance (${years.value} yrs)`, value: fmtCurrency(totalMaint, currency, 0) },
-            { label: 'Projected Net Financial Gain', value: fmtCurrency(netProfit, currency, 0) },
+            { label: `Projected Gross Savings (${years.value} yrs)`, value: fmtCurrency(totalSavings, currency, 0), barPct: 100 },
+            { label: `Projected Maintenance (${years.value} yrs)`, value: fmtCurrency(totalMaint, currency, 0), barPct: Math.min(100, Math.round((totalMaint / totalSavings) * 100)) },
+            { label: 'Projected Net Financial Gain', value: fmtCurrency(netProfit, currency, 0), barPct: Math.max(0, Math.min(100, Math.round((netProfit / totalSavings) * 100))) },
           ],
           assumptions: [
             'Applies 0.5%/year panel degradation, user-entered electricity rate escalation, and 3%/year maintenance inflation.',
@@ -575,7 +596,7 @@ export function runSolarCalculation(
             { label: 'Total Net System Cost', value: fmtCurrency(netCost.value, currency, 0) },
             { label: 'Year 1 Gross Solar Savings', value: fmtCurrency(annualSavings.value, currency, 0) },
             { label: 'Year 1 Maintenance Expense', value: fmtCurrency(annualMaint.value, currency, 0) },
-            { label: 'Year 1 Net Cash Recovery', value: fmtCurrency(year1Net, currency, 0) },
+            { label: 'Year 1 Net Cash Recovery', value: fmtCurrency(year1Net, currency, 0), barPct: Math.min(100, Math.round((year1Net / netCost.value) * 100)) },
             { label: 'Escalation-Adjusted Break-Even', value: recovered ? formatYearsAndMonths(adjustedPayback) : 'Beyond 40 years' },
           ],
           assumptions: [
@@ -617,10 +638,10 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Backup Storage Sizing (Estimate)',
           breakdownRows: [
-            { label: 'Connected Load × Hours', value: `${loadWatts.value} W × ${backupHours.value} h = ${fmtNum(netWh, 0)} Wh` },
-            { label: 'Inverter Efficiency Adjustment', value: `${invEff.value}% (${fmtNum(netWh / (invEff.value / 100), 0)} Wh DC draw)` },
-            { label: 'Depth of Discharge Limit', value: `${dod.value}% usable capacity` },
-            { label: 'Total Nominal Storage Needed', value: `${fmtNum(grossKwh, 2)} kWh (${fmtNum(requiredAh, 1)} Ah @ ${voltage.value}V)` },
+            { label: 'Connected Load × Hours', value: `${loadWatts.value} W × ${backupHours.value} h = ${fmtNum(netWh, 0)} Wh`, barPct: Math.round((netWh / grossWh) * 100) },
+            { label: 'Inverter Efficiency Adjustment', value: `${invEff.value}% (${fmtNum(netWh / (invEff.value / 100), 0)} Wh DC draw)`, barPct: invEff.value },
+            { label: 'Depth of Discharge Limit', value: `${dod.value}% usable capacity`, barPct: dod.value },
+            { label: 'Total Nominal Storage Needed', value: `${fmtNum(grossKwh, 2)} kWh (${fmtNum(requiredAh, 1)} Ah @ ${voltage.value}V)`, barPct: 100 },
           ],
           assumptions: [
             'Typical usable Depth of Discharge is 50% for Lead-Acid/Tubular batteries and 80%–90% for LiFePO4 lithium batteries.',
@@ -665,10 +686,10 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Battery Bank Engineering Breakdown (Estimate)',
           breakdownRows: [
-            { label: 'Total Usable Backup Target', value: `${fmtNum(usableWh / 1000, 2)} kWh` },
-            { label: 'Depth of Discharge (DoD)', value: `${dod.value}%` },
-            { label: 'Inverter & Cabling Efficiency', value: `${efficiency.value}%` },
-            { label: 'Required Nominal Capacity', value: `${fmtNum(requiredKwh, 2)} kWh (${Math.round(requiredWh).toLocaleString()} Wh)` },
+            { label: 'Total Usable Backup Target', value: `${fmtNum(usableWh / 1000, 2)} kWh`, barPct: Math.round((usableWh / requiredWh) * 100) },
+            { label: 'Depth of Discharge (DoD)', value: `${dod.value}%`, barPct: dod.value },
+            { label: 'Inverter & Cabling Efficiency', value: `${efficiency.value}%`, barPct: efficiency.value },
+            { label: 'Required Nominal Capacity', value: `${fmtNum(requiredKwh, 2)} kWh (${Math.round(requiredWh).toLocaleString()} Wh)`, barPct: 100 },
             { label: 'Required Bank Ah Rating', value: `${fmtNum(requiredAh, 1)} Ah at ${voltage.value}V` },
           ],
           assumptions: [
@@ -776,7 +797,6 @@ export function runSolarCalculation(
       const isNorthern = lat.value >= 0;
       const azimuth = absLat < 1 ? 'Flat / Slight 5°–10° tilt for rain runoff' : isNorthern ? 'True South (180°)' : 'True North (0°)';
 
-      // Standard rule-of-thumb empirical tilt formulas
       const fixedAnnualTilt = Math.max(10, Math.min(60, absLat < 25 ? absLat * 0.87 : absLat * 0.76 + 3.1));
       const summerTilt = Math.max(5, absLat - 15);
       const winterTilt = Math.min(65, absLat + 15);
@@ -809,7 +829,7 @@ export function runSolarCalculation(
             { label: 'Minimum Self-Cleaning Tilt', value: '10°–15° (helps rainwater wash dust off)' },
           ],
           assumptions: [
-            'Preliminary estimate based on latitude geometry only; optimum real-world tilt also depends on local seasonal cloud cover (e.g., monsoon patterns), shading obstacles, wind load, and roof pitch.',
+            'Preliminary estimate based on latitude geometry only; optimum real-world tilt also depends on local seasonal cloud cover, shading obstacles, wind load, and roof pitch.',
             'A minimum tilt of 10° is generally recommended even near the equator to enable rainwater runoff and prevent dust pooling.',
           ],
         },
@@ -828,23 +848,32 @@ export function runSolarCalculation(
 
       let dailyWh = 0;
       let peakWatts = 0;
-      const rows = list.map((item) => {
+      const itemShares: { label: string; itemDailyWh: number; note: string }[] = [];
+
+      list.forEach((item) => {
         const w = Math.max(0, Number(item.watts) || 0);
         const q = Math.max(0, Number(item.quantity) || 0);
         const h = Math.min(24, Math.max(0, Number(item.hoursPerDay) || 0));
         const itemDailyWh = w * q * h;
         dailyWh += itemDailyWh;
         peakWatts += w * q;
-        return {
+        itemShares.push({
           label: `${item.name || 'Appliance'} (${q} × ${w}W × ${h}h)`,
-          value: `${fmtNum(itemDailyWh / 1000, 2)} kWh/day`,
+          itemDailyWh,
           note: `${Math.round(itemDailyWh).toLocaleString()} Wh`,
-        };
+        });
       });
 
       if (dailyWh <= 0) {
         return { error: 'Please enter valid wattage, quantity, and hours (> 0) for at least one appliance.' };
       }
+
+      const rows = itemShares.map((row) => ({
+        label: row.label,
+        value: `${fmtNum(row.itemDailyWh / 1000, 2)} kWh/day`,
+        note: `${row.note} (${((row.itemDailyWh / dailyWh) * 100).toFixed(0)}%)`,
+        barPct: Math.round((row.itemDailyWh / dailyWh) * 100),
+      }));
 
       const dailyKwh = dailyWh / 1000;
       const monthlyKwh = dailyKwh * 30;
@@ -893,7 +922,7 @@ export function runSolarCalculation(
 
       let gridTotal = 0;
       let solarOngoingTotal = solarCost.value;
-      const milestones: { label: string; value: string; note: string }[] = [];
+      const rawMilestones: { label: string; grid: number; solar: number }[] = [];
 
       for (let y = 1; y <= years.value; y++) {
         const yrGrid = monthlyBill.value * 12 * Math.pow(1 + rateIncrease.value / 100, y - 1);
@@ -905,13 +934,20 @@ export function runSolarCalculation(
         solarOngoingTotal += yrRemainingGrid + yrMaint;
 
         if (y === 1 || y === 5 || y === 10 || y === 15 || y === years.value) {
-          milestones.push({
+          rawMilestones.push({
             label: `Year ${y} Cumulative`,
-            value: `Grid: ${fmtCurrency(gridTotal, currency, 0)} vs Solar: ${fmtCurrency(solarOngoingTotal, currency, 0)}`,
-            note: `Net diff: ${fmtCurrency(gridTotal - solarOngoingTotal, currency, 0)}`,
+            grid: gridTotal,
+            solar: solarOngoingTotal,
           });
         }
       }
+
+      const milestones = rawMilestones.map((m) => ({
+        label: m.label,
+        value: `Grid: ${fmtCurrency(m.grid, currency, 0)} vs Solar: ${fmtCurrency(m.solar, currency, 0)}`,
+        note: `Net diff: ${fmtCurrency(m.grid - m.solar, currency, 0)}`,
+        barPct: Math.min(100, Math.round((m.solar / Math.max(m.grid, m.solar, 1)) * 100)),
+      }));
 
       const netSavings = gridTotal - solarOngoingTotal;
       const pctSaved = (netSavings / gridTotal) * 100;
@@ -954,7 +990,6 @@ export function runSolarCalculation(
       const sysEff = parseNum(values, 'sysEff', 'Overall Off-Grid Efficiency', { min: 55, max: 90 });
       if (sysEff.error) return { error: sysEff.error };
 
-      // Off-grid requires accounting for battery round-trip + inverter efficiency
       const solarKw = dailyKwh.value / (sunHours.value * (sysEff.value / 100));
       const panelCount540 = Math.ceil((solarKw * 1000) / 540);
       const batteryKwh = (dailyKwh.value * autonomyDays.value) / ((dod.value / 100) * 0.88);
@@ -1013,6 +1048,7 @@ export function runSolarCalculation(
       const replacementsIn25Yr = Math.floor(24 / inverterCycle.value);
       const total25Yr = routineAnnual * 25 + replacementsIn25Yr * inverterReplaceCost.value;
       const perKwYear = totalEffectiveAnnual / systemKw.value;
+      const pct = (v: number) => (totalEffectiveAnnual > 0 ? Math.round((v / totalEffectiveAnnual) * 100) : 0);
 
       return {
         result: {
@@ -1027,11 +1063,11 @@ export function runSolarCalculation(
           ],
           breakdownTitle: 'Annual Solar Maintenance Breakdown (Estimate)',
           breakdownRows: [
-            { label: `Panel Cleaning (${cleaningsPerYear.value}×/year)`, value: fmtCurrency(annualCleaning, currency, 0) },
-            { label: 'Annual Professional Inspection / AMC', value: fmtCurrency(inspectionCost.value, currency, 0) },
-            { label: 'Minor Repairs & Hardware Reserve', value: fmtCurrency(repairReserve.value, currency, 0) },
-            { label: 'Amortized Inverter Replacement', value: fmtCurrency(amortizedInverter, currency, 0), note: `${fmtCurrency(inverterReplaceCost.value, currency, 0)} ÷ ${inverterCycle.value} yrs` },
-            { label: 'Effective Annual Total', value: fmtCurrency(totalEffectiveAnnual, currency, 0) },
+            { label: `Panel Cleaning (${cleaningsPerYear.value}×/year)`, value: fmtCurrency(annualCleaning, currency, 0), barPct: pct(annualCleaning) },
+            { label: 'Annual Professional Inspection / AMC', value: fmtCurrency(inspectionCost.value, currency, 0), barPct: pct(inspectionCost.value) },
+            { label: 'Minor Repairs & Hardware Reserve', value: fmtCurrency(repairReserve.value, currency, 0), barPct: pct(repairReserve.value) },
+            { label: 'Amortized Inverter Replacement', value: fmtCurrency(amortizedInverter, currency, 0), note: `${fmtCurrency(inverterReplaceCost.value, currency, 0)} ÷ ${inverterCycle.value} yrs`, barPct: pct(amortizedInverter) },
+            { label: 'Effective Annual Total', value: fmtCurrency(totalEffectiveAnnual, currency, 0), barPct: 100 },
           ],
           assumptions: [
             'Most residential string inverters last 8–12 years while Tier-1 solar panels carry 25-year performance warranties.',

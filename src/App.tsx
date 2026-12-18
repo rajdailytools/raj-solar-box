@@ -6,8 +6,8 @@ import { SearchModal } from './components/SearchModal';
 import { HomePage } from './pages/HomePage';
 import { ToolsIndexPage } from './pages/ToolsIndexPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { ArticlesIndexPage } from './pages/ArticlesIndexPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CountryPage } from './pages/CountryPage';
+import { CategoryPage } from './pages/CategoryPage';
 import {
   AboutPage,
   ContactPage,
@@ -16,24 +16,38 @@ import {
   TermsPage,
 } from './pages/TrustPages';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { useBookmarks, useTheme } from './utils/bookmarks';
+import { useBookmarks, useCountryPreference, useTheme } from './utils/bookmarks';
 import { Adsterra320x50, AdsterraSocialBar } from './components/ads';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
 function AppShell() {
   const { theme, toggleTheme } = useTheme();
   const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
+  const {
+    preferredCountry,
+    rememberCountry,
+    setPreferredCountry,
+    setRememberCountry,
+    selectAndRememberCountry,
+  } = useCountryPreference();
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F5FAF5] dark:bg-[#0B1710] text-[#172B20] dark:text-[#EFF7F1] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F5FAF5] dark:bg-[#0B1710] text-[#193326] dark:text-[#EFF7F1] transition-colors duration-200">
       <ScrollToTop />
       <AdsterraSocialBar />
       <Header
@@ -51,6 +65,10 @@ function AppShell() {
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
                 bookmarksCount={bookmarks.length}
+                preferredCountry={preferredCountry}
+                rememberCountry={rememberCountry}
+                onSelectCountry={setPreferredCountry}
+                onToggleRememberCountry={setRememberCountry}
               />
             }
           />
@@ -60,6 +78,7 @@ function AppShell() {
               <ToolsIndexPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
+                preferredCountry={preferredCountry}
               />
             }
           />
@@ -69,11 +88,31 @@ function AppShell() {
               <ToolDetailPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
+                preferredCountry={preferredCountry}
               />
             }
           />
-          <Route path="/articles" element={<ArticlesIndexPage />} />
-          <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+          <Route
+            path="/country/:slug"
+            element={
+              <CountryPage
+                isBookmarked={isBookmarked}
+                onToggleBookmark={toggleBookmark}
+                preferredCountry={preferredCountry}
+                onSelectAndRememberCountry={selectAndRememberCountry}
+              />
+            }
+          />
+          <Route
+            path="/category/:slug"
+            element={
+              <CategoryPage
+                isBookmarked={isBookmarked}
+                onToggleBookmark={toggleBookmark}
+                preferredCountry={preferredCountry}
+              />
+            }
+          />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

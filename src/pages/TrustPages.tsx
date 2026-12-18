@@ -49,27 +49,38 @@ export function AboutPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight mb-3">
             Power Your Future. Calculate Smarter.
           </h1>
-          <p className="text-base text-[#647568] dark:text-[#97B09F] leading-relaxed">
-            RajSolarBox (rajsolarbox.online) is a dedicated renewable energy calculator and solar
-            education portal within the RajToolBox Network, created and founded by Raj Singh Sengar.
+          <p className="text-base text-[#64756E] dark:text-[#97B09F] leading-relaxed">
+            RajSolarBox (rajsolarbox.online) is a dedicated international solar energy calculators
+            and planning tools portal within the RajToolBox Network, created and founded by Raj Singh
+            Sengar.
           </p>
         </div>
 
         <OwnershipCard />
 
-        <div className="space-y-4 text-[15px] text-[#172B20]/85 dark:text-[#DCE9DE] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">Our Mission</h2>
+        <div className="space-y-4 text-[15px] text-[#193326]/85 dark:text-[#DCE8D8] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#193326] dark:text-[#EFF7F1]">Our Mission</h2>
           <p>
-            Switching to rooftop solar involves real technical and financial decisions—how many kW
-            to install, how many panels fit your roof, what battery capacity covers power cuts, and
-            whether a quotation makes financial sense. Too often, homeowners are given opaque sales
-            projections without seeing the underlying formulas.
+            Switching to rooftop or off-grid solar involves real technical and financial decisions
+            — how many kW to install, how many panels fit your roof, what battery capacity covers
+            outages, and whether a quotation makes financial sense. Too often, homeowners are given
+            opaque sales projections without seeing the underlying formulas.
           </p>
           <p>
-            RajSolarBox solves that problem with 18 fast, client-side solar calculators and 30
-            plain-language solar guides. Every calculator displays its exact mathematical formula,
+            RajSolarBox.online focuses exclusively on 18 fast, client-side solar calculators across
+            10 countries and 9 currencies. Every calculator displays its exact mathematical formula,
             lets you enter your own local electricity tariffs and supplier prices, and clearly
-            explains real-world efficiency losses.
+            explains real-world efficiency losses. Detailed solar guides and tutorials are hosted
+            separately on our companion guide platform{' '}
+            <a
+              href="https://rajsolarbox.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#14532D] dark:text-[#34D399] underline underline-offset-4"
+            >
+              RajSolarBox.info
+            </a>
+            .
           </p>
 
           <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1] pt-2">
@@ -239,7 +250,7 @@ export function ContactPage() {
               >
                 <option>Tool Feedback</option>
                 <option>Suggest a New Solar Calculator</option>
-                <option>Report a Formula or Article Correction</option>
+                <option>Report a Formula or Calculation Correction</option>
                 <option>General Inquiry</option>
               </select>
             </div>
@@ -330,9 +341,10 @@ export function PrivacyPolicyPage() {
             4. Third-Party Links &amp; Updates
           </h2>
           <p>
-            Our guides may reference official government portals or external technical references.
-            We are not responsible for the privacy practices of external websites. Any updates to
-            this Privacy Policy will be posted directly on this page.
+            Our calculators may link to our companion educational portal RajSolarBox.info or
+            external technical references. We are not responsible for the privacy practices of
+            external websites. Any updates to this Privacy Policy will be posted directly on this
+            page.
           </p>
         </div>
       </div>
@@ -371,19 +383,19 @@ export function TermsPage() {
             2. Informational &amp; Estimation Use Only
           </h2>
           <p>
-            All calculators, formulas, tables and articles on RajSolarBox are provided free of
-            charge for preliminary planning and educational use. They do not constitute certified
-            electrical engineering design, financial advice or legal/subsidy verification.
+            All calculators, formulas, tables and estimates on RajSolarBox are provided free of
+            charge for preliminary planning use. They do not constitute certified electrical
+            engineering design, financial advice or legal/subsidy verification.
           </p>
 
           <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
             3. Intellectual Property
           </h2>
           <p>
-            All original articles, branding, design assets and tool implementations on RajSolarBox
-            belong to RajSolarBox and the RajToolBox Network. You may use calculator outputs for
-            personal or business planning, but you may not scrape, clone or republish our content
-            without prior written permission.
+            All original tools, branding, design assets and calculator implementations on
+            RajSolarBox belong to RajSolarBox and the RajToolBox Network. You may use calculator
+            outputs for personal or business planning, but you may not scrape, clone or republish
+            our tools without prior written permission.
           </p>
 
           <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">

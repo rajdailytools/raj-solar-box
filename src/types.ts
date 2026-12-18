@@ -1,17 +1,66 @@
-export type ToolCategory =
-  | 'Sizing'
-  | 'Generation'
-  | 'Cost & ROI'
-  | 'Battery & Off-Grid'
-  | 'Technical';
+export type CountryCode =
+  | 'india'
+  | 'usa'
+  | 'uk'
+  | 'canada'
+  | 'australia'
+  | 'germany'
+  | 'france'
+  | 'uae'
+  | 'singapore'
+  | 'japan';
 
-export type ArticleCategory =
-  | 'Solar Basics'
-  | 'Sizing & Output'
-  | 'Costs & ROI'
-  | 'Batteries & Inverters'
-  | 'Installation & Maintenance'
-  | 'Solar in India';
+export type CurrencyCode =
+  | 'INR'
+  | 'USD'
+  | 'GBP'
+  | 'CAD'
+  | 'AUD'
+  | 'EUR'
+  | 'AED'
+  | 'SGD'
+  | 'JPY';
+
+export type ToolCategory =
+  | 'Solar Panel Calculators'
+  | 'Solar System Sizing'
+  | 'Solar Battery Tools'
+  | 'Solar Inverter Tools'
+  | 'Solar Installation Costs'
+  | 'Solar Savings'
+  | 'Solar ROI'
+  | 'Electricity Consumption'
+  | 'Off-Grid Solar'
+  | 'Solar Maintenance';
+
+export type ToolSectionGroup =
+  | 'sizing'
+  | 'cost'
+  | 'battery'
+  | 'planning';
+
+export type ToolType = 'Calculator' | 'Converter' | 'Planner' | 'Estimator';
+
+export type PublishStatus = 'published' | 'draft';
+
+export type SortOption = 'relevant' | 'recent' | 'alphabetical';
+
+export interface CountryProfile {
+  code: CountryCode;
+  slug: string;
+  name: string;
+  shortName: string;
+  flag: string;
+  currency: CurrencyCode;
+  currencySymbol: string;
+  gridVoltage: string;
+  gridFrequency: string;
+  unitSystem: string;
+  typicalSunHoursHint: string;
+  overview: string;
+  planningNotes: string[];
+  featuredSlugs: string[];
+}
 
 export interface FaqItem {
   question: string;
@@ -43,6 +92,7 @@ export interface CalculationTableRow {
   label: string;
   value: string;
   note?: string;
+  barPct?: number;
 }
 
 export interface CalculationResult {
@@ -61,13 +111,25 @@ export interface SolarToolDefinition {
   name: string;
   shortName: string;
   category: ToolCategory;
+  sectionGroup: ToolSectionGroup;
   categoryBadge: string;
+  toolType: ToolType;
+  systemTypes: string[];
+  energyUnits: string[];
+  keywords: string[];
+  countries: CountryCode[];
   icon: string;
   featured?: boolean;
+  popular?: boolean;
+  recentlyAdded?: boolean;
+  status: PublishStatus;
   description: string;
   metaTitle: string;
   metaDescription: string;
+  canonicalPath: string;
+  infoGuideUrl?: string;
   inputs: ToolInputField[];
+  howToUse: string[];
   formulaTitle: string;
   formulaEquation: string;
   formulaVariables: { symbol: string; meaning: string }[];
@@ -76,45 +138,10 @@ export interface SolarToolDefinition {
   exampleSteps: string[];
   exampleOutcome: string;
   resultExplanation: string[];
+  safetyNotes: string[];
   faqs: FaqItem[];
   relatedSlugs: string[];
   isApplianceBuilder?: boolean;
-}
-
-export interface ArticleSection {
-  heading: string;
-  paragraphs: string[];
-  subheadings?: {
-    title: string;
-    paragraphs: string[];
-  }[];
-  bullets?: string[];
-  table?: {
-    headers: string[];
-    rows: string[][];
-  };
-}
-
-export interface SolarArticle {
-  id: number;
-  slug: string;
-  title: string;
-  category: ArticleCategory;
-  metaTitle: string;
-  metaDescription: string;
-  excerpt: string;
-  readTime: string;
-  reviewedDate: string;
-  heroImage: string;
-  heroAlt: string;
-  intro: string;
-  sections: ArticleSection[];
-  practicalExample: {
-    title: string;
-    details: string[];
-  };
-  relatedToolSlugs: string[];
-  faqs: FaqItem[];
 }
 
 export interface ApplianceRow {

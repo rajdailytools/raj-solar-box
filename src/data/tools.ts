@@ -1,19 +1,119 @@
-import { SolarToolDefinition, ToolCategory } from '../types';
+import { CountryCode, SolarToolDefinition, ToolCategory } from '../types';
 
-export const TOOL_CATEGORIES: { id: ToolCategory | 'All'; label: string }[] = [
-  { id: 'All', label: 'All Solar Tools' },
-  { id: 'Sizing', label: 'Sizing' },
-  { id: 'Generation', label: 'Generation' },
-  { id: 'Cost & ROI', label: 'Cost & ROI' },
-  { id: 'Battery & Off-Grid', label: 'Battery & Off-Grid' },
-  { id: 'Technical', label: 'Technical' },
+export interface CategoryMetadata {
+  id: ToolCategory;
+  slug: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const TOOL_CATEGORIES: CategoryMetadata[] = [
+  {
+    id: 'Solar Panel Calculators',
+    slug: 'solar-panel-calculators',
+    label: 'Solar Panel Calculators',
+    shortLabel: 'Solar Panels',
+    description:
+      'Estimate required solar panel counts, module wattage from electrical specs or dimensions, and optimal tilt angles.',
+  },
+  {
+    id: 'Solar System Sizing',
+    slug: 'solar-system-sizing',
+    label: 'Solar System Sizing',
+    shortLabel: 'System Sizing',
+    description:
+      'Calculate overall solar PV system capacity in kW and forecast daily, monthly, annual and 25-year kWh generation.',
+  },
+  {
+    id: 'Solar Battery Tools',
+    slug: 'solar-battery-tools',
+    label: 'Solar Battery Tools',
+    shortLabel: 'Battery Tools',
+    description:
+      'Size lithium or lead-acid battery banks in kWh and Amp-Hours for power outage backup and multi-day autonomy.',
+  },
+  {
+    id: 'Solar Inverter Tools',
+    slug: 'solar-inverter-tools',
+    label: 'Solar Inverter Tools',
+    shortLabel: 'Inverter Tools',
+    description:
+      'Determine inverter kVA/Watt ratings for running and surge loads plus MPPT or PWM charge controller amperage.',
+  },
+  {
+    id: 'Solar Installation Costs',
+    slug: 'solar-installation-costs',
+    label: 'Solar Installation Costs',
+    shortLabel: 'Installation Costs',
+    description:
+      'Estimate solar panel hardware pricing and line-by-line turnkey solar installation budgets in 9 international currencies.',
+  },
+  {
+    id: 'Solar Savings',
+    slug: 'solar-savings',
+    label: 'Solar Savings',
+    shortLabel: 'Solar Savings',
+    description:
+      'Project monthly and multi-decade electricity bill reductions and compare grid-only vs solar ownership costs.',
+  },
+  {
+    id: 'Solar ROI',
+    slug: 'solar-roi',
+    label: 'Solar ROI',
+    shortLabel: 'Solar ROI',
+    description:
+      'Analyze cumulative return on investment (ROI) percentage and simple vs tariff-adjusted break-even payback timelines.',
+  },
+  {
+    id: 'Electricity Consumption',
+    slug: 'electricity-consumption',
+    label: 'Electricity Consumption',
+    shortLabel: 'Electricity Usage',
+    description:
+      'Audit household or office appliances to calculate daily, monthly and yearly kWh consumption and baseline energy bills.',
+  },
+  {
+    id: 'Off-Grid Solar',
+    slug: 'off-grid-solar',
+    label: 'Off-Grid Solar',
+    shortLabel: 'Off-Grid Solar',
+    description:
+      'Design complete standalone off-grid solar blueprints pairing PV arrays, battery banks, inverters and MPPT controllers.',
+  },
+  {
+    id: 'Solar Maintenance',
+    slug: 'solar-maintenance',
+    label: 'Solar Maintenance',
+    shortLabel: 'Maintenance',
+    description:
+      'Plan annual panel cleaning, inspection fees, minor repairs and mid-life inverter replacement reserves.',
+  },
 ];
 
-const CURRENCY_OPTIONS = [
-  { label: 'INR (₹)', value: 'INR' },
-  { label: 'USD ($)', value: 'USD' },
-  { label: 'EUR (€)', value: 'EUR' },
-  { label: 'GBP (£)', value: 'GBP' },
+export const ALL_COUNTRIES: CountryCode[] = [
+  'india',
+  'usa',
+  'uk',
+  'canada',
+  'australia',
+  'germany',
+  'france',
+  'uae',
+  'singapore',
+  'japan',
+];
+
+export const CURRENCY_OPTIONS = [
+  { label: 'INR (₹) — India', value: 'INR' },
+  { label: 'USD ($) — United States', value: 'USD' },
+  { label: 'GBP (£) — United Kingdom', value: 'GBP' },
+  { label: 'CAD (CA$) — Canada', value: 'CAD' },
+  { label: 'AUD (A$) — Australia', value: 'AUD' },
+  { label: 'EUR (€) — Germany / France', value: 'EUR' },
+  { label: 'AED — United Arab Emirates', value: 'AED' },
+  { label: 'SGD (S$) — Singapore', value: 'SGD' },
+  { label: 'JPY (¥) — Japan', value: 'JPY' },
 ];
 
 export const SOLAR_TOOLS: SolarToolDefinition[] = [
@@ -22,15 +122,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-size-calculator',
     name: 'Solar Panel Size Calculator',
     shortName: 'Panel Size',
-    category: 'Sizing',
-    categoryBadge: 'SIZING',
+    category: 'Solar Panel Calculators',
+    sectionGroup: 'sizing',
+    categoryBadge: 'PANELS',
+    toolType: 'Calculator',
+    systemTypes: ['On-Grid', 'Hybrid', 'Off-Grid', 'Rooftop'],
+    energyUnits: ['kW', 'W', 'kWh', 'sq ft', 'sq m'],
+    keywords: ['panel count', 'how many solar panels', 'roof area', '540w', '400w'],
+    countries: ALL_COUNTRIES,
     icon: 'Grid2x2',
     featured: true,
+    popular: true,
+    status: 'published',
     description:
       'Calculate the estimated solar panel capacity and panel count required using your daily electricity consumption, sunlight hours and system efficiency.',
     metaTitle: 'Solar Panel Size Calculator – Estimate Panels Needed | RajSolarBox',
     metaDescription:
       'Free online Solar Panel Size Calculator to estimate required solar panel wattage, number of panels and roof area based on daily kWh usage and sunlight hours.',
+    canonicalPath: '/tools/solar-panel-size-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'dailyKwh',
@@ -52,7 +162,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 1,
         max: 12,
         step: 0.1,
-        helperText: 'Typically 4.5–5.5 hrs across most of India; 3.5–5.5 hrs globally.',
+        helperText: 'Typically 4.5–5.5 hrs across sunny regions; 2.8–4.5 hrs in temperate zones.',
       },
       {
         key: 'efficiency',
@@ -76,6 +186,12 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 5,
         helperText: 'Common modern rooftop modules range from 400W to 580W.',
       },
+    ],
+    howToUse: [
+      'Enter your average daily electricity consumption in kWh (divide your monthly bill kWh by 30).',
+      'Input your local annual average Peak Sun Hours and realistic overall system efficiency (75%–82%).',
+      'Select or type the rated wattage of the solar panels you plan to install (e.g., 400W, 540W, or 580W).',
+      'Click Calculate Estimate to review required kW capacity, whole panel count, and approximate shade-free roof space.',
     ],
     formulaTitle: 'Solar Panel Capacity & Count Formula',
     formulaEquation:
@@ -104,11 +220,16 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Because solar modules are sold in fixed wattage ratings, the panel count is rounded up to the next whole number so your system meets or slightly exceeds your daily target.',
       'Always verify shade-free roof area and structural orientation with a certified installer before purchasing panels.',
     ],
+    safetyNotes: [
+      'Confirm roof structural load capacity and wind-uplift anchoring before mounting panels on older roofs.',
+      'Keep clear walkways around panel rows for safe cleaning, inspection, and emergency access.',
+      'Electrical string voltage and DC isolation must comply with local building and utility codes.',
+    ],
     faqs: [
       {
         question: 'What are Peak Sun Hours and how do they differ from daylight hours?',
         answer:
-          'Peak Sun Hours measure how many hours of full 1,000 W/m² sunlight intensity your location receives in an average day. Even if daylight lasts 12 hours, peak sun hours typically average between 4 and 6 hours because morning and late-afternoon sun is weaker.',
+          'Peak Sun Hours measure how many hours of full 1,000 W/m² sunlight intensity your location receives in an average day. Even if daylight lasts 12 hours, peak sun hours typically average between 3 and 6 hours because morning and late-afternoon sun is weaker.',
       },
       {
         question: 'Why do we include a 75%–82% system efficiency factor?',
@@ -133,15 +254,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-system-size-calculator',
     name: 'Solar System Size Calculator',
     shortName: 'System Size',
-    category: 'Sizing',
+    category: 'Solar System Sizing',
+    sectionGroup: 'sizing',
     categoryBadge: 'SIZING',
+    toolType: 'Calculator',
+    systemTypes: ['On-Grid', 'Hybrid', 'Residential', 'Commercial'],
+    energyUnits: ['kW', 'kWh'],
+    keywords: ['kw size', 'solar plant capacity', 'monthly bill kwh', 'rooftop sizing'],
+    countries: ALL_COUNTRIES,
     icon: 'Sun',
     featured: true,
+    popular: true,
+    status: 'published',
     description:
       'Estimate the required solar system capacity in kW using your monthly or daily electricity consumption, peak sun hours and target solar offset.',
     metaTitle: 'Solar System Size Calculator (kW) – Free Estimator | RajSolarBox',
     metaDescription:
       'Estimate how many kW of solar power your home or business needs using monthly kWh bills, local peak sun hours and system loss assumptions.',
+    canonicalPath: '/tools/solar-system-size-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'period',
@@ -173,7 +304,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 1,
         max: 12,
         step: 0.1,
-        helperText: 'Sunny regions: 5.0–5.8 hrs | Moderate: 4.0–4.9 hrs | Cloudy: 3.0–3.9 hrs.',
+        helperText: 'Sunny regions: 5.0–5.8 hrs | Moderate: 4.0–4.9 hrs | Cloudy: 2.8–3.9 hrs.',
       },
       {
         key: 'losses',
@@ -197,6 +328,12 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 5,
         helperText: 'Enter 100% to offset full consumption, or lower if roof space is limited.',
       },
+    ],
+    howToUse: [
+      'Choose whether you want to enter monthly electricity consumption (e.g., from your utility bill) or daily kWh.',
+      'Enter your location’s average Peak Sun Hours and standard rooftop loss percentage (typically 20%).',
+      'Set your target offset percentage (100% aims to cover full electricity usage).',
+      'Review the calculated kW capacity and nearest practical 0.5 kW standard tier.',
     ],
     formulaTitle: 'Solar System Capacity (kW) Formula',
     formulaEquation:
@@ -224,6 +361,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'The calculated kW value is the estimated DC solar array capacity needed to match your target offset on an annualized average.',
       'Remember that utility rules in many regions limit grid-tied solar capacity to your sanctioned electrical load; check your electricity bill for your sanctioned kW.',
       'If you plan to add an electric vehicle or air conditioner soon, consider factoring that expected usage into your consumption input.',
+    ],
+    safetyNotes: [
+      'Verify utility interconnection limits and sanctioned load caps before finalizing system capacity.',
+      'Grid-tied installations require certified anti-islanding inverters, AC/DC surge protection, and proper earthing.',
     ],
     faqs: [
       {
@@ -254,14 +395,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-wattage-calculator',
     name: 'Solar Panel Wattage Calculator',
     shortName: 'Panel Wattage',
-    category: 'Technical',
-    categoryBadge: 'TECHNICAL',
+    category: 'Solar Panel Calculators',
+    sectionGroup: 'sizing',
+    categoryBadge: 'PANELS',
+    toolType: 'Converter',
+    systemTypes: ['PV Module', 'DC Array', 'Rooftop'],
+    energyUnits: ['W', 'kW', 'V', 'A', 'm²', 'sq ft'],
+    keywords: ['vmp imp', 'watts to kw', 'panel dimensions', 'stc vs ptc'],
+    countries: ALL_COUNTRIES,
     icon: 'Zap',
+    status: 'published',
     description:
-      'Calculate solar panel power output using voltage (Vmp) and current (Imp), or estimate rated wattage from panel physical dimensions and efficiency.',
+      'Convert voltage (Vmp) and current (Imp) or panel dimensions and efficiency into rated solar panel wattage (W) and total array capacity (kW).',
     metaTitle: 'Solar Panel Wattage Calculator (Vmp × Imp & Area) | RajSolarBox',
     metaDescription:
       'Compute single solar panel wattage and total array kW from Vmp & Imp specifications or panel surface area and module efficiency.',
+    canonicalPath: '/tools/solar-panel-wattage-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'mode',
@@ -339,6 +489,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 1,
       },
     ],
+    howToUse: [
+      'Select whether to calculate from electrical label values (Vmp × Imp) or physical panel dimensions and efficiency.',
+      'Enter the specifications from your panel datasheet along with the total panel count.',
+      'Click Calculate Estimate to see both STC laboratory rating and estimated real-world PTC output.',
+    ],
     formulaTitle: 'Solar Panel Power Formulas',
     formulaEquation:
       'Electrical Method:  P (W) = Vmp (V) × Imp (A)\nDimension Method:  P (W) = Length (m) × Width (m) × 1,000 W/m² × Efficiency',
@@ -359,6 +514,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'STC (Standard Test Conditions) wattage tells you the peak laboratory power rating printed on a manufacturer datasheet.',
       'We also display an estimated PTC (real-world field) output at ~87% of STC because rooftop panels run hotter than 25°C in direct sunlight.',
+    ],
+    safetyNotes: [
+      'Solar panels generate live DC voltage whenever exposed to light—never disconnect MC4 connectors under load.',
+      'Always verify Open-Circuit Voltage (Voc) temperature rise in cold climates before wiring strings.',
     ],
     faqs: [
       {
@@ -384,14 +543,24 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-electricity-generation-calculator',
     name: 'Solar Electricity Generation Calculator',
     shortName: 'Electricity Generation',
-    category: 'Generation',
+    category: 'Solar System Sizing',
+    sectionGroup: 'planning',
     categoryBadge: 'GENERATION',
+    toolType: 'Estimator',
+    systemTypes: ['On-Grid', 'Hybrid', 'Off-Grid'],
+    energyUnits: ['kW', 'kWh'],
+    keywords: ['solar yield', 'kwh production', 'annual output', 'daily generation'],
+    countries: ALL_COUNTRIES,
     icon: 'Activity',
+    popular: true,
+    status: 'published',
     description:
       'Estimate daily, monthly, yearly and 25-year electricity generation in kWh using system capacity, peak sun hours, tilt factor and system losses.',
     metaTitle: 'Solar Electricity Generation Calculator (kWh Output) | RajSolarBox',
     metaDescription:
       'Estimate daily, monthly and annual kWh electricity output from any solar system size using local peak sun hours and realistic system loss factors.',
+    canonicalPath: '/tools/solar-electricity-generation-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'capacityKw',
@@ -438,6 +607,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         helperText: '100% for optimal south/north facing tilt; 85%–93% for East/West roofs.',
       },
     ],
+    howToUse: [
+      'Enter your planned or existing solar system DC capacity in kW.',
+      'Provide your location’s average Peak Sun Hours and realistic loss/orientation factors.',
+      'Inspect estimated daily, monthly, Year-1, and 25-year cumulative kWh production.',
+    ],
     formulaTitle: 'Solar Generation Formula',
     formulaEquation:
       'Daily Output (kWh) = System Capacity (kW) × Peak Sun Hours × (1 − Losses) × Orientation Factor\nAnnual Output (kWh) = Daily Output × 365',
@@ -464,6 +638,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Daily and monthly values are annual averages; expect higher output during clear sunny months and lower production during rainy, foggy, or short winter days.',
       'The 25-year total accounts for gradual 0.5% annual photovoltaic cell degradation typical of quality Tier-1 panels.',
     ],
+    safetyNotes: [
+      'If actual generation drops unexpectedly, inspect inverter error logs and circuit breakers rather than climbing onto wet or energized roofs.',
+    ],
     faqs: [
       {
         question: 'Why does solar generation vary so much between summer and monsoon or winter?',
@@ -488,14 +665,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-cost-calculator',
     name: 'Solar Panel Cost Calculator',
     shortName: 'Panel Cost',
-    category: 'Cost & ROI',
-    categoryBadge: 'COST & ROI',
+    category: 'Solar Installation Costs',
+    sectionGroup: 'cost',
+    categoryBadge: 'COSTS',
+    toolType: 'Estimator',
+    systemTypes: ['Equipment Only', 'Rooftop', 'Commercial'],
+    energyUnits: ['W', 'kW'],
+    keywords: ['panel price', 'cost per watt', 'module cost', 'tax', 'gst', 'vat'],
+    countries: ALL_COUNTRIES,
     icon: 'Tag',
+    status: 'published',
     description:
       'Estimate solar panel equipment costs using panel quantity, panel wattage, user-entered per-watt or per-panel pricing and applicable tax rates.',
     metaTitle: 'Solar Panel Cost Calculator – Estimate Module Pricing | RajSolarBox',
     metaDescription:
-      'Calculate estimated solar panel purchase costs by panel count, wattage, local price per watt or per panel, and tax rate.',
+      'Calculate estimated solar panel purchase costs by panel count, wattage, local price per watt or per panel, and tax rate in 9 currencies.',
+    canonicalPath: '/tools/solar-panel-cost-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       {
@@ -534,21 +720,26 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         type: 'number',
         defaultValue: 26,
         min: 0.01,
-        max: 1000000,
+        max: 10000000,
         step: 0.5,
-        helperText: 'Enter your local supplier quote per Watt (e.g., ₹24–₹32/W or $0.35–$0.65/W) or per Panel.',
+        helperText: 'Enter your local supplier quote per Watt or per Panel in your selected currency.',
       },
       {
         key: 'taxRate',
-        label: 'Applicable Tax / GST',
+        label: 'Applicable Tax / GST / VAT',
         type: 'number',
         unit: '%',
         defaultValue: 12,
         min: 0,
         max: 40,
         step: 0.5,
-        helperText: 'Enter local solar module tax rate (e.g., 12% or 0% if tax-inclusive).',
+        helperText: 'Enter local solar module tax rate (enter 0% if quote is tax-inclusive or zero-rated).',
       },
+    ],
+    howToUse: [
+      'Select your local currency from the 9 supported international currencies.',
+      'Enter the number of panels, wattage per panel, and whether your quote is per Watt or per Panel.',
+      'Add any applicable GST, VAT, or sales tax rate and calculate the total module hardware estimate.',
     ],
     formulaTitle: 'Solar Panel Cost Formula',
     formulaEquation:
@@ -569,6 +760,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'This estimate covers solar panels only. For a complete turnkey budget including inverter, structure, wiring and labour, use our Solar Installation Cost Calculator.',
       'Compare quotes across panel technologies (Mono PERC, Bifacial, N-Type TOPCon) and check both product and 25-year performance warranties.',
+    ],
+    safetyNotes: [
+      'Always purchase certified photovoltaic modules with intact serial barcodes and factory datasheets for safe string compatibility.',
     ],
     faqs: [
       {
@@ -594,14 +788,24 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-installation-cost-calculator',
     name: 'Solar Installation Cost Calculator',
     shortName: 'Installation Cost',
-    category: 'Cost & ROI',
-    categoryBadge: 'COST & ROI',
+    category: 'Solar Installation Costs',
+    sectionGroup: 'cost',
+    categoryBadge: 'COSTS',
+    toolType: 'Estimator',
+    systemTypes: ['On-Grid', 'Hybrid', 'Turnkey EPC'],
+    energyUnits: ['kW', 'W'],
+    keywords: ['turnkey cost', 'installation budget', 'inverter cost', 'mounting cost', 'epc quote'],
+    countries: ALL_COUNTRIES,
     icon: 'Wrench',
+    popular: true,
+    status: 'published',
     description:
       'Calculate estimated total turnkey solar installation costs including panels, inverter, mounting structure, wiring, labour and permit expenses.',
     metaTitle: 'Solar Installation Cost Calculator – Turnkey Budget | RajSolarBox',
     metaDescription:
       'Build a transparent line-by-line solar installation cost estimate covering panels, inverter, structure, wiring, labour and permits.',
+    canonicalPath: '/tools/solar-installation-cost-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       {
@@ -635,6 +839,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 500,
       },
     ],
+    howToUse: [
+      'Choose your currency and enter the planned solar plant capacity in kW.',
+      'Fill in each hardware, electrical protection, labour, and permitting line item from your local installer quotes.',
+      'Review the normalized cost per kW and percentage share of every budget component.',
+    ],
     formulaTitle: 'Total Turnkey Installation Cost Formula',
     formulaEquation:
       'Total Cost = Panels + Inverter + Mounting + Wiring & Protection + Labour + Permits\nCost per kW = Total Cost ÷ System Capacity (kW)',
@@ -657,6 +866,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Breaking down an EPC quote by component makes it easier to spot unusually high margins or missing safety items like proper earthing and surge protection.',
       'This calculator does not automatically deduct any government subsidy; verify current official scheme terms in your state/country before adjusting your net outlay.',
+    ],
+    safetyNotes: [
+      'Never cut budget on DC/AC surge protection devices (SPDs), dedicated earthing pits, or UV-rated solar DC cabling.',
+      'Ensure electrical commissioning is performed by a licensed solar electrician or certified EPC contractor.',
     ],
     faqs: [
       {
@@ -682,15 +895,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-savings-calculator',
     name: 'Solar Savings Calculator',
     shortName: 'Solar Savings',
-    category: 'Cost & ROI',
-    categoryBadge: 'COST & ROI',
+    category: 'Solar Savings',
+    sectionGroup: 'cost',
+    categoryBadge: 'SAVINGS',
+    toolType: 'Calculator',
+    systemTypes: ['On-Grid', 'Hybrid', 'Net Metering'],
+    energyUnits: ['kWh'],
+    keywords: ['electricity bill savings', 'net metering', 'self consumption', 'tariff'],
+    countries: ALL_COUNTRIES,
     icon: 'PiggyBank',
     featured: true,
+    popular: true,
+    status: 'published',
     description:
       'Estimate potential monthly, annual and 25-year electricity bill savings using your local utility tariff, solar generation and self-consumption assumptions.',
     metaTitle: 'Solar Savings Calculator – Estimate Electricity Bill Savings | RajSolarBox',
     metaDescription:
       'Calculate potential monthly, yearly and 25-year electricity bill savings with solar using your local power tariff and self-consumption ratio.',
+    canonicalPath: '/tools/solar-savings-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       {
@@ -723,7 +946,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 1,
         max: 500000,
         step: 10,
-        helperText: 'Typical 1 kW solar produces ~115–130 kWh/month.',
+        helperText: 'Typical 1 kW solar produces ~80–135 kWh/month depending on country irradiance.',
       },
       {
         key: 'selfConsumption',
@@ -745,7 +968,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 0,
         max: 1000,
         step: 0.1,
-        helperText: 'Set equal to retail tariff for 1:1 net metering, or lower for gross/feed-in tariffs.',
+        helperText: 'Set equal to retail tariff for 1:1 net metering, or lower for feed-in tariffs.',
       },
       {
         key: 'escalation',
@@ -757,6 +980,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         max: 20,
         step: 0.5,
       },
+    ],
+    howToUse: [
+      'Select your currency and enter your monthly electricity usage (kWh) plus your local utility tariff per kWh.',
+      'Input your estimated monthly solar output, daytime self-consumption share, and grid export credit rate.',
+      'Review estimated Year-1, 10-year, and 25-year electricity savings.',
     ],
     formulaTitle: 'Monthly Solar Bill Savings Formula',
     formulaEquation:
@@ -780,6 +1008,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Direct daytime self-consumption always delivers maximum value because it avoids buying power at full retail rates regardless of utility export tariff changes.',
       'Even with 100% solar offset, utilities typically continue charging fixed monthly connection/sanctioned-load fees.',
+    ],
+    safetyNotes: [
+      'Verify official utility net-metering or feed-in tariff agreements before signing installation contracts.',
     ],
     faqs: [
       {
@@ -805,14 +1036,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-roi-calculator',
     name: 'Solar ROI Calculator',
     shortName: 'Solar ROI',
-    category: 'Cost & ROI',
-    categoryBadge: 'COST & ROI',
+    category: 'Solar ROI',
+    sectionGroup: 'cost',
+    categoryBadge: 'ROI',
+    toolType: 'Calculator',
+    systemTypes: ['Residential', 'Commercial', 'On-Grid'],
+    energyUnits: ['%', 'Years'],
+    keywords: ['return on investment', 'solar profit', '25 year return'],
+    countries: ALL_COUNTRIES,
     icon: 'TrendingUp',
+    status: 'published',
     description:
       'Estimate total and annualized solar return on investment (ROI) using initial capital cost, annual electricity savings, maintenance and tariff escalation.',
     metaTitle: 'Solar ROI Calculator – Estimate Return on Investment | RajSolarBox',
     metaDescription:
       'Calculate estimated lifetime solar return on investment (ROI), net profit and annualized return using your system cost, savings and maintenance inputs.',
+    canonicalPath: '/tools/solar-roi-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       { key: 'initialCost', label: 'Initial Net Solar Investment', type: 'number', defaultValue: 240000, min: 100, step: 1000 },
@@ -829,6 +1069,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         max: 20,
         step: 0.5,
       },
+    ],
+    howToUse: [
+      'Select your currency and enter your net upfront solar cost (minus any confirmed tax credits or grants if applicable).',
+      'Enter estimated Year-1 electricity savings, annual maintenance reserve, and analysis timeframe (typically 20–25 years).',
+      'Review cumulative savings, net financial profit, and annualized simple ROI percentage.',
     ],
     formulaTitle: 'Solar Return on Investment Formula',
     formulaEquation:
@@ -854,6 +1099,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Solar ROI represents avoided electricity bills rather than cash dividends. Because utility savings are generally not taxed like interest income, effective after-tax value can be compelling.',
       'Remember to include realistic inverter replacement reserves inside your annual maintenance estimate for conservative planning.',
     ],
+    safetyNotes: [
+      'Long-term ROI projections are illustrative financial models, not guaranteed returns—include conservative tariff growth assumptions.',
+    ],
     faqs: [
       {
         question: 'What is a typical payback and ROI timeframe for rooftop solar?',
@@ -878,14 +1126,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-payback-period-calculator',
     name: 'Solar Payback Period Calculator',
     shortName: 'Payback Period',
-    category: 'Cost & ROI',
-    categoryBadge: 'COST & ROI',
+    category: 'Solar ROI',
+    sectionGroup: 'cost',
+    categoryBadge: 'ROI',
+    toolType: 'Calculator',
+    systemTypes: ['On-Grid', 'Commercial', 'Residential'],
+    energyUnits: ['Years', 'Months'],
+    keywords: ['break even', 'payback years', 'cost recovery'],
+    countries: ALL_COUNTRIES,
     icon: 'Clock',
+    status: 'published',
     description:
       'Estimate how many years and months it may take to recover your solar installation investment under both flat and escalating electricity tariffs.',
     metaTitle: 'Solar Payback Period Calculator – Break-Even Estimator | RajSolarBox',
     metaDescription:
       'Estimate how long it takes to break even on a solar panel installation using net system cost, annual savings, maintenance and tariff inflation.',
+    canonicalPath: '/tools/solar-payback-period-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       { key: 'netCost', label: 'Total Net Solar Investment', type: 'number', defaultValue: 220000, min: 100, step: 1000 },
@@ -901,6 +1158,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         max: 20,
         step: 0.5,
       },
+    ],
+    howToUse: [
+      'Select your currency and enter your net installation outlay.',
+      'Enter expected Year-1 electricity savings, annual upkeep cost, and utility rate inflation.',
+      'Compare flat-tariff simple payback against tariff-adjusted break-even years and months.',
     ],
     formulaTitle: 'Solar Payback Formula',
     formulaEquation:
@@ -926,6 +1188,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Simple payback assumes electricity prices never rise, making it a conservative baseline. Escalation-adjusted payback shows how rising grid tariffs shorten recovery time.',
       'Higher local electricity tariffs and higher daytime self-consumption generally shorten payback periods.',
     ],
+    safetyNotes: [
+      'Do not omit surge protection or structural reinforcement to artificially shorten payback—safe equipment protects long-term uptime.',
+    ],
     faqs: [
       {
         question: 'Why do commercial solar installations often have faster payback than homes?',
@@ -950,15 +1215,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-battery-backup-calculator',
     name: 'Solar Battery Backup Calculator',
     shortName: 'Battery Backup',
-    category: 'Battery & Off-Grid',
+    category: 'Solar Battery Tools',
+    sectionGroup: 'battery',
     categoryBadge: 'BATTERY',
+    toolType: 'Calculator',
+    systemTypes: ['Hybrid', 'Off-Grid', 'Backup Storage'],
+    energyUnits: ['W', 'kWh', 'Ah', 'V'],
+    keywords: ['backup runtime', 'power outage', 'lifepo4', 'lead acid', 'dod'],
+    countries: ALL_COUNTRIES,
     icon: 'BatteryCharging',
     featured: true,
+    popular: true,
+    status: 'published',
     description:
       'Estimate the battery storage size (kWh & Ah) required to keep your essential appliances running during power outages based on load, backup hours and efficiency.',
     metaTitle: 'Solar Battery Backup Calculator – Backup Storage Size | RajSolarBox',
     metaDescription:
       'Calculate solar battery backup requirements in kWh and Ah from connected appliance wattage, desired backup hours, inverter efficiency and DoD.',
+    canonicalPath: '/tools/solar-battery-backup-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'loadWatts',
@@ -1014,6 +1289,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         helperText: 'Use 50% for Lead-Acid/Tubular batteries; 80%–90% for LiFePO4 Lithium.',
       },
     ],
+    howToUse: [
+      'Add up the wattage of essential appliances you want powered during an outage.',
+      'Enter desired backup hours, inverter efficiency (~88%), battery voltage (12V/24V/48V), and safe DoD%.',
+      'Review gross storage in kWh and Amp-Hours (Ah) plus example 150Ah unit counts.',
+    ],
     formulaTitle: 'Battery Backup Sizing Formula',
     formulaEquation:
       'Gross Storage (Wh) = (Load Watts × Backup Hours) ÷ (Inverter Efficiency × Depth of Discharge)\nRequired Bank Capacity (Ah) = Gross Storage (Wh) ÷ Battery Voltage (V)',
@@ -1036,6 +1316,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Never size a battery using net load alone—discharging batteries to 0% drastically shortens lifespan, especially for tubular lead-acid banks.',
       'Higher system voltages (24V or 48V) reduce DC cable current, improve efficiency, and are recommended for loads above 1,000 W.',
+    ],
+    safetyNotes: [
+      'Install appropriately rated DC fuses or MCCBs between the battery bank and inverter.',
+      'Lead-acid batteries require ventilated enclosures away from sparks; lithium banks must include an integrated BMS.',
     ],
     faqs: [
       {
@@ -1061,14 +1345,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-battery-capacity-calculator',
     name: 'Solar Battery Capacity Calculator',
     shortName: 'Battery Capacity',
-    category: 'Battery & Off-Grid',
+    category: 'Solar Battery Tools',
+    sectionGroup: 'battery',
     categoryBadge: 'BATTERY',
+    toolType: 'Calculator',
+    systemTypes: ['Hybrid', 'Off-Grid', 'Energy Storage'],
+    energyUnits: ['Wh', 'kWh', 'Ah', 'V'],
+    keywords: ['battery ah', 'kwh bank', 'autonomy days', 'series parallel'],
+    countries: ALL_COUNTRIES,
     icon: 'BatteryFull',
+    status: 'published',
     description:
       'Calculate required solar battery capacity in Wh, kWh and Amp-Hours (Ah) using daily backup load, days of autonomy, battery voltage and usable DoD.',
     metaTitle: 'Solar Battery Capacity Calculator (Wh, kWh & Ah) | RajSolarBox',
     metaDescription:
       'Calculate exact solar battery bank capacity in Wh, kWh and Ah for multi-day autonomy, voltage configuration and usable depth of discharge.',
+    canonicalPath: '/tools/solar-battery-capacity-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'dailyLoadKwh',
@@ -1133,6 +1426,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 10,
       },
     ],
+    howToUse: [
+      'Enter your daily backup energy target in kWh and desired cloudy-day autonomy reserve.',
+      'Select your system DC voltage (12V, 24V, or 48V), battery DoD%, and system efficiency.',
+      'Review total Wh, kWh, Amp-Hours, and suggested series-parallel battery layout.',
+    ],
     formulaTitle: 'Battery Capacity Formula',
     formulaEquation:
       'Required Nominal Wh = (Daily Load Wh × Autonomy Days) ÷ (DoD × Efficiency)\nRequired Capacity (Ah) = Required Nominal Wh ÷ Battery Bank Voltage (V)',
@@ -1155,10 +1453,15 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Compare batteries using kWh (Total Energy = V × Ah ÷ 1,000) rather than Ah alone, because a 48V 100Ah battery holds four times the energy of a 12V 100Ah battery.',
     ],
+    safetyNotes: [
+      'Never mix old and new batteries or different chemistries in the same series/parallel bank.',
+      'Use equal-length heavy-gauge DC copper busbars/cables to keep parallel strings balanced.',
+    ],
     faqs: [
       {
         question: 'How do I convert Amp-Hours (Ah) into kilowatt-hours (kWh)?',
-        answer: 'Multiply Amp-Hours by Battery Voltage and divide by 1,000. For example, a 48V × 100Ah battery equals 4,800 Wh or 4.8 kWh nominal.',
+        answer:
+          'Multiply Amp-Hours by Battery Voltage and divide by 1,000. For example, a 48V × 100Ah battery equals 4,800 Wh or 4.8 kWh nominal.',
       },
       {
         question: 'How many days of autonomy should I choose?',
@@ -1178,14 +1481,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-inverter-size-calculator',
     name: 'Solar Inverter Size Calculator',
     shortName: 'Inverter Size',
-    category: 'Battery & Off-Grid',
+    category: 'Solar Inverter Tools',
+    sectionGroup: 'battery',
     categoryBadge: 'INVERTER',
+    toolType: 'Calculator',
+    systemTypes: ['Hybrid', 'Off-Grid', 'On-Grid'],
+    energyUnits: ['W', 'VA', 'kVA'],
+    keywords: ['inverter kva', 'surge load', 'power factor', 'pure sine wave'],
+    countries: ALL_COUNTRIES,
     icon: 'Cpu',
+    status: 'published',
     description:
       'Estimate the right solar inverter capacity in Watts and kVA based on simultaneous running loads, motor starting surges, power factor and safety margin.',
     metaTitle: 'Solar Inverter Size Calculator (W & kVA) | RajSolarBox',
     metaDescription:
       'Calculate recommended solar inverter size in kVA and Watts accounting for continuous load, appliance startup surges, power factor and headroom.',
+    canonicalPath: '/tools/solar-inverter-size-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'runningLoad',
@@ -1231,6 +1543,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         helperText: '20%–25% recommended to avoid running the inverter at constant 100% thermal load.',
       },
     ],
+    howToUse: [
+      'Sum the wattage of appliances likely to operate simultaneously.',
+      'Add any inductive startup surge from pumps, compressors, or older refrigerators.',
+      'Enter inverter power factor (typically 0.8 or 1.0) and a 20%–25% safety margin.',
+    ],
     formulaTitle: 'Inverter Rating Formula',
     formulaEquation:
       'Continuous Rating (W) = Running Load × (1 + Safety Margin)\nApparent Power Rating (VA) = Continuous Rating (W) ÷ Power Factor\nPeak Surge Requirement (W) = Running Load + Starting Surge',
@@ -1253,6 +1570,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Inverter continuous kVA covers steady operation, while peak surge capability ensures motors and compressors start cleanly without tripping overload protection.',
       'For grid-tied systems without battery backup, inverter kW is typically sized between 80% and 100% of the solar DC array capacity.',
+    ],
+    safetyNotes: [
+      'Always match inverter AC output voltage (120V/230V/240V) and frequency (50Hz or 60Hz) to your country’s electrical standard.',
+      'Install dedicated AC/DC isolation switches and double-pole breakers as specified in the inverter manual.',
     ],
     faqs: [
       {
@@ -1278,14 +1599,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-charge-controller-calculator',
     name: 'Solar Charge Controller Calculator',
     shortName: 'Charge Controller',
-    category: 'Technical',
-    categoryBadge: 'TECHNICAL',
+    category: 'Solar Inverter Tools',
+    sectionGroup: 'battery',
+    categoryBadge: 'CONTROLLER',
+    toolType: 'Calculator',
+    systemTypes: ['Off-Grid', 'Hybrid DC', 'RV / Cabin'],
+    energyUnits: ['A', 'W', 'V'],
+    keywords: ['mppt amps', 'pwm controller', 'battery charging current'],
+    countries: ALL_COUNTRIES,
     icon: 'Sliders',
+    status: 'published',
     description:
       'Estimate the required MPPT or PWM solar charge controller current rating (Amps) from solar array wattage, battery voltage and safety margin.',
     metaTitle: 'Solar Charge Controller Calculator (MPPT / PWM Amps) | RajSolarBox',
     metaDescription:
       'Calculate required MPPT or PWM solar charge controller amperage from solar panel wattage, battery bank voltage and 25% safety factor.',
+    canonicalPath: '/tools/solar-charge-controller-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'arrayWatts',
@@ -1327,8 +1657,13 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 10,
         max: 50,
         step: 5,
-        helperText: 'NEC/industry standard recommends at least 25% margin above nominal charging current.',
+        helperText: 'Industry standard recommends at least 25% margin above nominal charging current.',
       },
+    ],
+    howToUse: [
+      'Enter total solar panel array wattage connected to the charge controller.',
+      'Select your battery bus voltage (12V, 24V, or 48V) and controller technology (MPPT or PWM).',
+      'Apply a 25% safety margin and review the suggested standard Amperage controller size.',
     ],
     formulaTitle: 'Charge Controller Current Formula',
     formulaEquation:
@@ -1349,6 +1684,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Notice how doubling battery bank voltage from 24V to 48V halves the charging current, allowing smaller cables and a lower-amp charge controller.',
       'Besides Amps, always verify that the total open-circuit voltage (Voc) of panels wired in series stays safely below the controller Max PV Voltage limit.',
+    ],
+    safetyNotes: [
+      'Always connect the battery bank to the charge controller BEFORE connecting solar panels, and disconnect solar panels first when servicing.',
+      'Never exceed the MPPT controller’s Maximum PV Input Voltage (Voc) rating, especially in freezing temperatures.',
     ],
     faqs: [
       {
@@ -1374,14 +1713,23 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-angle-calculator',
     name: 'Solar Panel Angle Calculator',
     shortName: 'Panel Angle',
-    category: 'Technical',
-    categoryBadge: 'TECHNICAL',
+    category: 'Solar Panel Calculators',
+    sectionGroup: 'planning',
+    categoryBadge: 'PLANNING',
+    toolType: 'Planner',
+    systemTypes: ['Fixed Tilt', 'Ground Mount', 'Rooftop'],
+    energyUnits: ['Degrees (°)'],
+    keywords: ['tilt angle', 'azimuth', 'latitude', 'south facing', 'north facing'],
+    countries: ALL_COUNTRIES,
     icon: 'Compass',
+    status: 'published',
     description:
       'Get a preliminary solar panel tilt angle and compass orientation estimate from your location latitude for year-round, summer or winter optimization.',
     metaTitle: 'Solar Panel Angle & Tilt Calculator by Latitude | RajSolarBox',
     metaDescription:
       'Estimate preliminary solar panel tilt angle and optimal compass facing direction from your location latitude for fixed, summer or winter output.',
+    canonicalPath: '/tools/solar-panel-angle-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'latitude',
@@ -1392,7 +1740,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: -66,
         max: 66,
         step: 0.1,
-        helperText: 'Examples: New Delhi 28.6°, Mumbai 19.1°, Bengaluru 13.0°, New York 40.7°, Sydney -33.9°.',
+        helperText: 'Examples: New Delhi 28.6°, London 51.5°, New York 40.7°, Tokyo 35.7°, Sydney -33.9°.',
       },
       {
         key: 'preference',
@@ -1405,6 +1753,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
           { label: 'Winter Peak Output (Steeper)', value: 'winter' },
         ],
       },
+    ],
+    howToUse: [
+      'Click one of the global city presets or enter your exact location latitude (use negative numbers for Southern Hemisphere locations like Australia).',
+      'Select Year-Round Fixed Mount, Summer Peak, or Winter Peak optimization.',
+      'Review recommended tilt degrees and True South / True North compass azimuth.',
     ],
     formulaTitle: 'Preliminary Solar Tilt Geometry Rules',
     formulaEquation:
@@ -1423,8 +1776,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     exampleOutcome:
       'A preliminary fixed tilt of ~25° facing True South works well year-round in New Delhi, subject to roof wind-load and shading checks.',
     resultExplanation: [
-      'Optimum real-world panel tilt depends not only on latitude, but also on seasonal weather (such as monsoon cloudiness), structural wind loads, row-to-row shading, and existing roof pitch.',
+      'Optimum real-world panel tilt depends not only on latitude, but also on seasonal weather, structural wind loads, row-to-row shading, and existing roof pitch.',
       'Even in low-latitude cities, installers usually keep a minimum 10°–15° tilt so rain naturally washes away dust.',
+    ],
+    safetyNotes: [
+      'Steeper tilt frames catch significantly stronger wind uplift—ensure mounting racks are engineered for local wind speeds.',
     ],
     faqs: [
       {
@@ -1433,9 +1789,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
           'Not at all. Being within ±10° of the ideal tilt angle typically reduces annual generation by only 1%–3%, so matching an existing pitched roof is often more economical than building tall tilt frames.',
       },
       {
-        question: 'Which direction should solar panels face in India?',
+        question: 'Which direction should solar panels face in Northern vs Southern Hemisphere?',
         answer:
-          'Because India lies in the Northern Hemisphere, solar panels perform best when facing True South. Southeast or Southwest orientations are also viable with modest annual output differences.',
+          'In Northern Hemisphere countries (India, USA, UK, Canada, Germany, France, UAE, Singapore, Japan), True South maximizes annual output. In Southern Hemisphere countries like Australia, True North is optimal.',
       },
     ],
     relatedSlugs: [
@@ -1450,15 +1806,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'daily-electricity-consumption-calculator',
     name: 'Daily Electricity Consumption Calculator',
     shortName: 'Daily Usage',
-    category: 'Generation',
+    category: 'Electricity Consumption',
+    sectionGroup: 'planning',
     categoryBadge: 'USAGE',
+    toolType: 'Calculator',
+    systemTypes: ['Residential', 'Office', 'Load Audit'],
+    energyUnits: ['Wh', 'kWh', 'W'],
+    keywords: ['appliance wattage', 'kwh audit', 'daily units', 'electricity bill estimator'],
+    countries: ALL_COUNTRIES,
     icon: 'BarChart3',
     isApplianceBuilder: true,
+    popular: true,
+    status: 'published',
     description:
       'Build your home or office appliance list to calculate daily, monthly and yearly electricity consumption (kWh) plus estimated electricity bills.',
     metaTitle: 'Daily Electricity Consumption Calculator (Appliance kWh) | RajSolarBox',
     metaDescription:
       'Calculate daily, monthly and yearly kWh electricity usage from household appliance wattage, quantity and operating hours.',
+    canonicalPath: '/tools/daily-electricity-consumption-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       {
@@ -1470,8 +1836,13 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         min: 0,
         max: 1000,
         step: 0.1,
-        helperText: 'Used to estimate daily, monthly and annual energy costs.',
+        helperText: 'Used to estimate daily, monthly and annual energy costs in your selected currency.',
       },
+    ],
+    howToUse: [
+      'Select your currency and enter your local electricity rate per kWh.',
+      'Edit, add, or remove appliances in the interactive load table with rated Watts, quantity, and daily operating hours.',
+      'Review daily, monthly, and yearly kWh usage plus each appliance’s percentage share.',
     ],
     formulaTitle: 'Appliance Energy Consumption Formula',
     formulaEquation:
@@ -1497,6 +1868,9 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Use this total daily kWh directly inside our Solar System Size Calculator or Off-Grid Solar System Calculator to size your panels and battery bank.',
       'For thermostat-controlled appliances like refrigerators and air conditioners, enter average active compressor hours rather than full 24-hour plug-in time.',
     ],
+    safetyNotes: [
+      'Never overload household wall sockets or extension strips when operating multiple high-wattage heating/cooling appliances simultaneously.',
+    ],
     faqs: [
       {
         question: 'Where do I find the wattage of my home appliances?',
@@ -1521,14 +1895,24 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-vs-electricity-bill-savings-calculator',
     name: 'Solar vs Electricity Bill Savings Calculator',
     shortName: 'Solar vs Grid Bill',
-    category: 'Cost & ROI',
-    categoryBadge: 'COMPARISON',
+    category: 'Solar Savings',
+    sectionGroup: 'cost',
+    categoryBadge: 'SAVINGS',
+    toolType: 'Planner',
+    systemTypes: ['On-Grid', 'Utility Comparison'],
+    energyUnits: ['Years'],
+    keywords: ['grid vs solar', 'utility inflation', 'long term savings'],
+    countries: ALL_COUNTRIES,
     icon: 'Scale',
+    recentlyAdded: true,
+    status: 'published',
     description:
       'Compare projected cumulative utility electricity bills against total solar ownership expenses across 5 to 30 years with tariff inflation.',
     metaTitle: 'Solar vs Electricity Bill Savings Calculator | RajSolarBox',
     metaDescription:
       'Compare staying on 100% grid power vs installing solar over 20+ years with annual utility rate inflation, solar offset and maintenance costs.',
+    canonicalPath: '/tools/solar-vs-electricity-bill-savings-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       { key: 'monthlyBill', label: 'Current Monthly Electricity Bill', type: 'number', defaultValue: 4500, min: 1, step: 100 },
@@ -1556,6 +1940,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       { key: 'annualMaint', label: 'Annual Solar Maintenance Cost', type: 'number', defaultValue: 3500, min: 0, step: 250 },
       { key: 'years', label: 'Comparison Period', type: 'number', unit: 'years', defaultValue: 20, min: 5, max: 30, step: 1 },
     ],
+    howToUse: [
+      'Select your currency and enter your current monthly electricity bill plus expected annual rate escalation.',
+      'Enter your net upfront solar cost, expected bill offset %, and annual maintenance reserve.',
+      'Compare 5, 10, 15, and 20+ year cumulative grid spend vs total solar ownership cost.',
+    ],
     formulaTitle: 'Grid vs. Solar Cumulative Spend Formula',
     formulaEquation:
       'Cumulative Grid Spend = Σ [ Annual Bill × (1 + Rate Growth)^(t−1) ]\nCumulative Solar Spend = Upfront Cost + Σ [ Residual Grid Bill + Maintenance ]',
@@ -1577,7 +1966,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Even accounting for residual grid charges and maintenance, solar acts as a long-term hedge against rising electricity tariffs.',
     resultExplanation: [
       'Because grid tariffs compound over decades while solar upfront cost is locked in on Day 1, the financial gap typically widens sharply after Year 5.',
-      'Adjust the Utility Rate Increase slider to test conservative (0%–2%) vs. higher-inflation (5%–7%) scenarios.',
+      'Adjust the Utility Rate Increase input to test conservative (0%–2%) vs. higher-inflation (5%–7%) scenarios.',
+    ],
+    safetyNotes: [
+      'Utility tariff structures and fixed meter charges change over time; keep an 80%–90% offset expectation rather than assuming 100% bill elimination.',
     ],
     faqs: [
       {
@@ -1603,14 +1995,25 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'off-grid-solar-system-calculator',
     name: 'Off-Grid Solar System Calculator',
     shortName: 'Off-Grid System',
-    category: 'Battery & Off-Grid',
+    category: 'Off-Grid Solar',
+    sectionGroup: 'battery',
     categoryBadge: 'OFF-GRID',
+    toolType: 'Planner',
+    systemTypes: ['Off-Grid', 'Cabin / Farm', 'Standalone'],
+    energyUnits: ['kW', 'kWh', 'Ah', 'kVA', 'A'],
+    keywords: ['standalone solar', 'off grid blueprint', 'remote cabin solar'],
+    countries: ALL_COUNTRIES,
     icon: 'Compass',
+    popular: true,
+    recentlyAdded: true,
+    status: 'published',
     description:
       'Estimate complete standalone off-grid solar panel capacity, battery bank storage, pure sine inverter rating and MPPT charge controller size.',
     metaTitle: 'Off-Grid Solar System Calculator – Complete Sizing | RajSolarBox',
     metaDescription:
       'Size a complete off-grid solar system including solar panels, battery storage (kWh/Ah), inverter kVA and MPPT charge controller.',
+    canonicalPath: '/tools/off-grid-solar-system-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       {
         key: 'dailyKwh',
@@ -1686,6 +2089,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         helperText: 'Lower than grid-tied (~68%–75%) because energy passes through battery charging/discharging.',
       },
     ],
+    howToUse: [
+      'Enter your total daily kWh consumption and peak simultaneous load in Watts.',
+      'Use worst-season Peak Sun Hours and select desired days of cloudy-day battery autonomy.',
+      'Review the complete off-grid blueprint covering solar array kW, battery kWh/Ah, inverter kVA, and MPPT amps.',
+    ],
     formulaTitle: 'Complete Off-Grid Sizing Equations',
     formulaEquation:
       'Solar Array (kW) = Daily kWh ÷ (Peak Sun Hours × Off-Grid Efficiency)\nBattery Bank (kWh) = (Daily kWh × Autonomy Days) ÷ (DoD × 0.88)\nInverter (kVA) = (Peak Load × 1.25) ÷ 800   |   MPPT (A) = (Array W ÷ V) × 1.25',
@@ -1708,6 +2116,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     resultExplanation: [
       'Off-grid systems require larger solar arrays and batteries per kWh than on-grid systems because there is no utility grid to act as a backup during extended cloudy weather.',
       'For heavy loads (>2 kW), always use a 48V battery bus to keep DC wiring safe and efficient.',
+    ],
+    safetyNotes: [
+      'Off-grid systems must include proper DC battery disconnects, PV isolators, lightning arrestors, and AC earthing.',
+      'Use a 48V DC bus for arrays above 2 kW to prevent dangerously high DC cable currents.',
     ],
     faqs: [
       {
@@ -1733,14 +2145,24 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-system-maintenance-cost-calculator',
     name: 'Solar System Maintenance Cost Calculator',
     shortName: 'Maintenance Cost',
-    category: 'Cost & ROI',
+    category: 'Solar Maintenance',
+    sectionGroup: 'cost',
     categoryBadge: 'MAINTENANCE',
+    toolType: 'Estimator',
+    systemTypes: ['On-Grid', 'Hybrid', 'O&M Budget'],
+    energyUnits: ['kW', 'Years'],
+    keywords: ['panel cleaning', 'amc fee', 'inverter replacement', 'upkeep budget'],
+    countries: ALL_COUNTRIES,
     icon: 'ShieldCheck',
+    recentlyAdded: true,
+    status: 'published',
     description:
       'Estimate annual and 25-year solar maintenance budgets using your cleaning schedule, annual inspection fees, minor repairs and inverter replacement reserve.',
     metaTitle: 'Solar System Maintenance Cost Calculator | RajSolarBox',
     metaDescription:
       'Calculate annual and lifetime solar panel maintenance costs including cleaning visits, professional inspections, minor repairs and inverter replacement reserves.',
+    canonicalPath: '/tools/solar-system-maintenance-cost-calculator',
+    infoGuideUrl: 'https://rajsolarbox.info/',
     inputs: [
       { key: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: CURRENCY_OPTIONS },
       { key: 'systemKw', label: 'Solar System Capacity', type: 'number', unit: 'kW', defaultValue: 5, min: 0.2, max: 5000, step: 0.5 },
@@ -1777,6 +2199,11 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
         step: 1,
       },
     ],
+    howToUse: [
+      'Select your currency and enter your installed solar capacity in kW.',
+      'Input your paid cleaning frequency, annual AMC/inspection fee, and expected future inverter replacement budget.',
+      'Review routine annual upkeep, amortized inverter reserve, and 25-year total O&M cost.',
+    ],
     formulaTitle: 'Annual Solar Maintenance Formula',
     formulaEquation:
       'Routine Annual Cost = (Cleaning Cost × Visits) + Inspection Fee + Minor Repairs\nEffective Annual Budget = Routine Annual Cost + (Inverter Replacement ÷ Inverter Lifespan)',
@@ -1800,6 +2227,10 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'Solar panels have no moving parts and generally need very little maintenance beyond periodic cleaning and visual electrical checks.',
       'Setting aside a small amortized inverter reserve ensures you are never caught off-guard around Year 10–12 when a string inverter typically needs servicing or replacement.',
     ],
+    safetyNotes: [
+      'Rinse panels early morning or late evening when glass is cool to avoid thermal shock and use soft water without abrasive brushes.',
+      'Never step directly onto solar panel glass or touch damaged cables—call a certified technician for electrical inspections.',
+    ],
     faqs: [
       {
         question: 'How often should rooftop solar panels be cleaned?',
@@ -1821,6 +2252,26 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
   },
 ];
 
+export function getPublishedTools(): SolarToolDefinition[] {
+  return SOLAR_TOOLS.filter((tool) => tool.status === 'published');
+}
+
 export function getToolBySlug(slug: string): SolarToolDefinition | undefined {
-  return SOLAR_TOOLS.find((tool) => tool.slug === slug);
+  return getPublishedTools().find((tool) => tool.slug === slug);
+}
+
+export function getToolsByCountry(country: CountryCode): SolarToolDefinition[] {
+  return getPublishedTools().filter((tool) => tool.countries.includes(country));
+}
+
+export function getToolsByCategory(category: ToolCategory): SolarToolDefinition[] {
+  return getPublishedTools().filter((tool) => tool.category === category);
+}
+
+export function getCategoryBySlug(slug: string): CategoryMetadata | undefined {
+  return TOOL_CATEGORIES.find((cat) => cat.slug === slug.toLowerCase());
+}
+
+export function getCategoryById(id: ToolCategory): CategoryMetadata | undefined {
+  return TOOL_CATEGORIES.find((cat) => cat.id === id);
 }
