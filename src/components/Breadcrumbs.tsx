@@ -12,25 +12,22 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#647568] dark:text-[#97B09F]">
+    <nav aria-label="Breadcrumb" className="mb-5">
+      <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#526B82] dark:text-[#8FB0CE]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
-            <li key={item.label} className="inline-flex items-center gap-1.5">
+            <li key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5">
               {idx > 0 && <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />}
               {item.to && !isLast ? (
                 <Link
                   to={item.to}
-                  className="hover:text-[#14532D] dark:hover:text-[#34D399] transition-colors"
+                  className="font-medium hover:text-[#0878D1] dark:hover:text-[#FFC928] transition-colors"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <span
-                  className="font-medium text-[#172B20] dark:text-[#EFF7F1]"
-                  aria-current={isLast ? 'page' : undefined}
-                >
+                <span className="font-semibold text-[#102A43] dark:text-white" aria-current={isLast ? 'page' : undefined}>
                   {item.label}
                 </span>
               )}

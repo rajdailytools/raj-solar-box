@@ -1077,6 +1077,418 @@ export function runSolarCalculation(
       };
     }
 
+    case 'solar-panel-area-calculator': {
+      const panelCount = parseNum(values, 'panelCount', 'Number of Solar Panels', { min: 1, max: 10000 });
+      if (panelCount.error) return { error: panelCount.error };
+      const panelLength = parseNum(values, 'panelLength', 'Panel Length', { min: 0.3, max: 4 });
+      if (panelLength.error) return { error: panelLength.error };
+      const panelWidth = parseNum(values, 'panelWidth', 'Panel Width', { min: 0.3, max: 3 });
+      if (panelWidth.error) return { error: panelWidth.error };
+      const tiltAngle = parseNum(values, 'tiltAngle', 'Panel Tilt Angle', { min: 0, max: 60, allowZero: true });
+      if (tiltAngle.error) return { error: tiltAngle.error };
+      const spacingFactor = parseNum(values, 'spacingFactor', 'Maintenance & Row Spacing Factor', { min: 1.0, max: 2.5 });
+      if (spacingFactor.error) return { error: spacingFactor.error };
+      const roofAreaSqM = parseNum(values, 'roofAreaSqM', 'Available Roof Area (Optional)', { min: 0, max: 100000, allowZero: true });
+      if (roofAreaSqM.error) return { error: roofAreaSqM.error };
+
+      const singleAreaM2 = panelLength.value * panelWidth.value;
+      const netPanelAreaM2 = singleAreaM2 * panelCount.value;
+      const cosTilt = Math.cos((tiltAngle.value * Math.PI) / 180);
+      const flatFootprintM2 = netPanelAreaM2 * cosTilt;
+      const grossRoofM2 = flatFootprintM2 * spacingFactor.value;
+      const grossRoofSqFt = grossRoofM2 * 10.7639;
+      const netPanelSqFt = netPanelAreaM2 * 10.7639;
+      const maxFitPanels =
+        roofAreaSqM.value > 0
+          ? Math.floor(roofAreaSqM.value / Math.max(singleAreaM2 * cosTilt * spacingFactor.value, 0.1))
+          : 0;
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Total Shade-Free Roof Area Needed',
+          headlineValue: `${fmtNum(grossRoofM2, 1)} m² (${Math.round(grossRoofSqFt).toLocaleString()} sq ft)`,
+          headlineSubtext: `For ${panelCount.value} panel(s) (${fmtNum(netPanelAreaM2, 1)} m² glass area) at ${tiltAngle.value}° tilt with ${spacingFactor.value}× spacing`,
+          metrics: [
+            { label: 'Net Panel Surface Area', value: `${fmtNum(netPanelAreaM2, 1)} m²`, sublabel: `${Math.round(netPanelSqFt)} sq ft`, highlight: true },
+            { label: 'Horizontal Footprint', value: `${fmtNum(flatFootprintM2, 1)} m²`, sublabel: `Projected at ${tiltAngle.value}° tilt` },
+            { label: 'Gross Area w/ Spacing', value: `${fmtNum(grossRoofM2, 1)} m²`, sublabel: `${Math.round(grossRoofSqFt)} sq ft recommended` },
+            {
+              label: roofAreaSqM.value > 0 ? 'Max Panels on Your Roof' : 'Area per Panel (Gross)',
+              value: roofAreaSqM.value > 0 ? `${maxFitPanels} Panels` : `${fmtNum(grossRoofM2 / panelCount.value, 2)} m²`,
+              sublabel: roofAreaSqM.value > 0 ? `Within ${fmtNum(roofAreaSqM.value, 0)} m² roof` : 'Including walkways & gap',
+            },
+          ],
+          breakdownTitle: 'Roof Space Breakdown (Estimate)',
+          breakdownRows: [
+            { label: 'Single Panel Footprint', value: `${fmtNum(panelLength.value, 2)} × ${fmtNum(panelWidth.value, 2)} m = ${fmtNum(singleAreaM2, 2)} m²` },
+            { label: 'Net Array Glass Area', value: `${fmtNum(netPanelAreaM2, 1)} m² (${Math.round(netPanelSqFt)} sq ft)`, barPct: Math.min(100, Math.round((netPanelAreaM2 / Math.max(grossRoofM2, 0.1)) * 100)) },
+            { label: 'Horizontal Tilt Projection', value: `${fmtNum(flatFootprintM2, 1)} m²`, barPct: Math.min(100, Math.round((flatFootprintM2 / Math.max(grossRoofM2, 0.1)) * 100)) },
+            { label: `With ${spacingFactor.value}× Row & Walkway Factor`, value: `${fmtNum(grossRoofM2, 1)} m²`, barPct: 100 },
+          ],
+          assumptions: [
+            'Flat rooftop tilted arrays require row-to-row spacing (typically 1.3×–1.6×) to minimize morning/winter self-shading.',
+            'Keep clear perimeter walkways around obstacles such as water tanks, AC condensers, skylights, and parapet walls.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-panel-efficiency-calculator': {
+      const powerW = parseNum(values, 'panelPowerW', 'Rated Panel Output (W)', { min: 10, max: 1500 });
+      if (powerW.error) return { error: powerW.error };
+      const lengthM = parseNum(values, 'lengthM', 'Panel Length', { min: 0.2, max: 5 });
+      if (lengthM.error) return { error: lengthM.error };
+      const widthM = parseNum(values, 'widthM', 'Panel Width', { min: 0.2, max: 5 });
+      if (widthM.error) return { error: widthM.error };
+      const irradiance = parseNum(values, 'irradiance', 'Test Solar Irradiance', { min: 100, max: 1500 });
+      if (irradiance.error) return { error: irradiance.error };
+      const tempCoeff = parseNum(values, 'tempCoeff', 'Temperature Coefficient', { min: 0.1, max: 0.7 });
+      if (tempCoeff.error) return { error: tempCoeff.error };
+      const cellTemp = parseNum(values, 'cellTemp', 'Operating Cell Temperature', { min: 0, max: 85, allowZero: true });
+      if (cellTemp.error) return { error: cellTemp.error };
+
+      const areaM2 = lengthM.value * widthM.value;
+      const stcEffPct = (powerW.value / (areaM2 * irradiance.value)) * 100;
+      const tempDelta = cellTemp.value - 25;
+      const thermalFactor = 1 - (tempCoeff.value / 100) * tempDelta;
+      const fieldPowerW = Math.max(0, powerW.value * thermalFactor);
+      const fieldEffPct = Math.max(0, stcEffPct * thermalFactor);
+      const powerDensity = powerW.value / areaM2;
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Solar Panel Efficiency',
+          headlineValue: `${fmtNum(stcEffPct, 2)}%`,
+          headlineSubtext: `Power density: ${fmtNum(powerDensity, 0)} W/m² • Estimated real-world efficiency at ${cellTemp.value}°C: ${fmtNum(fieldEffPct, 2)}%`,
+          metrics: [
+            { label: 'STC Module Efficiency', value: `${fmtNum(stcEffPct, 2)}%`, sublabel: `at ${irradiance.value} W/m²`, highlight: true },
+            { label: 'Field Efficiency (@ Temp)', value: `${fmtNum(fieldEffPct, 2)}%`, sublabel: `at ${cellTemp.value}°C cell temp` },
+            { label: 'Est. Field Power Output', value: `${fmtNum(fieldPowerW, 1)} W`, sublabel: `Down from ${powerW.value} W STC` },
+            { label: 'Power Density', value: `${fmtNum(powerDensity, 0)} W/m²`, sublabel: `Area: ${fmtNum(areaM2, 2)} m²` },
+          ],
+          breakdownTitle: 'Efficiency & Temperature Impact (Estimate)',
+          breakdownRows: [
+            { label: 'Module Surface Area', value: `${fmtNum(lengthM.value, 2)} m × ${fmtNum(widthM.value, 2)} m = ${fmtNum(areaM2, 2)} m²` },
+            { label: 'STC Rated Efficiency', value: `${fmtNum(stcEffPct, 2)}%`, barPct: Math.min(100, Math.round((stcEffPct / 30) * 100)) },
+            { label: 'Thermal Change vs 25°C', value: `${tempDelta >= 0 ? '+' : ''}${fmtNum(tempDelta, 1)}°C (${((thermalFactor - 1) * 100).toFixed(1)}% power)` },
+            { label: 'Adjusted Operating Efficiency', value: `${fmtNum(fieldEffPct, 2)}%`, barPct: Math.min(100, Math.round((fieldEffPct / 30) * 100)) },
+          ],
+          assumptions: [
+            'Modern commercial rooftop panels typically achieve 19%–23% efficiency under STC (25°C, 1,000 W/m²).',
+            'Rooftop cell temperatures frequently reach 50°C–65°C in hot climates, reducing real-world output by 8%–16%.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-performance-ratio-calculator': {
+      const actualKwh = parseNum(values, 'actualKwh', 'Actual Measured Energy Output', { min: 0.1, max: 10000000 });
+      if (actualKwh.error) return { error: actualKwh.error };
+      const capacityKw = parseNum(values, 'capacityKw', 'Installed Solar Capacity', { min: 0.1, max: 50000 });
+      if (capacityKw.error) return { error: capacityKw.error };
+      const irradianceKwhM2 = parseNum(values, 'irradianceKwhM2', 'Total Solar Irradiation (Period)', { min: 0.5, max: 5000 });
+      if (irradianceKwhM2.error) return { error: irradianceKwhM2.error };
+
+      const theoreticalKwh = capacityKw.value * irradianceKwhM2.value;
+      const prPct = (actualKwh.value / theoreticalKwh) * 100;
+      const lossPct = Math.max(0, 100 - prPct);
+      const lostKwh = Math.max(0, theoreticalKwh - actualKwh.value);
+      const statusLabel =
+        prPct >= 82
+          ? 'Excellent Performance'
+          : prPct >= 75
+          ? 'Healthy / Typical Rooftop'
+          : prPct >= 65
+          ? 'Moderate Losses — Check Dust/Shade'
+          : 'Low PR — Inspection Recommended';
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Solar Performance Ratio (PR)',
+          headlineValue: `${fmtNum(prPct, 1)}%`,
+          headlineSubtext: `${statusLabel} • Actual ${fmtNum(actualKwh.value, 0)} kWh vs Theoretical ${fmtNum(theoreticalKwh, 0)} kWh`,
+          metrics: [
+            { label: 'Performance Ratio', value: `${fmtNum(prPct, 1)}%`, sublabel: statusLabel, highlight: true },
+            { label: 'Total System Loss', value: `${fmtNum(lossPct, 1)}%`, sublabel: `${fmtNum(lostKwh, 0)} kWh lost` },
+            { label: 'Theoretical Max Yield', value: `${fmtNum(theoreticalKwh, 0)} kWh`, sublabel: 'At 100% STC ideal' },
+            { label: 'Specific Yield (Period)', value: `${fmtNum(actualKwh.value / capacityKw.value, 1)} kWh/kW`, sublabel: 'Per installed kW' },
+          ],
+          breakdownTitle: 'Actual vs Theoretical Yield (Estimate)',
+          breakdownRows: [
+            { label: 'Theoretical Irradiation Yield', value: `${fmtNum(theoreticalKwh, 0)} kWh`, barPct: 100 },
+            { label: 'Actual Measured AC Yield', value: `${fmtNum(actualKwh.value, 0)} kWh`, barPct: Math.min(100, Math.round(prPct)) },
+            { label: 'Combined Losses (Heat, Inverter, Dust, Wire)', value: `${fmtNum(lostKwh, 0)} kWh (${fmtNum(lossPct, 1)}%)`, barPct: Math.min(100, Math.round(lossPct)) },
+          ],
+          assumptions: [
+            'Performance Ratio (PR) benchmarks actual AC output against ideal STC output for the same solar irradiation.',
+            'Well-maintained grid-tied rooftop systems typically achieve 75%–85% PR; higher heat and dust lower PR.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-panel-cleaning-cost-calculator': {
+      const currency = values.currency || 'INR';
+      const systemKw = parseNum(values, 'systemKw', 'Solar System Capacity', { min: 0.2, max: 10000 });
+      if (systemKw.error) return { error: systemKw.error };
+      const annualGenKwh = parseNum(values, 'annualGenKwh', 'Annual Generation (Clean Baseline)', { min: 100, max: 50000000 });
+      if (annualGenKwh.error) return { error: annualGenKwh.error };
+      const tariff = parseNum(values, 'tariff', 'Electricity Tariff / Feed-in Value', { min: 0.01, max: 1000 });
+      if (tariff.error) return { error: tariff.error };
+      const dustLossPct = parseNum(values, 'dustLossPct', 'Estimated Dust / Soiling Loss', { min: 0, max: 45, allowZero: true });
+      if (dustLossPct.error) return { error: dustLossPct.error };
+      const costPerVisit = parseNum(values, 'costPerVisit', 'Cost per Cleaning Visit', { min: 0, allowZero: true });
+      if (costPerVisit.error) return { error: costPerVisit.error };
+      const visitsPerYear = parseNum(values, 'visitsPerYear', 'Cleaning Visits per Year', { min: 1, max: 52 });
+      if (visitsPerYear.error) return { error: visitsPerYear.error };
+
+      const annualCleaningCost = costPerVisit.value * visitsPerYear.value;
+      const lostKwhNoClean = annualGenKwh.value * (dustLossPct.value / 100);
+      const lostValueNoClean = lostKwhNoClean * tariff.value;
+      const recoverableValue = lostValueNoClean * 0.85;
+      const netAnnualBenefit = recoverableValue - annualCleaningCost;
+      const costPerKwVisit = costPerVisit.value / systemKw.value;
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Annual Cleaning Cost vs Benefit',
+          headlineValue: fmtCurrency(annualCleaningCost, currency, 0),
+          headlineSubtext: `Estimated dust-recovered energy value: ${fmtCurrency(recoverableValue, currency, 0)}/yr (Net gain: ${fmtCurrency(netAnnualBenefit, currency, 0)}/yr)`,
+          metrics: [
+            { label: 'Annual Cleaning Spend', value: fmtCurrency(annualCleaningCost, currency, 0), sublabel: `${visitsPerYear.value} visit(s)/yr`, highlight: true },
+            { label: 'Est. Value Recovered', value: fmtCurrency(recoverableValue, currency, 0), sublabel: `~${fmtNum(lostKwhNoClean * 0.85, 0)} kWh saved` },
+            { label: 'Net Annual Gain', value: fmtCurrency(netAnnualBenefit, currency, 0), sublabel: netAnnualBenefit >= 0 ? 'Positive ROI cleaning' : 'Consider DIY or fewer visits' },
+            { label: 'Cost / kW per Visit', value: fmtCurrency(costPerKwVisit, currency, 0), sublabel: `For ${systemKw.value} kW plant` },
+          ],
+          breakdownTitle: 'Soiling Loss vs Cleaning Budget (Estimate)',
+          breakdownRows: [
+            { label: 'Est. Energy Lost to Dust (Uncleaned)', value: `${fmtNum(lostKwhNoClean, 0)} kWh (${fmtCurrency(lostValueNoClean, currency, 0)})`, barPct: 100 },
+            { label: 'Est. Recoverable Value (85% eff.)', value: fmtCurrency(recoverableValue, currency, 0), barPct: 85 },
+            { label: 'Annual Paid Cleaning Expense', value: fmtCurrency(annualCleaningCost, currency, 0), barPct: Math.min(100, Math.round((annualCleaningCost / Math.max(lostValueNoClean, 1)) * 100)) },
+          ],
+          assumptions: [
+            'Assumes scheduled gentle water cleaning recovers ~85% of avoidable soiling/dust generation losses.',
+            'Rinse panels during cool morning or evening hours and avoid harsh chemicals or abrasive brushes.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-business-profit-calculator': {
+      const currency = values.currency || 'INR';
+      const capacityKw = parseNum(values, 'capacityKw', 'Commercial Plant Capacity', { min: 1, max: 50000 });
+      if (capacityKw.error) return { error: capacityKw.error };
+      const capex = parseNum(values, 'capex', 'Total Project Capital Cost', { min: 100 });
+      if (capex.error) return { error: capex.error };
+      const annualGenKwh = parseNum(values, 'annualGenKwh', 'Year-1 Solar Generation', { min: 100 });
+      if (annualGenKwh.error) return { error: annualGenKwh.error };
+      const tariffOrPpa = parseNum(values, 'tariffOrPpa', 'PPA Rate / Avoided Tariff', { min: 0.01, max: 1000 });
+      if (tariffOrPpa.error) return { error: tariffOrPpa.error };
+      const annualOpex = parseNum(values, 'annualOpex', 'Annual O&M + Insurance (OPEX)', { min: 0, allowZero: true });
+      if (annualOpex.error) return { error: annualOpex.error };
+      const years = parseNum(values, 'years', 'Contract / Project Life', { min: 5, max: 30 });
+      if (years.error) return { error: years.error };
+
+      const year1Revenue = annualGenKwh.value * tariffOrPpa.value;
+      const year1NetProfit = year1Revenue - annualOpex.value;
+      let totalRevenue = 0;
+      let totalOpex = 0;
+      for (let y = 0; y < years.value; y++) {
+        totalRevenue += year1Revenue * Math.pow(0.995, y);
+        totalOpex += annualOpex.value * Math.pow(1.03, y);
+      }
+      const totalNetProfit = totalRevenue - totalOpex - capex.value;
+      const roiPct = (totalNetProfit / capex.value) * 100;
+      const simplePayback = year1NetProfit > 0 ? capex.value / year1NetProfit : 999;
+
+      return {
+        result: {
+          headlineLabel: `Estimated ${years.value}-Year Net Business Profit`,
+          headlineValue: fmtCurrency(totalNetProfit, currency, 0),
+          headlineSubtext: `Total ROI: ${fmtNum(roiPct, 1)}% • Year-1 net operating cash flow: ${fmtCurrency(year1NetProfit, currency, 0)}`,
+          metrics: [
+            { label: 'Year-1 Gross Revenue', value: fmtCurrency(year1Revenue, currency, 0), sublabel: `${fmtNum(annualGenKwh.value, 0)} kWh output`, highlight: true },
+            { label: 'Year-1 Net Operating Profit', value: fmtCurrency(year1NetProfit, currency, 0), sublabel: 'Revenue minus OPEX' },
+            { label: 'Simple Payback', value: year1NetProfit > 0 ? `${fmtNum(simplePayback, 1)} Years` : 'N/A', sublabel: 'Before financing/taxes' },
+            { label: 'Capex per kW', value: fmtCurrency(capex.value / capacityKw.value, currency, 0), sublabel: `${capacityKw.value} kW plant` },
+          ],
+          breakdownTitle: `${years.value}-Year Project Cashflow Summary (Estimate)`,
+          breakdownRows: [
+            { label: 'Cumulative Gross Revenue', value: fmtCurrency(totalRevenue, currency, 0), barPct: 100 },
+            { label: 'Initial Capital Cost (CAPEX)', value: fmtCurrency(capex.value, currency, 0), barPct: Math.min(100, Math.round((capex.value / Math.max(totalRevenue, 1)) * 100)) },
+            { label: 'Cumulative O&M + Insurance', value: fmtCurrency(totalOpex, currency, 0), barPct: Math.min(100, Math.round((totalOpex / Math.max(totalRevenue, 1)) * 100)) },
+            { label: 'Estimated Lifetime Net Profit', value: fmtCurrency(totalNetProfit, currency, 0), barPct: Math.max(0, Math.min(100, Math.round((totalNetProfit / Math.max(totalRevenue, 1)) * 100))) },
+          ],
+          assumptions: [
+            'Models 0.5%/year panel degradation and 3%/year OPEX inflation over the entered project duration.',
+            'Excludes income tax, accelerated depreciation, land lease, and loan interest; consult a qualified financial advisor before investing.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-investment-calculator': {
+      const currency = values.currency || 'INR';
+      const systemCost = parseNum(values, 'systemCost', 'Total Solar Investment', { min: 100 });
+      if (systemCost.error) return { error: systemCost.error };
+      const downPaymentPct = parseNum(values, 'downPaymentPct', 'Down Payment Percentage', { min: 0, max: 100, allowZero: true });
+      if (downPaymentPct.error) return { error: downPaymentPct.error };
+      const interestRate = parseNum(values, 'interestRate', 'Annual Loan Interest Rate', { min: 0, max: 30, allowZero: true });
+      if (interestRate.error) return { error: interestRate.error };
+      const loanYears = parseNum(values, 'loanYears', 'Loan Tenure', { min: 1, max: 25 });
+      if (loanYears.error) return { error: loanYears.error };
+      const annualSavings = parseNum(values, 'annualSavings', 'Estimated Year-1 Annual Savings', { min: 1 });
+      if (annualSavings.error) return { error: annualSavings.error };
+      const horizonYears = parseNum(values, 'horizonYears', 'Total Analysis Horizon', { min: 5, max: 30 });
+      if (horizonYears.error) return { error: horizonYears.error };
+
+      const downPayment = systemCost.value * (downPaymentPct.value / 100);
+      const loanAmount = Math.max(0, systemCost.value - downPayment);
+      const monthlyRate = interestRate.value / 100 / 12;
+      const totalMonths = Math.round(loanYears.value * 12);
+      const monthlyEmi =
+        loanAmount === 0
+          ? 0
+          : monthlyRate === 0
+          ? loanAmount / totalMonths
+          : (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+            (Math.pow(1 + monthlyRate, totalMonths) - 1);
+      const totalLoanPayments = monthlyEmi * totalMonths;
+      const totalInterest = Math.max(0, totalLoanPayments - loanAmount);
+      const totalCostWithInterest = downPayment + totalLoanPayments;
+
+      let totalSavings = 0;
+      for (let y = 0; y < horizonYears.value; y++) {
+        totalSavings += annualSavings.value * Math.pow(1.03, y) * Math.pow(0.995, y);
+      }
+      const netGain = totalSavings - totalCostWithInterest;
+      const year1MonthlySavings = annualSavings.value / 12;
+
+      return {
+        result: {
+          headlineLabel: `Estimated ${horizonYears.value}-Year Financed Net Gain`,
+          headlineValue: fmtCurrency(netGain, currency, 0),
+          headlineSubtext: `Monthly loan payment: ${fmtCurrency(monthlyEmi, currency, 0)}/mo vs Year-1 monthly savings: ${fmtCurrency(year1MonthlySavings, currency, 0)}/mo`,
+          metrics: [
+            { label: 'Est. Monthly EMI', value: fmtCurrency(monthlyEmi, currency, 0), sublabel: `${loanYears.value} yr loan @ ${interestRate.value}%`, highlight: true },
+            { label: 'Down Payment', value: fmtCurrency(downPayment, currency, 0), sublabel: `${downPaymentPct.value}% upfront` },
+            { label: 'Total Interest Paid', value: fmtCurrency(totalInterest, currency, 0), sublabel: `On ${fmtCurrency(loanAmount, currency, 0)} principal` },
+            { label: 'Year-1 Savings / Mo', value: fmtCurrency(year1MonthlySavings, currency, 0), sublabel: 'Est. bill offset' },
+          ],
+          breakdownTitle: 'Financed Solar Investment Summary (Estimate)',
+          breakdownRows: [
+            { label: 'Principal Solar Cost', value: fmtCurrency(systemCost.value, currency, 0), barPct: Math.min(100, Math.round((systemCost.value / Math.max(totalSavings, 1)) * 100)) },
+            { label: 'Cumulative Financing Interest', value: fmtCurrency(totalInterest, currency, 0), barPct: Math.min(100, Math.round((totalInterest / Math.max(totalSavings, 1)) * 100)) },
+            { label: 'Total All-In Outlay', value: fmtCurrency(totalCostWithInterest, currency, 0), barPct: Math.min(100, Math.round((totalCostWithInterest / Math.max(totalSavings, 1)) * 100)) },
+            { label: `Est. ${horizonYears.value}-Yr Gross Savings`, value: fmtCurrency(totalSavings, currency, 0), barPct: 100 },
+          ],
+          assumptions: [
+            'Assumes 3%/year electricity rate escalation and 0.5%/year panel degradation.',
+            'Actual loan terms, processing fees, and credit eligibility vary by lender; figures are illustrative estimates only.',
+          ],
+        },
+      };
+    }
+
+    case 'renewable-energy-calculator': {
+      const solarKw = parseNum(values, 'solarKw', 'Solar PV Capacity', { min: 0, max: 50000, allowZero: true });
+      if (solarKw.error) return { error: solarKw.error };
+      const solarSunHrs = parseNum(values, 'solarSunHrs', 'Peak Sun Hours', { min: 1, max: 12 });
+      if (solarSunHrs.error) return { error: solarSunHrs.error };
+      const windKw = parseNum(values, 'windKw', 'Wind Turbine Capacity', { min: 0, max: 50000, allowZero: true });
+      if (windKw.error) return { error: windKw.error };
+      const windCfPct = parseNum(values, 'windCfPct', 'Wind Capacity Factor', { min: 5, max: 60 });
+      if (windCfPct.error) return { error: windCfPct.error };
+      const gridCo2Factor = parseNum(values, 'gridCo2Factor', 'Grid Carbon Intensity', { min: 0.05, max: 1.5 });
+      if (gridCo2Factor.error) return { error: gridCo2Factor.error };
+
+      if (solarKw.value === 0 && windKw.value === 0) {
+        return { error: 'Enter a Solar PV or Wind Turbine capacity greater than zero.' };
+      }
+
+      const annualSolarKwh = solarKw.value * solarSunHrs.value * 0.8 * 365;
+      const annualWindKwh = windKw.value * 8760 * (windCfPct.value / 100);
+      const totalAnnualKwh = annualSolarKwh + annualWindKwh;
+      const co2TonsAvoided = (totalAnnualKwh * gridCo2Factor.value) / 1000;
+      const equivalentTrees = Math.round(co2TonsAvoided * 45);
+      const solarShare = totalAnnualKwh > 0 ? (annualSolarKwh / totalAnnualKwh) * 100 : 0;
+      const windShare = totalAnnualKwh > 0 ? (annualWindKwh / totalAnnualKwh) * 100 : 0;
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Combined Renewable Energy Output',
+          headlineValue: `${fmtNum(totalAnnualKwh, 0)} kWh / year`,
+          headlineSubtext: `Avoids roughly ${fmtNum(co2TonsAvoided, 2)} metric tons of CO₂ per year (~${equivalentTrees.toLocaleString()} mature trees/yr equivalent)`,
+          metrics: [
+            { label: 'Est. Annual Solar Yield', value: `${fmtNum(annualSolarKwh, 0)} kWh`, sublabel: `${fmtNum(solarShare, 0)}% of total`, highlight: true },
+            { label: 'Est. Annual Wind Yield', value: `${fmtNum(annualWindKwh, 0)} kWh`, sublabel: `${fmtNum(windShare, 0)}% of total` },
+            { label: 'CO₂ Emissions Offset', value: `${fmtNum(co2TonsAvoided, 2)} t/yr`, sublabel: `at ${gridCo2Factor.value} kg/kWh` },
+            { label: 'Est. Daily Average', value: `${fmtNum(totalAnnualKwh / 365, 1)} kWh/d`, sublabel: 'Combined clean power' },
+          ],
+          breakdownTitle: 'Clean Energy Mix Breakdown (Estimate)',
+          breakdownRows: [
+            { label: `Solar PV (${solarKw.value} kW @ ${solarSunHrs.value} sun hrs)`, value: `${fmtNum(annualSolarKwh, 0)} kWh/yr (${fmtNum(solarShare, 1)}%)`, barPct: Math.round(solarShare) },
+            { label: `Wind (${windKw.value} kW @ ${windCfPct.value}% CF)`, value: `${fmtNum(annualWindKwh, 0)} kWh/yr (${fmtNum(windShare, 1)}%)`, barPct: Math.round(windShare) },
+            { label: 'Total Estimated Clean Generation', value: `${fmtNum(totalAnnualKwh, 0)} kWh/yr`, barPct: 100 },
+          ],
+          assumptions: [
+            'Solar output uses an 80% performance ratio; wind output uses your entered capacity factor across 8,760 hours/year.',
+            'CO₂ offset uses your entered grid emission factor; actual grid intensity varies by country and season.',
+          ],
+        },
+      };
+    }
+
+    case 'solar-vs-wind-comparison-calculator': {
+      const currency = values.currency || 'USD';
+      const systemKw = parseNum(values, 'systemKw', 'Target Rated Capacity', { min: 1, max: 10000 });
+      if (systemKw.error) return { error: systemKw.error };
+      const solarSunHrs = parseNum(values, 'solarSunHrs', 'Location Peak Sun Hours', { min: 1, max: 10 });
+      if (solarSunHrs.error) return { error: solarSunHrs.error };
+      const windCf = parseNum(values, 'windCf', 'Expected Wind Capacity Factor', { min: 5, max: 55 });
+      if (windCf.error) return { error: windCf.error };
+      const solarCostPerKw = parseNum(values, 'solarCostPerKw', 'Solar Installed Cost per kW', { min: 10 });
+      if (solarCostPerKw.error) return { error: solarCostPerKw.error };
+      const windCostPerKw = parseNum(values, 'windCostPerKw', 'Wind Installed Cost per kW', { min: 10 });
+      if (windCostPerKw.error) return { error: windCostPerKw.error };
+
+      const solarCapex = systemKw.value * solarCostPerKw.value;
+      const windCapex = systemKw.value * windCostPerKw.value;
+      const solarAnnualKwh = systemKw.value * solarSunHrs.value * 0.8 * 365;
+      const windAnnualKwh = systemKw.value * 8760 * (windCf.value / 100);
+      const solarCostPerAnnualKwh = solarCapex / Math.max(solarAnnualKwh * 20, 1);
+      const windCostPerAnnualKwh = windCapex / Math.max(windAnnualKwh * 20, 1);
+      const winner =
+        solarCostPerAnnualKwh <= windCostPerAnnualKwh
+          ? 'Solar PV (Lower Est. Cost/kWh)'
+          : 'Wind Power (Lower Est. Cost/kWh)';
+
+      return {
+        result: {
+          headlineLabel: 'Estimated Cost-Efficiency Comparison (20-Yr Simple)',
+          headlineValue: winner,
+          headlineSubtext: `Solar est. ${fmtCurrency(solarCostPerAnnualKwh, currency, 3)}/kWh vs Wind est. ${fmtCurrency(windCostPerAnnualKwh, currency, 3)}/kWh (CAPEX basis)`,
+          metrics: [
+            { label: 'Solar Annual Yield', value: `${fmtNum(solarAnnualKwh, 0)} kWh`, sublabel: `Cost: ${fmtCurrency(solarCapex, currency, 0)}`, highlight: true },
+            { label: 'Wind Annual Yield', value: `${fmtNum(windAnnualKwh, 0)} kWh`, sublabel: `Cost: ${fmtCurrency(windCapex, currency, 0)}` },
+            { label: 'Solar 20-Yr Capex/kWh', value: fmtCurrency(solarCostPerAnnualKwh, currency, 3), sublabel: 'Excl. O&M' },
+            { label: 'Wind 20-Yr Capex/kWh', value: fmtCurrency(windCostPerAnnualKwh, currency, 3), sublabel: 'Excl. O&M' },
+          ],
+          breakdownTitle: 'Side-by-Side Output Comparison (Estimate)',
+          breakdownRows: [
+            { label: 'Solar PV Capacity Factor', value: `${fmtNum((solarAnnualKwh / (systemKw.value * 8760)) * 100, 1)}% (${fmtNum(solarAnnualKwh, 0)} kWh/yr)`, barPct: Math.min(100, Math.round((solarAnnualKwh / Math.max(solarAnnualKwh, windAnnualKwh)) * 100)) },
+            { label: 'Wind Turbine Capacity Factor', value: `${fmtNum(windCf.value, 1)}% (${fmtNum(windAnnualKwh, 0)} kWh/yr)`, barPct: Math.min(100, Math.round((windAnnualKwh / Math.max(solarAnnualKwh, windAnnualKwh)) * 100)) },
+            { label: 'Solar Upfront Capital Cost', value: fmtCurrency(solarCapex, currency, 0), barPct: Math.min(100, Math.round((solarCapex / Math.max(solarCapex, windCapex)) * 100)) },
+            { label: 'Wind Upfront Capital Cost', value: fmtCurrency(windCapex, currency, 0), barPct: Math.min(100, Math.round((windCapex / Math.max(solarCapex, windCapex)) * 100)) },
+          ],
+          assumptions: [
+            'Comparison divides upfront CAPEX by 20 years of flat generation; excludes O&M (wind turbines generally have higher moving-part maintenance than solar panels).',
+            'Actual wind turbine feasibility strongly requires a professional on-site wind speed assessment.',
+          ],
+        },
+      };
+    }
+
     default:
       return { error: 'Calculator not found.' };
   }

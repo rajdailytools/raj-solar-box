@@ -14,6 +14,8 @@ function buildSitemapXml(): string {
   const urls: { loc: string; priority: string; changefreq: string }[] = [
     { loc: `${siteUrl}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${siteUrl}/tools`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${siteUrl}/categories`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${siteUrl}/countries`, priority: '0.9', changefreq: 'weekly' },
   ];
 
   COUNTRIES.forEach((country) => {
@@ -28,7 +30,9 @@ function buildSitemapXml(): string {
   });
 
   TOOL_CATEGORIES.forEach((cat) => {
-    const hasTools = publishedTools.some((t) => t.category === cat.id);
+    const hasTools = publishedTools.some(
+      (t) => t.category === cat.id || (t.secondaryCategories?.includes(cat.id) ?? false)
+    );
     if (hasTools) {
       urls.push({
         loc: `${siteUrl}/category/${cat.slug}`,

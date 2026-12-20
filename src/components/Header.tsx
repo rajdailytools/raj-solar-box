@@ -1,178 +1,224 @@
-import { useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import {
+  Bookmark,
+  Globe,
+  Heart,
+  Layers,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { Logo } from './Logo';
+import { COUNTRIES } from '../data/countries';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenSearch: () => void;
+  bookmarksCount?: number;
 }
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/tools', label: 'Solar Tools' },
-  { to: '/#countries', label: 'Countries', isHash: true },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
-];
-
-export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function Header({
+  theme,
+  onToggleTheme,
+  onOpenSearch,
+  bookmarksCount = 0,
+}: HeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
-  const handleCountriesClick = () => {
-    setMobileOpen(false);
-    if (location.pathname === '/') {
-      const el = document.getElementById('countries');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        onOpenSearch();
       }
-    }
-    navigate('/#countries');
-    setTimeout(() => {
-      const el = document.getElementById('countries');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 80);
-  };
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onOpenSearch]);
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `px-3 py-1.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap ${
+      isActive
+        ? 'bg-white/20 text-[#FFC928] shadow-inner'
+        : 'text-white/90 hover:text-white hover:bg-white/10'
+    }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F5FAF5]/95 dark:bg-[#0B1710]/95 backdrop-blur-md border-b border-[#DCE8D8] dark:border-[#1E3A2A]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-        <Link
-          to="/"
-          onClick={() => setMobileOpen(false)}
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] rounded-xl"
-          aria-label="RajSolarBox Home"
-        >
-          <Logo size="sm" />
-        </Link>
+    <header className="sticky top-0 z-40 px-2.5 sm:px-4 pt-2 sm:pt-2.5">
+      <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-[20px] bg-gradient-to-r from-[#073B5C] via-[#06528A] to-[#0878D1] border border-[#38BDF8]/30 shadow-[0_10px_28px_-8px_rgba(7,59,92,0.55)]">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-5 h-14 sm:h-16">
+          {/* Left: Hamburger + Brand Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
 
-        {/* Desktop navigation */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary Navigation">
-          {NAV_LINKS.map((item) =>
-            item.isHash ? (
-              <button
-                key={item.to}
-                type="button"
-                onClick={handleCountriesClick}
-                className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  location.pathname.startsWith('/country/')
-                    ? 'text-[#14532D] dark:text-[#34D399] font-semibold'
-                    : 'text-[#64756E] dark:text-[#97B09F] hover:text-[#14532D] dark:hover:text-[#EFF7F1]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ) : (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-                    isActive
-                      ? 'text-[#14532D] dark:text-[#34D399] font-semibold'
-                      : 'text-[#64756E] dark:text-[#97B09F] hover:text-[#14532D] dark:hover:text-[#EFF7F1]'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            )
-          )}
-        </nav>
+            <Link
+              to="/"
+              className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC928] rounded-lg"
+              aria-label="RajSolarBox Home"
+            >
+              <Logo size="md" variant="dark" />
+            </Link>
+          </div>
 
-        {/* RajToolBox-style rounded icon action buttons */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label="Search solar calculators and tools"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white dark:bg-[#112218] border border-[#DCE8D8] dark:border-[#1E3A2A] shadow-xs flex items-center justify-center text-[#14532D] dark:text-[#34D399] hover:border-[#059669] hover:bg-[#F5FAF5] dark:hover:bg-[#173022] transition-colors cursor-pointer"
+          {/* Center: Desktop Primary Navigation */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden lg:flex items-center gap-1"
           >
-            <Search className="w-[18px] h-[18px]" />
-          </button>
+            <NavLink to="/" end className={navLinkClass}>
+              Home
+            </NavLink>
+            <NavLink to="/tools" className={navLinkClass}>
+              Tools
+            </NavLink>
+            <NavLink to="/categories" className={navLinkClass}>
+              Categories
+            </NavLink>
+            <NavLink to="/countries" className={navLinkClass}>
+              Countries
+            </NavLink>
+            <NavLink to="/saved" className={navLinkClass}>
+              Saved
+            </NavLink>
+            <NavLink to="/about" className={navLinkClass}>
+              About
+            </NavLink>
+          </nav>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white dark:bg-[#112218] border border-[#DCE8D8] dark:border-[#1E3A2A] shadow-xs flex items-center justify-center text-[#14532D] dark:text-[#EAB308] hover:border-[#059669] hover:bg-[#F5FAF5] dark:hover:bg-[#173022] transition-colors cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-[18px] h-[18px]" />
-            ) : (
-              <Moon className="w-[18px] h-[18px]" />
-            )}
-          </button>
+          {/* Right: Search, Saved Heart, Theme Toggle */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Search solar tools"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/15 transition-colors cursor-pointer"
+            >
+              <Search className="w-[18px] h-[18px]" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            className="md:hidden w-10 h-10 rounded-xl bg-white dark:bg-[#112218] border border-[#DCE8D8] dark:border-[#1E3A2A] shadow-xs flex items-center justify-center text-[#193326] dark:text-[#EFF7F1] hover:border-[#059669] transition-colors cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+            <Link
+              to="/saved"
+              aria-label={`Saved solar tools${bookmarksCount > 0 ? ` (${bookmarksCount})` : ''}`}
+              className="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/15 transition-colors"
+            >
+              <Heart className="w-[18px] h-[18px]" />
+              {bookmarksCount > 0 && (
+                <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FFC928] text-[#073B5C] text-[10px] font-extrabold leading-[15px] text-center tabular-nums shadow">
+                  {bookmarksCount > 9 ? '9+' : bookmarksCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-white hover:bg-white/15 transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-[18px] h-[18px] text-[#FFC928]" />
+              ) : (
+                <Moon className="w-[18px] h-[18px]" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav
-          className="md:hidden border-t border-[#DCE8D8] dark:border-[#1E3A2A] bg-white dark:bg-[#0F1E15] px-4 py-4 shadow-lg"
-          aria-label="Mobile Navigation"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) =>
-              item.isHash ? (
-                <button
-                  key={item.to}
-                  type="button"
-                  onClick={handleCountriesClick}
-                  className={`text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                    location.pathname.startsWith('/country/')
-                      ? 'bg-[#14532D]/10 dark:bg-[#059669]/20 text-[#14532D] dark:text-[#34D399] font-semibold'
-                      : 'text-[#193326] dark:text-[#EFF7F1] hover:bg-[#F5FAF5] dark:hover:bg-[#173022]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ) : (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#14532D]/10 dark:bg-[#059669]/20 text-[#14532D] dark:text-[#34D399] font-semibold'
-                        : 'text-[#193326] dark:text-[#EFF7F1] hover:bg-[#F5FAF5] dark:hover:bg-[#173022]'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              )
-            )}
-            <div className="border-t border-[#DCE8D8] dark:border-[#1E3A2A] my-2 pt-2 flex flex-wrap gap-x-4 gap-y-2 px-3.5 text-xs text-[#64756E] dark:text-[#97B09F]">
-              <Link to="/privacy-policy" onClick={() => setMobileOpen(false)} className="hover:text-[#14532D] dark:hover:text-[#34D399]">
-                Privacy Policy
+      {/* Mobile / Tablet Slide-Down Drawer */}
+      {menuOpen && (
+        <div className="lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-white dark:bg-[#0D2038] border border-[#D5E4F5] dark:border-[#1B3656] shadow-2xl overflow-hidden animate-fade-up">
+          <div className="p-4 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                to="/"
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F3F7FF] dark:bg-[#071426] text-sm font-bold text-[#102A43] dark:text-white hover:border-[#0878D1]"
+              >
+                <Sun className="w-4 h-4 text-[#0878D1]" /> Home
               </Link>
-              <Link to="/terms-and-conditions" onClick={() => setMobileOpen(false)} className="hover:text-[#14532D] dark:hover:text-[#34D399]">
-                Terms
+              <Link
+                to="/tools"
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F3F7FF] dark:bg-[#071426] text-sm font-bold text-[#102A43] dark:text-white"
+              >
+                <Wrench className="w-4 h-4 text-[#16A765]" /> All Tools
               </Link>
-              <Link to="/disclaimer" onClick={() => setMobileOpen(false)} className="hover:text-[#14532D] dark:hover:text-[#34D399]">
-                Disclaimer
+              <Link
+                to="/categories"
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F3F7FF] dark:bg-[#071426] text-sm font-bold text-[#102A43] dark:text-white"
+              >
+                <Layers className="w-4 h-4 text-[#7C3AED]" /> Categories
+              </Link>
+              <Link
+                to="/saved"
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F3F7FF] dark:bg-[#071426] text-sm font-bold text-[#102A43] dark:text-white"
+              >
+                <Bookmark className="w-4 h-4 text-[#FFC928]" /> Saved ({bookmarksCount})
               </Link>
             </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-2 px-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#526B82] dark:text-[#8FB0CE] flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-[#06B6D4]" /> Select Country
+                </span>
+                <Link
+                  to="/countries"
+                  className="text-xs font-bold text-[#7C3AED] dark:text-[#A78BFA]"
+                >
+                  View All →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {COUNTRIES.map((c) => (
+                  <Link
+                    key={c.code}
+                    to={`/country/${c.slug}`}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#102A43] dark:text-[#E2EDF8] hover:bg-[#F3F7FF] dark:hover:bg-[#132C4A]"
+                  >
+                    <span className="text-base leading-none">{c.flag}</span>
+                    <span className="truncate">{c.shortName}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2 border-t border-[#D5E4F5] dark:border-[#1B3656] text-xs font-semibold text-[#526B82] dark:text-[#8FB0CE]">
+              <Link to="/about" className="hover:text-[#0878D1]">About</Link>
+              <Link to="/contact" className="hover:text-[#0878D1]">Contact</Link>
+              <Link to="/privacy-policy" className="hover:text-[#0878D1]">Privacy</Link>
+              <Link to="/disclaimer" className="hover:text-[#0878D1]">Disclaimer</Link>
+              <a
+                href="https://rajsolarbox.info/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#16A765] font-bold hover:underline"
+              >
+                Solar Guides (RajSolarBox.info) ↗
+              </a>
+            </div>
           </div>
-        </nav>
+        </div>
       )}
     </header>
   );

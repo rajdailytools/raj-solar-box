@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { BottomNav } from './components/BottomNav';
 import { SearchModal } from './components/SearchModal';
 import { HomePage } from './pages/HomePage';
 import { ToolsIndexPage } from './pages/ToolsIndexPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { CountryPage } from './pages/CountryPage';
 import { CategoryPage } from './pages/CategoryPage';
+import { CategoriesIndexPage } from './pages/CategoriesIndexPage';
+import { CountriesIndexPage } from './pages/CountriesIndexPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import {
   AboutPage,
   ContactPage,
@@ -36,7 +40,7 @@ function ScrollToTop() {
 
 function AppShell() {
   const { theme, toggleTheme } = useTheme();
-  const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
+  const { bookmarks, isBookmarked, toggleBookmark, clearBookmarks } = useBookmarks();
   const {
     preferredCountry,
     rememberCountry,
@@ -46,14 +50,17 @@ function AppShell() {
   } = useCountryPreference();
   const [searchOpen, setSearchOpen] = useState(false);
 
+  const activeCountryProp = preferredCountry === 'all' ? undefined : preferredCountry;
+
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F5FAF5] dark:bg-[#0B1710] text-[#193326] dark:text-[#EFF7F1] transition-colors duration-200">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F3F7FF] dark:bg-[#071426] text-[#102A43] dark:text-[#EFF6FF] transition-colors duration-200">
       <ScrollToTop />
       <AdsterraSocialBar />
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
+        bookmarksCount={bookmarks.length}
       />
 
       <main className="flex-1">
@@ -65,7 +72,7 @@ function AppShell() {
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
                 bookmarksCount={bookmarks.length}
-                preferredCountry={preferredCountry}
+                preferredCountry={activeCountryProp}
                 rememberCountry={rememberCountry}
                 onSelectCountry={setPreferredCountry}
                 onToggleRememberCountry={setRememberCountry}
@@ -78,7 +85,7 @@ function AppShell() {
               <ToolsIndexPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={preferredCountry}
+                preferredCountry={activeCountryProp}
               />
             }
           />
@@ -93,15 +100,8 @@ function AppShell() {
             }
           />
           <Route
-            path="/country/:slug"
-            element={
-              <CountryPage
-                isBookmarked={isBookmarked}
-                onToggleBookmark={toggleBookmark}
-                preferredCountry={preferredCountry}
-                onSelectAndRememberCountry={selectAndRememberCountry}
-              />
-            }
+            path="/categories"
+            element={<CategoriesIndexPage />}
           />
           <Route
             path="/category/:slug"
@@ -109,7 +109,52 @@ function AppShell() {
               <CategoryPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={preferredCountry}
+                preferredCountry={activeCountryProp}
+              />
+            }
+          />
+          <Route
+            path="/countries"
+            element={
+              <CountriesIndexPage
+                preferredCountry={activeCountryProp}
+                rememberCountry={rememberCountry}
+                onSelectCountry={setPreferredCountry}
+                onToggleRememberCountry={setRememberCountry}
+              />
+            }
+          />
+          <Route
+            path="/country/:slug"
+            element={
+              <CountryPage
+                isBookmarked={isBookmarked}
+                onToggleBookmark={toggleBookmark}
+                preferredCountry={activeCountryProp}
+                onSelectAndRememberCountry={selectAndRememberCountry}
+              />
+            }
+          />
+          <Route
+            path="/country/:slug/:categorySlug"
+            element={
+              <CountryPage
+                isBookmarked={isBookmarked}
+                onToggleBookmark={toggleBookmark}
+                preferredCountry={activeCountryProp}
+                onSelectAndRememberCountry={selectAndRememberCountry}
+              />
+            }
+          />
+          <Route
+            path="/saved"
+            element={
+              <SavedToolsPage
+                bookmarks={bookmarks}
+                isBookmarked={isBookmarked}
+                onToggleBookmark={toggleBookmark}
+                onClearAll={clearBookmarks}
+                preferredCountry={activeCountryProp}
               />
             }
           />
@@ -122,11 +167,12 @@ function AppShell() {
         </Routes>
       </main>
 
-      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6">
         <Adsterra320x50 />
       </div>
 
       <Footer />
+      <BottomNav bookmarksCount={bookmarks.length} />
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );

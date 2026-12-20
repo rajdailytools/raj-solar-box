@@ -305,11 +305,11 @@ function ToolCalculatorView({
             {/* Tool Header Card */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#14532D]/10 dark:bg-[#059669]/20 text-[#14532D] dark:text-[#34D399] flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-[#073B5C]/10 dark:bg-[#0878D1]/20 text-[#073B5C] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
                   <ToolIcon name={tool.icon} className="w-7 h-7" />
                 </div>
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#059669] dark:text-[#34D399] mb-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0878D1] dark:text-[#38BDF8] mb-1">
                     <span>{tool.category}</span>
                     <span aria-hidden="true">&middot;</span>
                     <span>{tool.toolType}</span>
@@ -323,10 +323,10 @@ function ToolCalculatorView({
                       </>
                     )}
                   </div>
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#193326] dark:text-[#EFF7F1] tracking-tight mb-2">
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight mb-2">
                     {tool.name}
                   </h1>
-                  <p className="text-sm sm:text-base text-[#64756E] dark:text-[#97B09F] max-w-2xl leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#526B82] dark:text-[#9CB8D4] max-w-2xl leading-relaxed">
                     {tool.description}
                   </p>
                 </div>
@@ -338,24 +338,24 @@ function ToolCalculatorView({
                 aria-pressed={bookmarked}
                 className={`self-start inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   bookmarked
-                    ? 'bg-[#EAB308]/15 border-[#EAB308] text-[#193326] dark:text-[#FEF08A]'
-                    : 'bg-white dark:bg-[#112218] border-[#DCE8D8] dark:border-[#1E3A2A] text-[#64756E] dark:text-[#97B09F] hover:border-[#059669]'
+                    ? 'bg-[#FFC928]/15 border-[#FFC928] text-[#102A43] dark:text-[#FEF08A]'
+                    : 'bg-white dark:bg-[#0D2038] border-[#D5E4F5] dark:border-[#1B3656] text-[#526B82] dark:text-[#9CB8D4] hover:border-[#0878D1]'
                 }`}
               >
-                <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current text-[#EAB308]' : ''}`} />
+                <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current text-[#FFC928]' : ''}`} />
                 {bookmarked ? 'Bookmarked' : 'Save Tool'}
               </button>
             </div>
           </div>
 
           {/* INTERACTIVE CALCULATOR CARD */}
-          <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] shadow-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#DCE8D8] dark:border-[#1E3A2A] bg-[#F5FAF5]/70 dark:bg-[#0F1F16] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#193326] dark:text-[#EFF7F1]">
-                <Calculator className="w-4 h-4 text-[#059669]" />
+          <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] shadow-sm overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#D5E4F5] dark:border-[#1B3656] bg-[#F3F7FF]/70 dark:bg-[#0A1A2E] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#102A43] dark:text-[#EFF6FF]">
+                <Calculator className="w-4 h-4 text-[#0878D1]" />
                 <span>Enter Your Parameters</span>
               </div>
-              <span className="text-xs text-[#64756E] dark:text-[#97B09F]">
+              <span className="text-xs text-[#526B82] dark:text-[#9CB8D4]">
                 All inputs stay in your browser
               </span>
             </div>
@@ -364,7 +364,7 @@ function ToolCalculatorView({
               {/* Quick City Latitude Presets for Solar Panel Angle Calculator */}
               {tool.slug === 'solar-panel-angle-calculator' && (
                 <div>
-                  <p className="text-xs font-semibold text-[#64756E] dark:text-[#97B09F] mb-2">
+                  <p className="text-xs font-semibold text-[#526B82] dark:text-[#9CB8D4] mb-2">
                     Quick Global City Latitude Presets:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -381,7 +381,7 @@ function ToolCalculatorView({
                             setResult(outcome.result);
                           }
                         }}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F5FAF5] dark:bg-[#0F1F16] border border-[#DCE8D8] dark:border-[#1E3A2A] text-[#193326] dark:text-[#EFF7F1] hover:border-[#059669] transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F3F7FF] dark:bg-[#0A1A2E] border border-[#D5E4F5] dark:border-[#1B3656] text-[#102A43] dark:text-[#EFF6FF] hover:border-[#0878D1] transition-colors cursor-pointer"
                       >
                         {city.label}
                       </button>
@@ -396,7 +396,7 @@ function ToolCalculatorView({
                   <div key={field.key} className="space-y-1.5">
                     <label
                       htmlFor={`input-${field.key}`}
-                      className="block text-sm font-semibold text-[#193326] dark:text-[#EFF7F1]"
+                      className="block text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF]"
                     >
                       {field.label}
                     </label>
@@ -407,7 +407,7 @@ function ToolCalculatorView({
                         onChange={(e) =>
                           setValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm text-[#193326] dark:text-[#EFF7F1] focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] focus:outline-none focus:border-[#0878D1] focus:ring-2 focus:ring-[#0878D1]/20"
                       >
                         {field.options.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -426,19 +426,19 @@ function ToolCalculatorView({
                             setValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                           }
                           placeholder={field.placeholder ?? String(field.defaultValue)}
-                          className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm text-[#193326] dark:text-[#EFF7F1] tabular-nums focus:outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 ${
+                          className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] tabular-nums focus:outline-none focus:border-[#0878D1] focus:ring-2 focus:ring-[#0878D1]/20 ${
                             field.unit ? 'pr-20' : ''
                           }`}
                         />
                         {field.unit && (
-                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#64756E] dark:text-[#86A391] pointer-events-none">
+                          <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#526B82] dark:text-[#8FB0CE] pointer-events-none">
                             {field.unit}
                           </span>
                         )}
                       </div>
                     )}
                     {field.helperText && (
-                      <p className="text-xs text-[#64756E] dark:text-[#86A391] leading-snug">
+                      <p className="text-xs text-[#526B82] dark:text-[#8FB0CE] leading-snug">
                         {field.helperText}
                       </p>
                     )}
@@ -450,22 +450,22 @@ function ToolCalculatorView({
               {tool.isApplianceBuilder && (
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-sm font-bold text-[#193326] dark:text-[#EFF7F1]">
+                    <h2 className="text-sm font-bold text-[#102A43] dark:text-[#EFF6FF]">
                       Household / Office Appliances
                     </h2>
                     <button
                       type="button"
                       onClick={addApplianceRow}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#14532D]/10 dark:bg-[#059669]/20 text-[#14532D] dark:text-[#34D399] hover:bg-[#14532D]/20 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#073B5C]/10 dark:bg-[#0878D1]/20 text-[#073B5C] dark:text-[#38BDF8] hover:bg-[#073B5C]/20 transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Appliance
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto border border-[#DCE8D8] dark:border-[#1E3A2A] rounded-xl">
+                  <div className="overflow-x-auto border border-[#D5E4F5] dark:border-[#1B3656] rounded-xl">
                     <table className="w-full text-left text-sm min-w-[560px]">
-                      <thead className="bg-[#F5FAF5] dark:bg-[#0F1F16] text-xs font-semibold uppercase tracking-wider text-[#64756E] dark:text-[#97B09F]">
+                      <thead className="bg-[#F3F7FF] dark:bg-[#0A1A2E] text-xs font-semibold uppercase tracking-wider text-[#526B82] dark:text-[#9CB8D4]">
                         <tr>
                           <th className="px-3 py-2.5">Appliance</th>
                           <th className="px-3 py-2.5 w-28">Watts (W)</th>
@@ -474,7 +474,7 @@ function ToolCalculatorView({
                           <th className="px-3 py-2.5 w-14 text-center">Remove</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DCE8D8] dark:divide-[#1E3A2A]">
+                      <tbody className="divide-y divide-[#D5E4F5] dark:divide-[#1B3656]">
                         {appliances.map((row) => (
                           <tr key={row.id}>
                             <td className="p-2">
@@ -483,7 +483,7 @@ function ToolCalculatorView({
                                 aria-label="Appliance name"
                                 value={row.name}
                                 onChange={(e) => updateAppliance(row.id, 'name', e.target.value)}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm text-[#193326] dark:text-[#EFF7F1]"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF]"
                               />
                             </td>
                             <td className="p-2">
@@ -493,7 +493,7 @@ function ToolCalculatorView({
                                 aria-label="Appliance wattage"
                                 value={row.watts}
                                 onChange={(e) => updateAppliance(row.id, 'watts', e.target.value)}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm tabular-nums text-[#193326] dark:text-[#EFF7F1]"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm tabular-nums text-[#102A43] dark:text-[#EFF6FF]"
                               />
                             </td>
                             <td className="p-2">
@@ -503,7 +503,7 @@ function ToolCalculatorView({
                                 aria-label="Appliance quantity"
                                 value={row.quantity}
                                 onChange={(e) => updateAppliance(row.id, 'quantity', e.target.value)}
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm tabular-nums text-[#193326] dark:text-[#EFF7F1]"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm tabular-nums text-[#102A43] dark:text-[#EFF6FF]"
                               />
                             </td>
                             <td className="p-2">
@@ -517,7 +517,7 @@ function ToolCalculatorView({
                                 onChange={(e) =>
                                   updateAppliance(row.id, 'hoursPerDay', e.target.value)
                                 }
-                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-sm tabular-nums text-[#193326] dark:text-[#EFF7F1]"
+                                className="w-full px-2.5 py-1.5 rounded-lg bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm tabular-nums text-[#102A43] dark:text-[#EFF6FF]"
                               />
                             </td>
                             <td className="p-2 text-center">
@@ -525,7 +525,7 @@ function ToolCalculatorView({
                                 type="button"
                                 onClick={() => removeApplianceRow(row.id)}
                                 aria-label={`Remove ${row.name}`}
-                                className="p-1.5 rounded-lg text-[#64756E] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#526B82] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -553,7 +553,7 @@ function ToolCalculatorView({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#14532D] to-[#059669] hover:from-[#166534] hover:to-[#047857] text-white font-semibold text-sm shadow-sm transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#073B5C] to-[#0878D1] hover:from-[#166534] hover:to-[#047857] text-white font-semibold text-sm shadow-sm transition-all cursor-pointer"
                 >
                   <Calculator className="w-4 h-4" />
                   Calculate Estimate
@@ -561,7 +561,7 @@ function ToolCalculatorView({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F5FAF5] dark:bg-[#0F1F16] hover:bg-[#DCE8D8]/60 dark:hover:bg-[#173022] text-[#193326] dark:text-[#EFF7F1] border border-[#DCE8D8] dark:border-[#1E3A2A] font-semibold text-sm transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F3F7FF] dark:bg-[#0A1A2E] hover:bg-[#D5E4F5]/60 dark:hover:bg-[#173022] text-[#102A43] dark:text-[#EFF6FF] border border-[#D5E4F5] dark:border-[#1B3656] font-semibold text-sm transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Reset Defaults
@@ -571,9 +571,9 @@ function ToolCalculatorView({
 
             {/* CALCULATION RESULTS PANEL */}
             {result && (
-              <div className="border-t border-[#DCE8D8] dark:border-[#1E3A2A] p-6 bg-[#F5FAF5]/50 dark:bg-[#0D1C13] space-y-6">
+              <div className="border-t border-[#D5E4F5] dark:border-[#1B3656] p-6 bg-[#F3F7FF]/50 dark:bg-[#0D1C13] space-y-6">
                 {/* Primary Result Banner */}
-                <div className="rounded-2xl bg-gradient-to-br from-[#14532D] to-[#059669] p-6 text-white shadow-sm">
+                <div className="rounded-2xl bg-gradient-to-br from-[#073B5C] to-[#0878D1] p-6 text-white shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#FDE047]">
                       {result.headlineLabel}
@@ -601,16 +601,16 @@ function ToolCalculatorView({
                   {result.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="bg-white dark:bg-[#112218] rounded-xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-4"
+                      className="bg-white dark:bg-[#0D2038] rounded-xl border border-[#D5E4F5] dark:border-[#1B3656] p-4"
                     >
-                      <p className="text-xs font-medium text-[#64756E] dark:text-[#97B09F] mb-1">
+                      <p className="text-xs font-medium text-[#526B82] dark:text-[#9CB8D4] mb-1">
                         {metric.label}
                       </p>
-                      <p className="text-lg font-bold text-[#193326] dark:text-[#EFF7F1] tabular-nums">
+                      <p className="text-lg font-bold text-[#102A43] dark:text-[#EFF6FF] tabular-nums">
                         {metric.value}
                       </p>
                       {metric.sublabel && (
-                        <p className="text-xs text-[#059669] dark:text-[#34D399] mt-0.5">
+                        <p className="text-xs text-[#0878D1] dark:text-[#38BDF8] mt-0.5">
                           {metric.sublabel}
                         </p>
                       )}
@@ -620,37 +620,37 @@ function ToolCalculatorView({
 
                 {/* Breakdown Table with Visual Progress Bars */}
                 {result.breakdownRows && result.breakdownRows.length > 0 && (
-                  <div className="bg-white dark:bg-[#112218] rounded-xl border border-[#DCE8D8] dark:border-[#1E3A2A] overflow-hidden">
-                    <div className="px-4 py-3 border-b border-[#DCE8D8] dark:border-[#1E3A2A] bg-[#F5FAF5]/60 dark:bg-[#0F1F16]">
-                      <h3 className="text-sm font-bold text-[#193326] dark:text-[#EFF7F1]">
+                  <div className="bg-white dark:bg-[#0D2038] rounded-xl border border-[#D5E4F5] dark:border-[#1B3656] overflow-hidden">
+                    <div className="px-4 py-3 border-b border-[#D5E4F5] dark:border-[#1B3656] bg-[#F3F7FF]/60 dark:bg-[#0A1A2E]">
+                      <h3 className="text-sm font-bold text-[#102A43] dark:text-[#EFF6FF]">
                         {result.breakdownTitle || 'Calculation Breakdown (Estimate)'}
                       </h3>
                     </div>
-                    <div className="divide-y divide-[#DCE8D8]/70 dark:divide-[#1E3A2A]">
+                    <div className="divide-y divide-[#D5E4F5]/70 dark:divide-[#1B3656]">
                       {result.breakdownRows.map((row) => (
                         <div key={row.label} className="px-4 py-3 space-y-2 text-sm">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                             <div>
-                              <span className="text-[#193326] dark:text-[#EFF7F1] font-medium">
+                              <span className="text-[#102A43] dark:text-[#EFF6FF] font-medium">
                                 {row.label}
                               </span>
                               {row.note && (
-                                <span className="block text-xs text-[#64756E] dark:text-[#86A391]">
+                                <span className="block text-xs text-[#526B82] dark:text-[#8FB0CE]">
                                   {row.note}
                                 </span>
                               )}
                             </div>
-                            <span className="font-semibold text-[#14532D] dark:text-[#34D399] tabular-nums">
+                            <span className="font-semibold text-[#073B5C] dark:text-[#38BDF8] tabular-nums">
                               {row.value}
                             </span>
                           </div>
                           {typeof row.barPct === 'number' && (
                             <div
-                              className="w-full h-1.5 rounded-full bg-[#DCE8D8]/70 dark:bg-[#1E3A2A] overflow-hidden"
+                              className="w-full h-1.5 rounded-full bg-[#D5E4F5]/70 dark:bg-[#1B3656] overflow-hidden"
                               aria-hidden="true"
                             >
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#14532D] to-[#059669]"
+                                className="h-full rounded-full bg-gradient-to-r from-[#073B5C] to-[#0878D1]"
                                 style={{ width: `${Math.max(2, Math.min(100, row.barPct))}%` }}
                               />
                             </div>
@@ -662,26 +662,26 @@ function ToolCalculatorView({
                 )}
 
                 {/* Assumptions & Estimate Notice */}
-                <div className="rounded-xl bg-white dark:bg-[#112218] border border-[#DCE8D8] dark:border-[#1E3A2A] p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#14532D] dark:text-[#EAB308]">
+                <div className="rounded-xl bg-white dark:bg-[#0D2038] border border-[#D5E4F5] dark:border-[#1B3656] p-4 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#073B5C] dark:text-[#FFC928]">
                     <Info className="w-4 h-4 shrink-0" />
                     <span>Assumptions &amp; Estimate Notice</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs sm:text-sm text-[#64756E] dark:text-[#97B09F]">
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[#526B82] dark:text-[#9CB8D4]">
                     {result.assumptions.map((note) => (
                       <li key={note} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-1" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0878D1] shrink-0 mt-1" />
                         <span>{note}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-xs text-[#64756E] dark:text-[#86A391] pt-1">
+                  <p className="text-xs text-[#526B82] dark:text-[#8FB0CE] pt-1">
                     All results are estimates only. Actual solar generation, costs and savings depend
                     on local irradiance, shading, installation quality, utility tariffs and site
                     conditions.{' '}
                     <Link
                       to="/disclaimer"
-                      className="underline hover:text-[#14532D] dark:hover:text-[#34D399]"
+                      className="underline hover:text-[#073B5C] dark:hover:text-[#38BDF8]"
                     >
                       Read full disclaimer
                     </Link>
@@ -693,11 +693,11 @@ function ToolCalculatorView({
           </section>
 
           {/* HOW TO USE THIS TOOL */}
-          <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-6 space-y-4">
+          <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ListChecks className="w-5 h-5 text-[#059669]" />
-                <h2 className="text-xl font-bold text-[#193326] dark:text-[#EFF7F1]">
+                <ListChecks className="w-5 h-5 text-[#0878D1]" />
+                <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
                   How to Use This Tool
                 </h2>
               </div>
@@ -706,14 +706,14 @@ function ToolCalculatorView({
                   href={tool.infoGuideUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#14532D] dark:text-[#34D399] hover:text-[#059669]"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#073B5C] dark:text-[#38BDF8] hover:text-[#0878D1]"
                 >
                   Learn how to use this solar calculator
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </div>
-            <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] text-[#64756E] dark:text-[#97B09F]">
+            <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] text-[#526B82] dark:text-[#9CB8D4]">
               {tool.howToUse.map((step) => (
                 <li key={step}>{step}</li>
               ))}
@@ -723,17 +723,17 @@ function ToolCalculatorView({
           {/* FORMULA, WORKED EXAMPLE & EXPLANATION SECTIONS */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Calculation Formula */}
-            <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#193326] dark:text-[#EFF7F1]">
+            <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#102A43] dark:text-[#EFF6FF]">
                 {tool.formulaTitle}
               </h2>
-              <pre className="p-4 rounded-xl bg-[#F5FAF5] dark:bg-[#0B1710] border border-[#DCE8D8] dark:border-[#1E3A2A] text-xs sm:text-sm font-[var(--font-mono)] text-[#14532D] dark:text-[#34D399] whitespace-pre-wrap leading-relaxed overflow-x-auto">
+              <pre className="p-4 rounded-xl bg-[#F3F7FF] dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-xs sm:text-sm font-[var(--font-mono)] text-[#073B5C] dark:text-[#38BDF8] whitespace-pre-wrap leading-relaxed overflow-x-auto">
                 {tool.formulaEquation}
               </pre>
               <div className="space-y-2 text-sm">
                 {tool.formulaVariables.map((v) => (
-                  <p key={v.symbol} className="text-[#64756E] dark:text-[#97B09F]">
-                    <strong className="text-[#193326] dark:text-[#EFF7F1]">{v.symbol}:</strong>{' '}
+                  <p key={v.symbol} className="text-[#526B82] dark:text-[#9CB8D4]">
+                    <strong className="text-[#102A43] dark:text-[#EFF6FF]">{v.symbol}:</strong>{' '}
                     {v.meaning}
                   </p>
                 ))}
@@ -741,12 +741,12 @@ function ToolCalculatorView({
             </section>
 
             {/* Example Calculation */}
-            <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#193326] dark:text-[#EFF7F1]">
+            <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#102A43] dark:text-[#EFF6FF]">
                 {tool.exampleTitle}
               </h2>
-              <div className="space-y-2 text-sm text-[#64756E] dark:text-[#97B09F]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
+              <div className="space-y-2 text-sm text-[#526B82] dark:text-[#9CB8D4]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0878D1]">
                   Sample Inputs
                 </p>
                 <ul className="list-disc pl-5 space-y-1">
@@ -755,8 +755,8 @@ function ToolCalculatorView({
                   ))}
                 </ul>
               </div>
-              <div className="space-y-1.5 text-sm text-[#64756E] dark:text-[#97B09F]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#059669]">
+              <div className="space-y-1.5 text-sm text-[#526B82] dark:text-[#9CB8D4]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0878D1]">
                   Step-by-Step Math
                 </p>
                 <ol className="list-decimal pl-5 space-y-1 tabular-nums">
@@ -765,7 +765,7 @@ function ToolCalculatorView({
                   ))}
                 </ol>
               </div>
-              <p className="text-sm font-medium text-[#193326] dark:text-[#EFF7F1] bg-[#F5FAF5] dark:bg-[#0F1F16] p-3.5 rounded-xl border border-[#DCE8D8] dark:border-[#1E3A2A]">
+              <p className="text-sm font-medium text-[#102A43] dark:text-[#EFF6FF] bg-[#F3F7FF] dark:bg-[#0A1A2E] p-3.5 rounded-xl border border-[#D5E4F5] dark:border-[#1B3656]">
                 {tool.exampleOutcome}
               </p>
             </section>
@@ -773,33 +773,33 @@ function ToolCalculatorView({
 
           {/* Explanation of Result & Electrical Safety Notes */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-6 space-y-3">
-              <h2 className="text-xl font-bold text-[#193326] dark:text-[#EFF7F1]">
+            <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 space-y-3">
+              <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
                 How to Interpret Your Result
               </h2>
               {tool.resultExplanation.map((para) => (
                 <p
                   key={para}
-                  className="text-sm sm:text-[15px] text-[#64756E] dark:text-[#97B09F] leading-relaxed"
+                  className="text-sm sm:text-[15px] text-[#526B82] dark:text-[#9CB8D4] leading-relaxed"
                 >
                   {para}
                 </p>
               ))}
             </section>
 
-            <section className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE8D8] dark:border-[#1E3A2A] p-6 space-y-3">
+            <section className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 space-y-3">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-5 h-5 text-[#F97316]" />
-                <h2 className="text-xl font-bold text-[#193326] dark:text-[#EFF7F1]">
+                <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
                   Electrical Safety &amp; Advice
                 </h2>
               </div>
-              <ul className="space-y-2 text-sm text-[#64756E] dark:text-[#97B09F] list-disc pl-5">
+              <ul className="space-y-2 text-sm text-[#526B82] dark:text-[#9CB8D4] list-disc pl-5">
                 {tool.safetyNotes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
               </ul>
-              <p className="text-xs text-[#64756E] dark:text-[#86A391] pt-1">
+              <p className="text-xs text-[#526B82] dark:text-[#8FB0CE] pt-1">
                 Always consult a certified solar installer or licensed electrician for final string
                 sizing, earthing, breaker selection, and structural inspection.
               </p>
@@ -817,7 +817,7 @@ function ToolCalculatorView({
 
           {/* Related Solar Tools */}
           <section className="space-y-5 pt-2">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#193326] dark:text-[#EFF7F1] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#102A43] dark:text-[#EFF6FF] tracking-tight">
               Related Solar Calculators
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

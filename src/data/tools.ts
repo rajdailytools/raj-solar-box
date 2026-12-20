@@ -1,4 +1,5 @@
 import { CountryCode, SolarToolDefinition, ToolCategory } from '../types';
+import { NEW_SOLAR_TOOLS } from './newTools';
 
 export interface CategoryMetadata {
   id: ToolCategory;
@@ -6,88 +7,207 @@ export interface CategoryMetadata {
   label: string;
   shortLabel: string;
   description: string;
+  ringGradient: string;
+  bgGradient: string;
+  glowColor: string;
+  emblemId:
+    | 'system'
+    | 'panel'
+    | 'battery'
+    | 'inverter'
+    | 'controller'
+    | 'generation'
+    | 'consumption'
+    | 'cost'
+    | 'savings'
+    | 'installation'
+    | 'efficiency'
+    | 'offgrid'
+    | 'maintenance'
+    | 'business'
+    | 'renewable';
 }
 
 export const TOOL_CATEGORIES: CategoryMetadata[] = [
+  {
+    id: 'Solar System Calculators',
+    slug: 'solar-system-calculators',
+    label: 'Solar System Calculators',
+    shortLabel: 'Solar System',
+    description:
+      'Estimate total solar PV system size in kW based on electricity bills, sun hours and target solar offset.',
+    ringGradient: 'from-[#0878D1] via-[#06B6D4] to-[#7C3AED]',
+    bgGradient: 'from-[#073B5C] via-[#0878D1] to-[#06B6D4]',
+    glowColor: 'rgba(8,120,209,0.45)',
+    emblemId: 'system',
+  },
   {
     id: 'Solar Panel Calculators',
     slug: 'solar-panel-calculators',
     label: 'Solar Panel Calculators',
     shortLabel: 'Solar Panels',
     description:
-      'Estimate required solar panel counts, module wattage from electrical specs or dimensions, and optimal tilt angles.',
+      'Calculate panel count, rated wattage (Vmp × Imp or dimensions), module area and optimal orientation.',
+    ringGradient: 'from-[#06B6D4] via-[#0878D1] to-[#16A765]',
+    bgGradient: 'from-[#0B3A63] via-[#0284C7] to-[#06B6D4]',
+    glowColor: 'rgba(6,182,212,0.45)',
+    emblemId: 'panel',
   },
   {
-    id: 'Solar System Sizing',
-    slug: 'solar-system-sizing',
-    label: 'Solar System Sizing',
-    shortLabel: 'System Sizing',
+    id: 'Solar Battery Calculators',
+    slug: 'solar-battery-calculators',
+    label: 'Solar Battery Calculators',
+    shortLabel: 'Battery Bank',
     description:
-      'Calculate overall solar PV system capacity in kW and forecast daily, monthly, annual and 25-year kWh generation.',
+      'Size lithium or lead-acid battery banks in kWh and Amp-Hours for backup runtime and multi-day autonomy.',
+    ringGradient: 'from-[#16A765] via-[#34D399] to-[#06B6D4]',
+    bgGradient: 'from-[#064E3B] via-[#16A765] to-[#10B981]',
+    glowColor: 'rgba(22,167,101,0.45)',
+    emblemId: 'battery',
   },
   {
-    id: 'Solar Battery Tools',
-    slug: 'solar-battery-tools',
-    label: 'Solar Battery Tools',
-    shortLabel: 'Battery Tools',
+    id: 'Solar Inverter Calculators',
+    slug: 'solar-inverter-calculators',
+    label: 'Solar Inverter Calculators',
+    shortLabel: 'Inverters',
     description:
-      'Size lithium or lead-acid battery banks in kWh and Amp-Hours for power outage backup and multi-day autonomy.',
+      'Determine inverter kVA/Watt ratings for simultaneous running loads, motor surges and power factor.',
+    ringGradient: 'from-[#7C3AED] via-[#0878D1] to-[#06B6D4]',
+    bgGradient: 'from-[#3B1E78] via-[#7C3AED] to-[#0878D1]',
+    glowColor: 'rgba(124,58,237,0.45)',
+    emblemId: 'inverter',
   },
   {
-    id: 'Solar Inverter Tools',
-    slug: 'solar-inverter-tools',
-    label: 'Solar Inverter Tools',
-    shortLabel: 'Inverter Tools',
+    id: 'Solar Charge Controller Calculators',
+    slug: 'solar-charge-controller-calculators',
+    label: 'Solar Charge Controller Calculators',
+    shortLabel: 'Charge Control',
     description:
-      'Determine inverter kVA/Watt ratings for running and surge loads plus MPPT or PWM charge controller amperage.',
+      'Calculate MPPT or PWM solar charge controller amperage ratings with safety margins for 12V, 24V and 48V banks.',
+    ringGradient: 'from-[#0878D1] via-[#7C3AED] to-[#06B6D4]',
+    bgGradient: 'from-[#0F3558] via-[#0878D1] to-[#7C3AED]',
+    glowColor: 'rgba(8,120,209,0.42)',
+    emblemId: 'controller',
   },
   {
-    id: 'Solar Installation Costs',
-    slug: 'solar-installation-costs',
-    label: 'Solar Installation Costs',
-    shortLabel: 'Installation Costs',
+    id: 'Solar Energy Generation Calculators',
+    slug: 'solar-energy-generation-calculators',
+    label: 'Solar Energy Generation Calculators',
+    shortLabel: 'Generation',
     description:
-      'Estimate solar panel hardware pricing and line-by-line turnkey solar installation budgets in 9 international currencies.',
+      'Forecast daily, monthly, annual and 25-year solar kWh generation across peak sun hours and system losses.',
+    ringGradient: 'from-[#FFC928] via-[#F97316] to-[#0878D1]',
+    bgGradient: 'from-[#B45309] via-[#F59E0B] to-[#FFC928]',
+    glowColor: 'rgba(255,201,40,0.48)',
+    emblemId: 'generation',
   },
   {
-    id: 'Solar Savings',
-    slug: 'solar-savings',
-    label: 'Solar Savings',
-    shortLabel: 'Solar Savings',
+    id: 'Solar Power Consumption Calculators',
+    slug: 'solar-power-consumption-calculators',
+    label: 'Solar Power Consumption Calculators',
+    shortLabel: 'Power Usage',
     description:
-      'Project monthly and multi-decade electricity bill reductions and compare grid-only vs solar ownership costs.',
+      'Audit home or office appliances to calculate daily, monthly and yearly kWh consumption and baseline bills.',
+    ringGradient: 'from-[#06B6D4] via-[#7C3AED] to-[#FFC928]',
+    bgGradient: 'from-[#073B5C] via-[#0E7490] to-[#06B6D4]',
+    glowColor: 'rgba(6,182,212,0.42)',
+    emblemId: 'consumption',
   },
   {
-    id: 'Solar ROI',
-    slug: 'solar-roi',
-    label: 'Solar ROI',
-    shortLabel: 'Solar ROI',
+    id: 'Solar Cost Calculators',
+    slug: 'solar-cost-calculators',
+    label: 'Solar Cost Calculators',
+    shortLabel: 'Solar Costs',
     description:
-      'Analyze cumulative return on investment (ROI) percentage and simple vs tariff-adjusted break-even payback timelines.',
+      'Estimate solar panel hardware pricing and line-by-line turnkey installation budgets across 9 currencies.',
+    ringGradient: 'from-[#FFC928] via-[#FB923C] to-[#F59E0B]',
+    bgGradient: 'from-[#92400E] via-[#D97706] to-[#FFC928]',
+    glowColor: 'rgba(249,115,22,0.45)',
+    emblemId: 'cost',
   },
   {
-    id: 'Electricity Consumption',
-    slug: 'electricity-consumption',
-    label: 'Electricity Consumption',
-    shortLabel: 'Electricity Usage',
+    id: 'Solar Savings & ROI Calculators',
+    slug: 'solar-savings-roi-calculators',
+    label: 'Solar Savings & ROI Calculators',
+    shortLabel: 'Savings & ROI',
     description:
-      'Audit household or office appliances to calculate daily, monthly and yearly kWh consumption and baseline energy bills.',
+      'Project electricity bill savings, grid-vs-solar comparisons, payback timelines and 25-year ROI.',
+    ringGradient: 'from-[#16A765] via-[#FFC928] to-[#0878D1]',
+    bgGradient: 'from-[#065F46] via-[#16A765] to-[#0878D1]',
+    glowColor: 'rgba(22,167,101,0.45)',
+    emblemId: 'savings',
   },
   {
-    id: 'Off-Grid Solar',
-    slug: 'off-grid-solar',
-    label: 'Off-Grid Solar',
-    shortLabel: 'Off-Grid Solar',
+    id: 'Solar Installation Calculators',
+    slug: 'solar-installation-calculators',
+    label: 'Solar Installation Calculators',
+    shortLabel: 'Installation',
     description:
-      'Design complete standalone off-grid solar blueprints pairing PV arrays, battery banks, inverters and MPPT controllers.',
+      'Plan optimal latitude-based panel tilt angles, compass azimuth, roof footprint and row spacing.',
+    ringGradient: 'from-[#0878D1] via-[#16A765] to-[#FFC928]',
+    bgGradient: 'from-[#073B5C] via-[#0878D1] to-[#16A765]',
+    glowColor: 'rgba(8,120,209,0.42)',
+    emblemId: 'installation',
   },
   {
-    id: 'Solar Maintenance',
-    slug: 'solar-maintenance',
-    label: 'Solar Maintenance',
+    id: 'Solar Efficiency & Performance Calculators',
+    slug: 'solar-efficiency-performance-calculators',
+    label: 'Solar Efficiency & Performance Calculators',
+    shortLabel: 'Efficiency',
+    description:
+      'Evaluate solar module conversion efficiency, temperature losses and real-world Performance Ratio (PR).',
+    ringGradient: 'from-[#7C3AED] via-[#06B6D4] to-[#16A765]',
+    bgGradient: 'from-[#4C1D95] via-[#7C3AED] to-[#06B6D4]',
+    glowColor: 'rgba(124,58,237,0.45)',
+    emblemId: 'efficiency',
+  },
+  {
+    id: 'Off-Grid Solar Calculators',
+    slug: 'off-grid-solar-calculators',
+    label: 'Off-Grid Solar Calculators',
+    shortLabel: 'Off-Grid',
+    description:
+      'Design standalone off-grid solar systems pairing PV arrays, battery banks, inverters and MPPT controllers.',
+    ringGradient: 'from-[#16A765] via-[#0878D1] to-[#073B5C]',
+    bgGradient: 'from-[#064E3B] via-[#0F766E] to-[#0878D1]',
+    glowColor: 'rgba(15,118,110,0.45)',
+    emblemId: 'offgrid',
+  },
+  {
+    id: 'Solar Maintenance Calculators',
+    slug: 'solar-maintenance-calculators',
+    label: 'Solar Maintenance Calculators',
     shortLabel: 'Maintenance',
     description:
-      'Plan annual panel cleaning, inspection fees, minor repairs and mid-life inverter replacement reserves.',
+      'Estimate annual O&M budgets, panel cleaning visit ROI, dust loss recovery and inverter reserves.',
+    ringGradient: 'from-[#06B6D4] via-[#16A765] to-[#0878D1]',
+    bgGradient: 'from-[#155E75] via-[#06B6D4] to-[#16A765]',
+    glowColor: 'rgba(6,182,212,0.45)',
+    emblemId: 'maintenance',
+  },
+  {
+    id: 'Solar Business & Investment Calculators',
+    slug: 'solar-business-investment-calculators',
+    label: 'Solar Business & Investment Calculators',
+    shortLabel: 'Business & Loan',
+    description:
+      'Model commercial solar project revenue, CAPEX/OPEX profit, loan EMI financing and long-term net gain.',
+    ringGradient: 'from-[#7C3AED] via-[#FFC928] to-[#0878D1]',
+    bgGradient: 'from-[#312E81] via-[#7C3AED] to-[#2563EB]',
+    glowColor: 'rgba(124,58,237,0.45)',
+    emblemId: 'business',
+  },
+  {
+    id: 'Renewable Energy Calculators',
+    slug: 'renewable-energy-calculators',
+    label: 'Renewable Energy Calculators',
+    shortLabel: 'Renewable',
+    description:
+      'Compare solar vs wind output, combined hybrid renewable generation and estimated annual CO₂ offset.',
+    ringGradient: 'from-[#16A765] via-[#06B6D4] to-[#FFC928]',
+    bgGradient: 'from-[#073B5C] via-[#16A765] to-[#06B6D4]',
+    glowColor: 'rgba(22,167,101,0.48)',
+    emblemId: 'renewable',
   },
 ];
 
@@ -254,7 +374,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-system-size-calculator',
     name: 'Solar System Size Calculator',
     shortName: 'System Size',
-    category: 'Solar System Sizing',
+    category: 'Solar System Calculators',
     sectionGroup: 'sizing',
     categoryBadge: 'SIZING',
     toolType: 'Calculator',
@@ -543,7 +663,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-electricity-generation-calculator',
     name: 'Solar Electricity Generation Calculator',
     shortName: 'Electricity Generation',
-    category: 'Solar System Sizing',
+    category: 'Solar Energy Generation Calculators',
+    secondaryCategories: ['Solar System Calculators'],
     sectionGroup: 'planning',
     categoryBadge: 'GENERATION',
     toolType: 'Estimator',
@@ -665,7 +786,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-cost-calculator',
     name: 'Solar Panel Cost Calculator',
     shortName: 'Panel Cost',
-    category: 'Solar Installation Costs',
+    category: 'Solar Cost Calculators',
+    secondaryCategories: ['Solar Panel Calculators'],
     sectionGroup: 'cost',
     categoryBadge: 'COSTS',
     toolType: 'Estimator',
@@ -788,7 +910,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-installation-cost-calculator',
     name: 'Solar Installation Cost Calculator',
     shortName: 'Installation Cost',
-    category: 'Solar Installation Costs',
+    category: 'Solar Cost Calculators',
+    secondaryCategories: ['Solar Installation Calculators'],
     sectionGroup: 'cost',
     categoryBadge: 'COSTS',
     toolType: 'Estimator',
@@ -895,7 +1018,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-savings-calculator',
     name: 'Solar Savings Calculator',
     shortName: 'Solar Savings',
-    category: 'Solar Savings',
+    category: 'Solar Savings & ROI Calculators',
     sectionGroup: 'cost',
     categoryBadge: 'SAVINGS',
     toolType: 'Calculator',
@@ -1036,7 +1159,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-roi-calculator',
     name: 'Solar ROI Calculator',
     shortName: 'Solar ROI',
-    category: 'Solar ROI',
+    category: 'Solar Savings & ROI Calculators',
+    secondaryCategories: ['Solar Business & Investment Calculators'],
     sectionGroup: 'cost',
     categoryBadge: 'ROI',
     toolType: 'Calculator',
@@ -1126,7 +1250,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-payback-period-calculator',
     name: 'Solar Payback Period Calculator',
     shortName: 'Payback Period',
-    category: 'Solar ROI',
+    category: 'Solar Savings & ROI Calculators',
     sectionGroup: 'cost',
     categoryBadge: 'ROI',
     toolType: 'Calculator',
@@ -1215,7 +1339,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-battery-backup-calculator',
     name: 'Solar Battery Backup Calculator',
     shortName: 'Battery Backup',
-    category: 'Solar Battery Tools',
+    category: 'Solar Battery Calculators',
     sectionGroup: 'battery',
     categoryBadge: 'BATTERY',
     toolType: 'Calculator',
@@ -1345,7 +1469,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-battery-capacity-calculator',
     name: 'Solar Battery Capacity Calculator',
     shortName: 'Battery Capacity',
-    category: 'Solar Battery Tools',
+    category: 'Solar Battery Calculators',
+    secondaryCategories: ['Off-Grid Solar Calculators'],
     sectionGroup: 'battery',
     categoryBadge: 'BATTERY',
     toolType: 'Calculator',
@@ -1481,7 +1606,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-inverter-size-calculator',
     name: 'Solar Inverter Size Calculator',
     shortName: 'Inverter Size',
-    category: 'Solar Inverter Tools',
+    category: 'Solar Inverter Calculators',
     sectionGroup: 'battery',
     categoryBadge: 'INVERTER',
     toolType: 'Calculator',
@@ -1599,7 +1724,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-charge-controller-calculator',
     name: 'Solar Charge Controller Calculator',
     shortName: 'Charge Controller',
-    category: 'Solar Inverter Tools',
+    category: 'Solar Charge Controller Calculators',
+    secondaryCategories: ['Off-Grid Solar Calculators'],
     sectionGroup: 'battery',
     categoryBadge: 'CONTROLLER',
     toolType: 'Calculator',
@@ -1713,7 +1839,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-panel-angle-calculator',
     name: 'Solar Panel Angle Calculator',
     shortName: 'Panel Angle',
-    category: 'Solar Panel Calculators',
+    category: 'Solar Installation Calculators',
+    secondaryCategories: ['Solar Panel Calculators'],
     sectionGroup: 'planning',
     categoryBadge: 'PLANNING',
     toolType: 'Planner',
@@ -1806,7 +1933,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'daily-electricity-consumption-calculator',
     name: 'Daily Electricity Consumption Calculator',
     shortName: 'Daily Usage',
-    category: 'Electricity Consumption',
+    category: 'Solar Power Consumption Calculators',
     sectionGroup: 'planning',
     categoryBadge: 'USAGE',
     toolType: 'Calculator',
@@ -1895,7 +2022,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-vs-electricity-bill-savings-calculator',
     name: 'Solar vs Electricity Bill Savings Calculator',
     shortName: 'Solar vs Grid Bill',
-    category: 'Solar Savings',
+    category: 'Solar Savings & ROI Calculators',
     sectionGroup: 'cost',
     categoryBadge: 'SAVINGS',
     toolType: 'Planner',
@@ -1995,7 +2122,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'off-grid-solar-system-calculator',
     name: 'Off-Grid Solar System Calculator',
     shortName: 'Off-Grid System',
-    category: 'Off-Grid Solar',
+    category: 'Off-Grid Solar Calculators',
+    secondaryCategories: ['Solar System Calculators'],
     sectionGroup: 'battery',
     categoryBadge: 'OFF-GRID',
     toolType: 'Planner',
@@ -2145,7 +2273,8 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
     slug: 'solar-system-maintenance-cost-calculator',
     name: 'Solar System Maintenance Cost Calculator',
     shortName: 'Maintenance Cost',
-    category: 'Solar Maintenance',
+    category: 'Solar Maintenance Calculators',
+    secondaryCategories: ['Solar Cost Calculators'],
     sectionGroup: 'cost',
     categoryBadge: 'MAINTENANCE',
     toolType: 'Estimator',
@@ -2250,6 +2379,7 @@ export const SOLAR_TOOLS: SolarToolDefinition[] = [
       'solar-vs-electricity-bill-savings-calculator',
     ],
   },
+  ...NEW_SOLAR_TOOLS,
 ];
 
 export function getPublishedTools(): SolarToolDefinition[] {
@@ -2265,7 +2395,9 @@ export function getToolsByCountry(country: CountryCode): SolarToolDefinition[] {
 }
 
 export function getToolsByCategory(category: ToolCategory): SolarToolDefinition[] {
-  return getPublishedTools().filter((tool) => tool.category === category);
+  return getPublishedTools().filter(
+    (tool) => tool.category === category || (tool.secondaryCategories?.includes(category) ?? false)
+  );
 }
 
 export function getCategoryBySlug(slug: string): CategoryMetadata | undefined {

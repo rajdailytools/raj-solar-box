@@ -45,7 +45,11 @@ export function useBookmarks() {
 
   const isBookmarked = useCallback((slug: string) => bookmarks.includes(slug), [bookmarks]);
 
-  return { bookmarks, toggleBookmark, isBookmarked };
+  const clearBookmarks = useCallback(() => {
+    setBookmarks([]);
+  }, []);
+
+  return { bookmarks, toggleBookmark, isBookmarked, clearBookmarks };
 }
 
 export function useTheme() {

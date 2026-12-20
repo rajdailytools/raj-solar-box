@@ -22,16 +22,21 @@ export type CurrencyCode =
   | 'JPY';
 
 export type ToolCategory =
+  | 'Solar System Calculators'
   | 'Solar Panel Calculators'
-  | 'Solar System Sizing'
-  | 'Solar Battery Tools'
-  | 'Solar Inverter Tools'
-  | 'Solar Installation Costs'
-  | 'Solar Savings'
-  | 'Solar ROI'
-  | 'Electricity Consumption'
-  | 'Off-Grid Solar'
-  | 'Solar Maintenance';
+  | 'Solar Battery Calculators'
+  | 'Solar Inverter Calculators'
+  | 'Solar Charge Controller Calculators'
+  | 'Solar Energy Generation Calculators'
+  | 'Solar Power Consumption Calculators'
+  | 'Solar Cost Calculators'
+  | 'Solar Savings & ROI Calculators'
+  | 'Solar Installation Calculators'
+  | 'Solar Efficiency & Performance Calculators'
+  | 'Off-Grid Solar Calculators'
+  | 'Solar Maintenance Calculators'
+  | 'Solar Business & Investment Calculators'
+  | 'Renewable Energy Calculators';
 
 export type ToolSectionGroup =
   | 'sizing'
@@ -111,6 +116,7 @@ export interface SolarToolDefinition {
   name: string;
   shortName: string;
   category: ToolCategory;
+  secondaryCategories?: ToolCategory[];
   sectionGroup: ToolSectionGroup;
   categoryBadge: string;
   toolType: ToolType;

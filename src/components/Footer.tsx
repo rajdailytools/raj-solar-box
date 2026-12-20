@@ -1,171 +1,145 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Mail, Shield } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Logo } from './Logo';
 import { TOOL_CATEGORIES } from '../data/tools';
+import { COUNTRIES } from '../data/countries';
 
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-white dark:bg-[#0F1F16] border-t border-[#DCE8D8] dark:border-[#1E3A2A] mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Column (Exact RajToolBox Footer Anatomy) */}
-          <div className="lg:col-span-5 space-y-4">
+    <footer className="mt-14 bg-[#073B5C] dark:bg-[#040E1B] text-[#DCE9F5] border-t border-[#0878D1]/35">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-28 md:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          {/* Brand Column */}
+          <div className="space-y-4">
             <Link to="/" className="inline-block">
-              <Logo size="md" />
+              <Logo size="md" variant="dark" />
             </Link>
-
-            <p className="text-[15px] text-[#64756E] dark:text-[#97B09F] font-medium">
-              &ldquo;Power Your Future. Calculate Smarter.&rdquo;
+            <p className="text-sm text-[#B8D0E6] leading-relaxed">
+              Power Your Future. Calculate Smarter. Free international solar calculators and tools
+              for system sizing, battery backup, inverters, costs, savings and ROI.
             </p>
-
-            <p className="text-sm text-[#64756E] dark:text-[#97B09F] leading-relaxed max-w-md">
-              Free international solar energy calculators and tools to estimate solar system size,
-              panel output, installation costs, battery backup, electricity savings and solar
-              investment returns across 10 countries. All calculations run privately in your browser.
-            </p>
-
-            <div className="space-y-2.5 pt-2 text-sm">
-              <div className="flex items-center gap-2.5 text-[#193326] dark:text-[#EFF7F1]">
-                <Mail className="w-4 h-4 text-[#059669] shrink-0" />
-                <a
-                  href="mailto:contact@rajsolarbox.online"
-                  className="underline decoration-[#DCE8D8] dark:decoration-[#1E3A2A] underline-offset-4 hover:text-[#14532D] dark:hover:text-[#34D399] transition-colors"
-                >
-                  contact@rajsolarbox.online
-                </a>
-              </div>
-              <div className="flex items-center gap-2.5 text-[#64756E] dark:text-[#97B09F]">
-                <Shield className="w-4 h-4 text-[#EAB308] shrink-0" />
-                <span>Founder: Raj Singh Sengar &middot; RajToolBox Network</span>
-              </div>
+            <div className="pt-1 text-xs text-[#9CC0DE] space-y-1">
+              <p>
+                Part of the <strong className="text-white">RajToolBox Network</strong>
+              </p>
+              <p>
+                Founder &amp; Owner: <strong className="text-white">Raj Singh Sengar</strong>
+              </p>
             </div>
+            <a
+              href="https://rajsolarbox.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFC928] hover:text-[#FEF08A] transition-colors"
+            >
+              Read solar guides on RajSolarBox.info
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {/* Categories Column */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold tracking-wider uppercase text-[#14532D] dark:text-[#34D399] mb-4">
-              Categories
-            </h2>
-            <ul className="space-y-2.5 text-sm text-[#64756E] dark:text-[#97B09F]">
-              {TOOL_CATEGORIES.slice(0, 5).map((cat) => (
+          {/* Categories */}
+          <div>
+            <h3 className="font-display text-sm font-bold text-white mb-3.5 tracking-tight">
+              Solar Categories
+            </h3>
+            <ul className="space-y-2 text-sm text-[#B8D0E6]">
+              {TOOL_CATEGORIES.slice(0, 8).map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/category/${cat.slug}`}
-                    className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors"
+                    className="hover:text-[#FFC928] transition-colors"
                   >
-                    {cat.shortLabel}
+                    {cat.label}
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
+              <li>
                 <Link
-                  to="/tools"
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#14532D] dark:text-[#34D399] hover:text-[#059669] transition-colors"
+                  to="/categories"
+                  className="text-[#38BDF8] font-bold hover:text-[#FFC928] transition-colors"
                 >
-                  View All Tools
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  View All 15 Categories →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Popular Tools Column */}
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold tracking-wider uppercase text-[#14532D] dark:text-[#34D399] mb-4">
-              Popular Tools
-            </h2>
-            <ul className="space-y-2.5 text-sm text-[#64756E] dark:text-[#97B09F]">
-              <li>
-                <Link to="/tools/solar-system-size-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Solar System Size Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/solar-panel-size-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Solar Panel Size Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/solar-savings-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Solar Savings Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/solar-battery-backup-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Solar Battery Backup Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/solar-installation-cost-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Solar Installation Cost Calculator
-                </Link>
-              </li>
-              <li>
-                <Link to="/tools/off-grid-solar-system-calculator" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Off-Grid Solar System Calculator
-                </Link>
-              </li>
+          {/* Countries */}
+          <div>
+            <h3 className="font-display text-sm font-bold text-white mb-3.5 tracking-tight">
+              Supported Countries
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#B8D0E6]">
+              {COUNTRIES.map((country) => (
+                <li key={country.code}>
+                  <Link
+                    to={`/country/${country.slug}`}
+                    className="inline-flex items-center gap-1.5 hover:text-[#FFC928] transition-colors"
+                  >
+                    <span className="text-sm leading-none">{country.flag}</span>
+                    <span>{country.shortName}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
+            <Link
+              to="/countries"
+              className="inline-block mt-3 text-sm font-bold text-[#38BDF8] hover:text-[#FFC928] transition-colors"
+            >
+              Explore Countries Hub →
+            </Link>
           </div>
 
-          {/* Company & Trust Column */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold tracking-wider uppercase text-[#14532D] dark:text-[#34D399] mb-4">
-              Company
-            </h2>
-            <ul className="space-y-2.5 text-sm text-[#64756E] dark:text-[#97B09F]">
+          {/* Company & Legal */}
+          <div>
+            <h3 className="font-display text-sm font-bold text-white mb-3.5 tracking-tight">
+              Platform &amp; Policies
+            </h3>
+            <ul className="space-y-2 text-sm text-[#B8D0E6]">
               <li>
-                <Link to="/about" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  About Us
+                <Link to="/tools" className="hover:text-[#FFC928] transition-colors">
+                  All Solar Calculators
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
+                <Link to="/saved" className="hover:text-[#FFC928] transition-colors">
+                  Saved Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-[#FFC928] transition-colors">
+                  About RajSolarBox
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-[#FFC928] transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
+                <Link to="/privacy-policy" className="hover:text-[#FFC928] transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms-and-conditions" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
+                <Link to="/terms-and-conditions" className="hover:text-[#FFC928] transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/disclaimer" className="hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors">
-                  Disclaimer
+                <Link to="/disclaimer" className="hover:text-[#FFC928] transition-colors">
+                  Calculation Disclaimer
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://rajsolarbox.info/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#14532D] dark:hover:text-[#EFF7F1] transition-colors"
-                >
-                  Solar Guides (.info)
-                  <ExternalLink className="w-3 h-3" />
-                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright & Estimate Note */}
-        <div className="border-t border-[#DCE8D8] dark:border-[#1E3A2A] mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#64756E] dark:text-[#97B09F]">
-          <p>
-            &copy; {new Date().getFullYear()} RajSolarBox (rajsolarbox.online) &middot; Part of{' '}
-            <strong className="font-semibold text-[#193326] dark:text-[#EFF7F1]">
-              RajToolBox Network
-            </strong>
-            . Founded by Raj Singh Sengar.
-          </p>
-          <p className="max-w-md sm:text-right">
-            All solar outputs and financial figures are estimates for planning purposes only.
-          </p>
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9CC0DE]">
+          <p>© {year} RajSolarBox (rajsolarbox.online) — RajToolBox Network. All rights reserved.</p>
+          <p>Estimates only. Verify final system engineering and tariffs locally.</p>
         </div>
       </div>
     </footer>

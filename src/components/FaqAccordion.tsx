@@ -11,37 +11,33 @@ export function FaqAccordion({ items, heading = 'Frequently Asked Questions' }: 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="space-y-4">
-      {heading && (
-        <h2 className="text-xl sm:text-2xl font-bold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
-          {heading}
-        </h2>
-      )}
-      <div className="space-y-3">
+    <section className="space-y-3">
+      <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-white tracking-tight">
+        {heading}
+      </h2>
+      <div className="space-y-2.5">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <div
               key={item.question}
-              className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] overflow-hidden"
+              className="rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] bg-white dark:bg-[#0D2038] overflow-hidden transition-colors"
             >
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F5FAF5]/60 dark:hover:bg-[#173022]/60 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm sm:text-base font-bold text-[#102A43] dark:text-white hover:text-[#0878D1] dark:hover:text-[#FFC928] transition-colors cursor-pointer"
               >
-                <span className="text-[15px] sm:text-base font-semibold text-[#172B20] dark:text-[#EFF7F1]">
-                  {item.question}
-                </span>
+                <span>{item.question}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-[#059669] shrink-0 transition-transform duration-200 ${
+                  className={`w-5 h-5 text-[#0878D1] dark:text-[#38BDF8] shrink-0 transition-transform duration-200 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-sm sm:text-[15px] text-[#647568] dark:text-[#97B09F] leading-relaxed border-t border-[#DCE9DE]/60 dark:border-[#1E3A2A]">
+                <div className="px-5 pb-4 text-sm text-[#526B82] dark:text-[#A8C4DE] leading-relaxed border-t border-[#EDF3FA] dark:border-[#16304E] pt-3">
                   {item.answer}
                 </div>
               )}

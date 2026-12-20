@@ -6,23 +6,23 @@ import { useSeo } from '../utils/seo';
 
 function OwnershipCard() {
   return (
-    <div className="rounded-2xl bg-[#F5FAF5] dark:bg-[#0F1F16] border border-[#DCE9DE] dark:border-[#1E3A2A] p-5 space-y-2 text-sm">
-      <div className="flex items-center gap-2 font-bold text-[#14532D] dark:text-[#34D399]">
-        <Shield className="w-4 h-4 text-[#EAB308]" />
+    <div className="rounded-2xl bg-[#F3F7FF] dark:bg-[#0A1A2E] border border-[#D5E4F5] dark:border-[#1B3656] p-5 space-y-2 text-sm">
+      <div className="flex items-center gap-2 font-bold text-[#073B5C] dark:text-[#38BDF8]">
+        <Shield className="w-4 h-4 text-[#FFC928]" />
         <span>Platform Ownership &amp; Transparency</span>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[#647568] dark:text-[#97B09F]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[#526B82] dark:text-[#9CB8D4]">
         <div>
           <span className="block text-xs uppercase tracking-wider">Website</span>
-          <strong className="text-[#172B20] dark:text-[#EFF7F1]">RajSolarBox</strong>
+          <strong className="text-[#102A43] dark:text-[#EFF6FF]">RajSolarBox</strong>
         </div>
         <div>
           <span className="block text-xs uppercase tracking-wider">Owner / Founder</span>
-          <strong className="text-[#172B20] dark:text-[#EFF7F1]">Raj Singh Sengar</strong>
+          <strong className="text-[#102A43] dark:text-[#EFF6FF]">Raj Singh Sengar</strong>
         </div>
         <div>
           <span className="block text-xs uppercase tracking-wider">Parent Network</span>
-          <strong className="text-[#172B20] dark:text-[#EFF7F1]">RajToolBox Network</strong>
+          <strong className="text-[#102A43] dark:text-[#EFF6FF]">RajToolBox Network</strong>
         </div>
       </div>
     </div>
@@ -41,15 +41,15 @@ export function AboutPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-10 space-y-6">
+      <div className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 sm:p-10 space-y-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#059669] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0878D1] mb-2">
             ABOUT RAJSOLARBOX
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight mb-3">
             Power Your Future. Calculate Smarter.
           </h1>
-          <p className="text-base text-[#64756E] dark:text-[#97B09F] leading-relaxed">
+          <p className="text-base text-[#526B82] dark:text-[#9CB8D4] leading-relaxed">
             RajSolarBox (rajsolarbox.online) is a dedicated international solar energy calculators
             and planning tools portal within the RajToolBox Network, created and founded by Raj Singh
             Sengar.
@@ -58,8 +58,8 @@ export function AboutPage() {
 
         <OwnershipCard />
 
-        <div className="space-y-4 text-[15px] text-[#193326]/85 dark:text-[#DCE8D8] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#193326] dark:text-[#EFF7F1]">Our Mission</h2>
+        <div className="space-y-4 text-[15px] text-[#102A43]/85 dark:text-[#D5E4F5] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">Our Mission</h2>
           <p>
             Switching to rooftop or off-grid solar involves real technical and financial decisions
             — how many kW to install, how many panels fit your roof, what battery capacity covers
@@ -76,14 +76,14 @@ export function AboutPage() {
               href="https://rajsolarbox.info/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#14532D] dark:text-[#34D399] underline underline-offset-4"
+              className="font-semibold text-[#073B5C] dark:text-[#38BDF8] underline underline-offset-4"
             >
               RajSolarBox.info
             </a>
             .
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1] pt-2">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF] pt-2">
             Built on the RajToolBox Philosophy
           </h2>
           <p>
@@ -96,14 +96,14 @@ export function AboutPage() {
         <div className="pt-2 flex flex-wrap gap-3">
           <Link
             to="/tools"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#059669] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#073B5C] hover:bg-[#0878D1] text-white text-sm font-semibold transition-colors"
           >
-            <Sun className="w-4 h-4 text-[#EAB308]" />
+            <Sun className="w-4 h-4 text-[#FFC928]" />
             Explore All 18 Solar Tools
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#DCE9DE] dark:border-[#1E3A2A] text-sm font-semibold text-[#172B20] dark:text-[#EFF7F1] hover:border-[#059669] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D5E4F5] dark:border-[#1B3656] text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF] hover:border-[#0878D1] transition-colors"
           >
             Contact Us
           </Link>
@@ -150,15 +150,15 @@ export function ContactPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-10 space-y-6">
+      <div className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 sm:p-10 space-y-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#059669] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0878D1] mb-2">
             GET IN TOUCH
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight mb-3">
             Contact RajSolarBox
           </h1>
-          <p className="text-base text-[#647568] dark:text-[#97B09F] leading-relaxed">
+          <p className="text-base text-[#526B82] dark:text-[#9CB8D4] leading-relaxed">
             Have a question about a solar formula, spotted an error, or want to suggest a new solar
             calculator? Send us a message below or email us directly.
           </p>
@@ -166,29 +166,29 @@ export function ContactPage() {
 
         <OwnershipCard />
 
-        <div className="flex items-center gap-3 text-sm text-[#172B20] dark:text-[#EFF7F1]">
-          <Mail className="w-4 h-4 text-[#059669]" />
+        <div className="flex items-center gap-3 text-sm text-[#102A43] dark:text-[#EFF6FF]">
+          <Mail className="w-4 h-4 text-[#0878D1]" />
           <span>Direct Email:</span>
           <a
             href="mailto:contact@rajsolarbox.online"
-            className="font-semibold text-[#14532D] dark:text-[#34D399] underline underline-offset-4"
+            className="font-semibold text-[#073B5C] dark:text-[#38BDF8] underline underline-offset-4"
           >
             contact@rajsolarbox.online
           </a>
         </div>
 
         {submitted ? (
-          <div className="rounded-xl bg-[#F5FAF5] dark:bg-[#0F1F16] border border-[#059669]/40 p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[#14532D] dark:text-[#34D399] font-bold">
+          <div className="rounded-xl bg-[#F3F7FF] dark:bg-[#0A1A2E] border border-[#0878D1]/40 p-6 space-y-3">
+            <div className="flex items-center gap-2 text-[#073B5C] dark:text-[#38BDF8] font-bold">
               <CheckCircle2 className="w-5 h-5" />
               <span>Message Ready &amp; Recorded</span>
             </div>
-            <p className="text-sm text-[#647568] dark:text-[#97B09F]">
+            <p className="text-sm text-[#526B82] dark:text-[#9CB8D4]">
               Thank you, {name}. Your note regarding &ldquo;{subject}&rdquo; has been validated. For
               urgent inquiries, you can also reach us directly at{' '}
               <a
                 href={`mailto:contact@rajsolarbox.online?subject=${encodeURIComponent(subject)}`}
-                className="underline font-semibold text-[#14532D] dark:text-[#34D399]"
+                className="underline font-semibold text-[#073B5C] dark:text-[#38BDF8]"
               >
                 contact@rajsolarbox.online
               </a>
@@ -202,7 +202,7 @@ export function ContactPage() {
                 setEmail('');
                 setMessage('');
               }}
-              className="px-4 py-2 rounded-lg bg-[#14532D] text-white text-xs font-semibold hover:bg-[#059669] cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#073B5C] text-white text-xs font-semibold hover:bg-[#0878D1] cursor-pointer"
             >
               Send Another Message
             </button>
@@ -211,7 +211,7 @@ export function ContactPage() {
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="block text-sm font-semibold text-[#172B20] dark:text-[#EFF7F1]">
+                <label htmlFor="contact-name" className="block text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF]">
                   Your Name
                 </label>
                 <input
@@ -220,11 +220,11 @@ export function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE9DE] dark:border-[#1E3A2A] text-sm text-[#172B20] dark:text-[#EFF7F1] focus:outline-none focus:border-[#059669]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] focus:outline-none focus:border-[#0878D1]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="block text-sm font-semibold text-[#172B20] dark:text-[#EFF7F1]">
+                <label htmlFor="contact-email" className="block text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF]">
                   Email Address
                 </label>
                 <input
@@ -233,20 +233,20 @@ export function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE9DE] dark:border-[#1E3A2A] text-sm text-[#172B20] dark:text-[#EFF7F1] focus:outline-none focus:border-[#059669]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] focus:outline-none focus:border-[#0878D1]"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="contact-subject" className="block text-sm font-semibold text-[#172B20] dark:text-[#EFF7F1]">
+              <label htmlFor="contact-subject" className="block text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF]">
                 Topic
               </label>
               <select
                 id="contact-subject"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE9DE] dark:border-[#1E3A2A] text-sm text-[#172B20] dark:text-[#EFF7F1] focus:outline-none focus:border-[#059669]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] focus:outline-none focus:border-[#0878D1]"
               >
                 <option>Tool Feedback</option>
                 <option>Suggest a New Solar Calculator</option>
@@ -256,7 +256,7 @@ export function ContactPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="contact-message" className="block text-sm font-semibold text-[#172B20] dark:text-[#EFF7F1]">
+              <label htmlFor="contact-message" className="block text-sm font-semibold text-[#102A43] dark:text-[#EFF6FF]">
                 Message
               </label>
               <textarea
@@ -265,7 +265,7 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message or suggestion..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5FAF5]/60 dark:bg-[#0B1710] border border-[#DCE9DE] dark:border-[#1E3A2A] text-sm text-[#172B20] dark:text-[#EFF7F1] focus:outline-none focus:border-[#059669]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F7FF]/60 dark:bg-[#071426] border border-[#D5E4F5] dark:border-[#1B3656] text-sm text-[#102A43] dark:text-[#EFF6FF] focus:outline-none focus:border-[#0878D1]"
               />
             </div>
 
@@ -281,7 +281,7 @@ export function ContactPage() {
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#14532D] to-[#059669] hover:from-[#166534] hover:to-[#047857] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#073B5C] to-[#0878D1] hover:from-[#166534] hover:to-[#047857] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
             >
               Send Message
             </button>
@@ -304,22 +304,22 @@ export function PrivacyPolicyPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]} />
 
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-10 space-y-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
+      <div className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 sm:p-10 space-y-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight">
           Privacy Policy
         </h1>
         <OwnershipCard />
-        <div className="space-y-4 text-[15px] text-[#172B20]/85 dark:text-[#DCE9DE] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+        <div className="space-y-4 text-[15px] text-[#102A43]/85 dark:text-[#D5E4F5] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             1. Client-Side Calculator Processing
           </h2>
           <p>
-            All 18 solar energy calculators on RajSolarBox perform calculations locally inside your
+            All 26 solar energy calculators on RajSolarBox perform calculations locally inside your
             web browser. Your electricity bill amounts, appliance lists, roof measurements and
             custom cost quotes are not transmitted to or stored on our servers.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             2. Local Browser Preferences
           </h2>
           <p>
@@ -328,7 +328,7 @@ export function PrivacyPolicyPage() {
             You may clear these anytime through your browser settings.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             3. Contact Communications
           </h2>
           <p>
@@ -337,7 +337,7 @@ export function PrivacyPolicyPage() {
             to third parties.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             4. Third-Party Links &amp; Updates
           </h2>
           <p>
@@ -364,13 +364,13 @@ export function TermsPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Terms and Conditions' }]} />
 
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-10 space-y-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
+      <div className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 sm:p-10 space-y-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight">
           Terms and Conditions
         </h1>
         <OwnershipCard />
-        <div className="space-y-4 text-[15px] text-[#172B20]/85 dark:text-[#DCE9DE] leading-relaxed">
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+        <div className="space-y-4 text-[15px] text-[#102A43]/85 dark:text-[#D5E4F5] leading-relaxed">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             1. Acceptance of Terms
           </h2>
           <p>
@@ -379,7 +379,7 @@ export function TermsPage() {
             Conditions.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             2. Informational &amp; Estimation Use Only
           </h2>
           <p>
@@ -388,7 +388,7 @@ export function TermsPage() {
             engineering design, financial advice or legal/subsidy verification.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             3. Intellectual Property
           </h2>
           <p>
@@ -398,7 +398,7 @@ export function TermsPage() {
             our tools without prior written permission.
           </p>
 
-          <h2 className="text-xl font-bold text-[#172B20] dark:text-[#EFF7F1]">
+          <h2 className="text-xl font-bold text-[#102A43] dark:text-[#EFF6FF]">
             4. Limitation of Liability
           </h2>
           <p>
@@ -424,14 +424,14 @@ export function DisclaimerPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Disclaimer' }]} />
 
-      <div className="bg-white dark:bg-[#112218] rounded-2xl border border-[#DCE9DE] dark:border-[#1E3A2A] p-6 sm:p-10 space-y-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172B20] dark:text-[#EFF7F1] tracking-tight">
+      <div className="bg-white dark:bg-[#0D2038] rounded-2xl border border-[#D5E4F5] dark:border-[#1B3656] p-6 sm:p-10 space-y-6">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight">
           Solar Estimation Disclaimer
         </h1>
         <OwnershipCard />
 
-        <div className="space-y-4 text-[15px] text-[#172B20]/85 dark:text-[#DCE9DE] leading-relaxed">
-          <p className="font-semibold text-[#14532D] dark:text-[#34D399]">
+        <div className="space-y-4 text-[15px] text-[#102A43]/85 dark:text-[#D5E4F5] leading-relaxed">
+          <p className="font-semibold text-[#073B5C] dark:text-[#38BDF8]">
             All calculations, energy generation outputs, sizing recommendations and financial return
             projections generated on RajSolarBox are preliminary estimates only.
           </p>
@@ -439,7 +439,7 @@ export function DisclaimerPage() {
             Actual solar energy performance, installation budgets, electricity savings, battery
             runtimes and payback timelines vary significantly based on:
           </p>
-          <ul className="list-disc pl-6 space-y-1.5 text-[#647568] dark:text-[#97B09F]">
+          <ul className="list-disc pl-6 space-y-1.5 text-[#526B82] dark:text-[#9CB8D4]">
             <li>Geographic location, seasonal cloud cover, dust, ambient heat and weather patterns.</li>
             <li>Roof pitch, structural integrity, compass orientation and nearby tree or building shading.</li>
             <li>Exact equipment specifications, panel degradation, battery chemistry and installation workmanship.</li>
