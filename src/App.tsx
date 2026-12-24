@@ -7,10 +7,11 @@ import { SearchModal } from './components/SearchModal';
 import { HomePage } from './pages/HomePage';
 import { ToolsIndexPage } from './pages/ToolsIndexPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { CountryPage } from './pages/CountryPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { CategoriesIndexPage } from './pages/CategoriesIndexPage';
-import { CountriesIndexPage } from './pages/CountriesIndexPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import {
   AboutPage,
@@ -20,7 +21,7 @@ import {
   TermsPage,
 } from './pages/TrustPages';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { useBookmarks, useCountryPreference, useTheme } from './utils/bookmarks';
+import { useBookmarks, useTheme } from './utils/bookmarks';
 import { Adsterra320x50, AdsterraSocialBar } from './components/ads';
 
 function ScrollToTop() {
@@ -41,16 +42,7 @@ function ScrollToTop() {
 function AppShell() {
   const { theme, toggleTheme } = useTheme();
   const { bookmarks, isBookmarked, toggleBookmark, clearBookmarks } = useBookmarks();
-  const {
-    preferredCountry,
-    rememberCountry,
-    setPreferredCountry,
-    setRememberCountry,
-    selectAndRememberCountry,
-  } = useCountryPreference();
   const [searchOpen, setSearchOpen] = useState(false);
-
-  const activeCountryProp = preferredCountry === 'all' ? undefined : preferredCountry;
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F3F7FF] dark:bg-[#071426] text-[#102A43] dark:text-[#EFF6FF] transition-colors duration-200">
@@ -72,10 +64,6 @@ function AppShell() {
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
                 bookmarksCount={bookmarks.length}
-                preferredCountry={activeCountryProp}
-                rememberCountry={rememberCountry}
-                onSelectCountry={setPreferredCountry}
-                onToggleRememberCountry={setRememberCountry}
               />
             }
           />
@@ -85,7 +73,6 @@ function AppShell() {
               <ToolsIndexPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={activeCountryProp}
               />
             }
           />
@@ -95,54 +82,26 @@ function AppShell() {
               <ToolDetailPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={preferredCountry}
               />
             }
           />
-          <Route
-            path="/categories"
-            element={<CategoriesIndexPage />}
-          />
+          <Route path="/categories" element={<CategoriesIndexPage />} />
           <Route
             path="/category/:slug"
             element={
               <CategoryPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={activeCountryProp}
               />
             }
           />
+          <Route path="/guides" element={<GuidesPage />} />
           <Route
-            path="/countries"
+            path="/guides/:slug"
             element={
-              <CountriesIndexPage
-                preferredCountry={activeCountryProp}
-                rememberCountry={rememberCountry}
-                onSelectCountry={setPreferredCountry}
-                onToggleRememberCountry={setRememberCountry}
-              />
-            }
-          />
-          <Route
-            path="/country/:slug"
-            element={
-              <CountryPage
+              <GuideDetailPage
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
-                preferredCountry={activeCountryProp}
-                onSelectAndRememberCountry={selectAndRememberCountry}
-              />
-            }
-          />
-          <Route
-            path="/country/:slug/:categorySlug"
-            element={
-              <CountryPage
-                isBookmarked={isBookmarked}
-                onToggleBookmark={toggleBookmark}
-                preferredCountry={activeCountryProp}
-                onSelectAndRememberCountry={selectAndRememberCountry}
               />
             }
           />
@@ -154,11 +113,11 @@ function AppShell() {
                 isBookmarked={isBookmarked}
                 onToggleBookmark={toggleBookmark}
                 onClearAll={clearBookmarks}
-                preferredCountry={activeCountryProp}
               />
             }
           />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

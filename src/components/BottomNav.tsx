@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Bookmark, Globe, Home, Layers, LayoutGrid } from 'lucide-react';
+import { Bookmark, BookOpen, Home, Layers, LayoutGrid } from 'lucide-react';
 
 interface BottomNavProps {
   bookmarksCount?: number;
@@ -10,7 +10,7 @@ export function BottomNav({ bookmarksCount = 0 }: BottomNavProps) {
     { to: '/', label: 'Home', icon: Home, end: true },
     { to: '/tools', label: 'Tools', icon: LayoutGrid, end: false },
     { to: '/categories', label: 'Categories', icon: Layers, end: false },
-    { to: '/countries', label: 'Countries', icon: Globe, end: false },
+    { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
     { to: '/saved', label: 'Saved', icon: Bookmark, end: false, badge: bookmarksCount },
   ];
 

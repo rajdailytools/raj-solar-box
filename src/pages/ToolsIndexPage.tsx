@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { getCategoryBySlug, getPublishedTools, TOOL_CATEGORIES } from '../data/tools';
-import { COUNTRIES, getCountryBySlug } from '../data/countries';
-import { CountryCode, SortOption, ToolType } from '../types';
+import { SortOption, ToolType } from '../types';
 import { useSeo } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolCard } from '../components/ToolCard';
@@ -11,18 +10,15 @@ import { ToolCard } from '../components/ToolCard';
 interface ToolsIndexPageProps {
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
-  preferredCountry?: CountryCode;
 }
 
 export function ToolsIndexPage({
   isBookmarked,
   onToggleBookmark,
-  preferredCountry,
 }: ToolsIndexPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [categorySlug, setCategorySlug] = useState(searchParams.get('category') || 'all');
-  const [countrySlug, setCountrySlug] = useState(searchParams.get('country') || 'all');
   const [toolType, setToolType] = useState<ToolType | 'all'>(
     (searchParams.get('type') as ToolType) || 'all'
   );
@@ -38,14 +34,13 @@ export function ToolsIndexPage({
   useSeo({
     title: `All ${allTools.length} Free Solar Energy Calculators & Tools | RajSolarBox`,
     description:
-      'Browse and filter all free solar energy calculators on RajSolarBox across 15 categories and 10 countries.',
+      'Browse and filter all free solar energy calculators on RajSolarBox across 15 specialized categories with international unit and currency support.',
     path: '/tools',
   });
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
     const catMeta = categorySlug !== 'all' ? getCategoryBySlug(categorySlug) : undefined;
-    const countryMeta = countrySlug !== 'all' ? getCountryBySlug(countrySlug) : undefined;
 
     let list = allTools.filter((t) => {
       if (catMeta) {
@@ -53,7 +48,6 @@ export function ToolsIndexPage({
           t.category === catMeta.id || (t.secondaryCategories?.includes(catMeta.id) ?? false);
         if (!matches) return false;
       }
-      if (countryMeta && !t.countries.includes(countryMeta.code)) return false;
       if (toolType !== 'all' && t.toolType !== toolType) return false;
       if (onlyPopular && !t.popular) return false;
       if (onlyRecent && !t.recentlyAdded) return false;
@@ -79,12 +73,11 @@ export function ToolsIndexPage({
       list = [...list].sort((a, b) => Number(!!b.recentlyAdded) - Number(!!a.recentlyAdded));
     }
     return list;
-  }, [allTools, query, categorySlug, countrySlug, toolType, onlyPopular, onlyRecent, sortBy]);
+  }, [allTools, query, categorySlug, toolType, onlyPopular, onlyRecent, sortBy]);
 
   const clearAll = () => {
     setQuery('');
     setCategorySlug('all');
-    setCountrySlug('all');
     setToolType('all');
     setOnlyPopular(false);
     setOnlyRecent(false);
@@ -94,7 +87,6 @@ export function ToolsIndexPage({
 
   const activeFilters =
     (categorySlug !== 'all' ? 1 : 0) +
-    (countrySlug !== 'all' ? 1 : 0) +
     (toolType !== 'all' ? 1 : 0) +
     (onlyPopular ? 1 : 0) +
     (onlyRecent ? 1 : 0);
@@ -105,7 +97,7 @@ export function ToolsIndexPage({
 
       <div className="rounded-3xl bg-gradient-to-br from-[#073B5C] via-[#06528A] to-[#0878D1] p-6 sm:p-8 text-white shadow-xl">
         <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFC928] mb-2">
-          {allTools.length} Free Calculators · 15 Categories · 10 Countries
+          {allTools.length} Free Calculators · 15 Categories · 9 Currencies
         </p>
         <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
           All Solar Energy Calculators &amp; Tools
@@ -157,7 +149,7 @@ export function ToolsIndexPage({
 
         {filterOpen && (
           <div className="rounded-2xl bg-white dark:bg-[#0D2038] border border-[#D5E4F5] dark:border-[#1B3656] p-4 sm:p-5 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <select
                 value={categorySlug}
                 onChange={(e) => setCategorySlug(e.target.value)}
@@ -168,20 +160,6 @@ export function ToolsIndexPage({
                 {TOOL_CATEGORIES.map((c) => (
                   <option key={c.slug} value={c.slug}>
                     {c.label}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={countrySlug}
-                onChange={(e) => setCountrySlug(e.target.value)}
-                aria-label="Filter by country"
-                className="h-10 px-3 rounded-xl border border-[#D5E4F5] dark:border-[#1B3656] bg-[#F3F7FF] dark:bg-[#071426] text-sm font-medium"
-              >
-                <option value="all">All 10 Countries</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.flag} {c.name} ({c.currency})
                   </option>
                 ))}
               </select>
@@ -272,7 +250,6 @@ export function ToolsIndexPage({
               tool={tool}
               bookmarked={isBookmarked(tool.slug)}
               onToggleBookmark={onToggleBookmark}
-              countryCode={preferredCountry}
             />
           ))}
         </div>

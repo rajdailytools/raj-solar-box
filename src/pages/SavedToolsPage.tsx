@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, Trash2 } from 'lucide-react';
 import { getPublishedTools } from '../data/tools';
-import { CountryCode } from '../types';
 import { useSeo } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolCard } from '../components/ToolCard';
@@ -11,7 +10,6 @@ interface SavedToolsPageProps {
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
   onClearAll?: () => void;
-  preferredCountry?: CountryCode;
 }
 
 export function SavedToolsPage({
@@ -19,7 +17,6 @@ export function SavedToolsPage({
   isBookmarked,
   onToggleBookmark,
   onClearAll,
-  preferredCountry,
 }: SavedToolsPageProps) {
   useSeo({
     title: 'Saved Solar Tools | RajSolarBox',
@@ -93,7 +90,6 @@ export function SavedToolsPage({
               tool={tool}
               bookmarked={isBookmarked(tool.slug)}
               onToggleBookmark={onToggleBookmark}
-              countryCode={preferredCountry}
             />
           ))}
         </div>

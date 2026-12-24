@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark } from 'lucide-react';
-import { CountryCode, SolarToolDefinition } from '../types';
+import { SolarToolDefinition } from '../types';
 import { ToolIcon } from './ToolIcon';
 
 interface ToolCardProps {
   tool: SolarToolDefinition;
   bookmarked: boolean;
   onToggleBookmark: (slug: string) => void;
-  countryCode?: CountryCode;
 }
 
 const SECTION_ACCENTS: Record<SolarToolDefinition['sectionGroup'], string> = {
@@ -21,11 +20,8 @@ export function ToolCard({
   tool,
   bookmarked,
   onToggleBookmark,
-  countryCode,
 }: ToolCardProps) {
-  const href = countryCode
-    ? `${tool.canonicalPath}?country=${countryCode}`
-    : tool.canonicalPath;
+  const href = tool.canonicalPath;
 
   const iconClasses = SECTION_ACCENTS[tool.sectionGroup] || SECTION_ACCENTS.sizing;
 

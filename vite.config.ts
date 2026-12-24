@@ -4,10 +4,10 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 import { getPublishedTools, TOOL_CATEGORIES } from './src/data/tools';
-import { COUNTRIES } from './src/data/countries';
+import { SOLAR_GUIDES } from './src/data/guides';
 
 function buildSitemapXml(): string {
-  const siteUrl = 'https://rajsolarbox.online';
+  const siteUrl = 'https://www.rajsolarbox.online';
   const today = new Date().toISOString().split('T')[0];
   const publishedTools = getPublishedTools();
 
@@ -15,19 +15,8 @@ function buildSitemapXml(): string {
     { loc: `${siteUrl}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${siteUrl}/tools`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${siteUrl}/categories`, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${siteUrl}/countries`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${siteUrl}/guides`, priority: '0.9', changefreq: 'weekly' },
   ];
-
-  COUNTRIES.forEach((country) => {
-    const hasTools = publishedTools.some((t) => t.countries.includes(country.code));
-    if (hasTools) {
-      urls.push({
-        loc: `${siteUrl}/country/${country.slug}`,
-        priority: '0.85',
-        changefreq: 'weekly',
-      });
-    }
-  });
 
   TOOL_CATEGORIES.forEach((cat) => {
     const hasTools = publishedTools.some(
@@ -50,12 +39,20 @@ function buildSitemapXml(): string {
     });
   });
 
-  ['/about', '/contact', '/privacy-policy', '/terms-and-conditions', '/disclaimer'].forEach(
+  SOLAR_GUIDES.forEach((guide) => {
+    urls.push({
+      loc: `${siteUrl}/guides/${guide.slug}`,
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  });
+
+  ['/about', '/about-founder', '/contact', '/privacy-policy', '/terms-and-conditions', '/disclaimer'].forEach(
     (trustPath) => {
       urls.push({
         loc: `${siteUrl}${trustPath}`,
-        priority: '0.5',
-        changefreq: 'yearly',
+        priority: trustPath === '/about-founder' ? '0.7' : '0.5',
+        changefreq: trustPath === '/about-founder' ? 'monthly' : 'yearly',
       });
     }
   );

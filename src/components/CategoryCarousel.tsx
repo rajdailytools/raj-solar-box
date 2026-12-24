@@ -6,7 +6,6 @@ import { CategoryArt } from './CategoryArt';
 
 interface CategoryCarouselProps {
   categories: CategoryMetadata[];
-  countrySlug?: string;
   activeCategorySlug?: string;
   onSelectCategory?: (slug: string) => void;
   title?: string;
@@ -16,7 +15,6 @@ interface CategoryCarouselProps {
 
 export function CategoryCarousel({
   categories,
-  countrySlug,
   activeCategorySlug,
   onSelectCategory,
   title = 'Popular Solar Categories',
@@ -79,8 +77,7 @@ export function CategoryCarousel({
     setActiveDot(pageIdx);
   };
 
-  const getCategoryUrl = (cat: CategoryMetadata) =>
-    countrySlug ? `/country/${countrySlug}/${cat.slug}` : `/category/${cat.slug}`;
+  const getCategoryUrl = (cat: CategoryMetadata) => `/category/${cat.slug}`;
 
   return (
     <section aria-label={title} className="relative">

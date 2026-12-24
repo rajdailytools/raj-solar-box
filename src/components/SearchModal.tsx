@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Globe, Layers, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Search, X } from 'lucide-react';
 import { getPublishedTools, TOOL_CATEGORIES } from '../data/tools';
-import { COUNTRIES } from '../data/countries';
+import { SOLAR_GUIDES } from '../data/guides';
 import { ToolIcon } from './ToolIcon';
 
 interface SearchModalProps {
@@ -40,7 +40,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       return {
         tools: tools.filter((t) => t.popular || t.featured).slice(0, 6),
         categories: TOOL_CATEGORIES.slice(0, 5),
-        countries: COUNTRIES.slice(0, 4),
+        guides: SOLAR_GUIDES.slice(0, 4),
       };
     }
 
@@ -65,9 +65,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       categories: TOOL_CATEGORIES.filter((c) =>
         [c.label, c.shortLabel, c.description].join(' ').toLowerCase().includes(q)
       ).slice(0, 5),
-      countries: COUNTRIES.filter((c) =>
-        [c.name, c.shortName, c.currency, c.slug].join(' ').toLowerCase().includes(q)
-      ).slice(0, 4),
+      guides: SOLAR_GUIDES.filter((g) =>
+        [g.title, g.shortTitle, g.category, g.excerpt].join(' ').toLowerCase().includes(q)
+      ).slice(0, 5),
     };
   }, [query, tools]);
 
@@ -75,7 +75,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const list: { href: string; label: string }[] = [];
     results.tools.forEach((t) => list.push({ href: t.canonicalPath, label: t.name }));
     results.categories.forEach((c) => list.push({ href: `/category/${c.slug}`, label: c.label }));
-    results.countries.forEach((c) => list.push({ href: `/country/${c.slug}`, label: c.name }));
+    results.guides.forEach((g) => list.push({ href: `/guides/${g.slug}`, label: g.title }));
     return list;
   }, [results]);
 
@@ -109,7 +109,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   if (!open) return null;
 
   const totalMatches =
-    results.tools.length + results.categories.length + results.countries.length;
+    results.tools.length + results.categories.length + results.guides.length;
 
   const goTo = (href: string) => {
     navigate(href);
@@ -137,7 +137,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search solar tools, calculators, categories or countries..."
+            placeholder="Search solar tools, calculators, categories or guides..."
             className="w-full bg-transparent text-sm sm:text-base text-[#102A43] dark:text-white placeholder:text-[#647E96] focus:outline-none"
           />
           {query && (
@@ -177,10 +177,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           {totalMatches === 0 ? (
             <div className="py-10 text-center space-y-2">
               <p className="font-display font-bold text-[#102A43] dark:text-white">
-                No matching solar tools found
+                No matching solar tools or guides found
               </p>
               <p className="text-sm text-[#526B82] dark:text-[#9CB8D4]">
-                Try searching for &ldquo;panel&rdquo;, &ldquo;battery&rdquo;, &ldquo;ROI&rdquo;, &ldquo;efficiency&rdquo;, or a country name.
+                Try searching for &ldquo;panel&rdquo;, &ldquo;battery&rdquo;, &ldquo;ROI&rdquo;, &ldquo;efficiency&rdquo;, or &ldquo;inverter&rdquo;.
               </p>
             </div>
           ) : (
@@ -255,29 +255,36 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 </div>
               )}
 
-              {results.countries.length > 0 && (
+              {results.guides.length > 0 && (
                 <div>
                   <p className="px-2 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#526B82] dark:text-[#8FB0CE]">
-                    Countries
+                    {query ? `Solar Energy Guides (${results.guides.length})` : 'Featured Solar Guides'}
                   </p>
-                  <div className="flex flex-wrap gap-2 px-1">
-                    {results.countries.map((c) => {
+                  <div className="space-y-1">
+                    {results.guides.map((guide) => {
                       runningIdx += 1;
                       const isActive = runningIdx === activeIndex;
                       return (
                         <button
-                          key={c.slug}
+                          key={guide.slug}
                           type="button"
-                          onClick={() => goTo(`/country/${c.slug}`)}
-                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
+                          onClick={() => goTo(`/guides/${guide.slug}`)}
+                          className={`w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl transition-colors cursor-pointer ${
                             isActive
-                              ? 'border-[#0878D1] bg-[#0878D1]/10 text-[#073B5C] dark:text-white'
-                              : 'border-[#D5E4F5] dark:border-[#1B3656] text-[#102A43] dark:text-[#DCE9F5] hover:border-[#0878D1]'
+                              ? 'bg-[#16A765]/12 dark:bg-[#16A765]/25'
+                              : 'hover:bg-[#F3F7FF] dark:hover:bg-[#132C4A]'
                           }`}
                         >
-                          <span>{c.flag}</span>
-                          <span>{c.shortName}</span>
-                          <Globe className="w-3.5 h-3.5 text-[#06B6D4]" />
+                          <BookOpen className="w-4 h-4 text-[#16A765] shrink-0" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold text-[#102A43] dark:text-white truncate">
+                              {guide.title}
+                            </span>
+                            <span className="block text-xs text-[#526B82] dark:text-[#8FB0CE] truncate">
+                              {guide.category} · {guide.readingTime}
+                            </span>
+                          </span>
+                          <ArrowRight className="w-4 h-4 text-[#16A765] shrink-0" />
                         </button>
                       );
                     })}

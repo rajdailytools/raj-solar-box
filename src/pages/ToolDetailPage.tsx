@@ -1,13 +1,13 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   Bookmark,
+  BookOpen,
   Calculator,
   Check,
   CheckCircle2,
   Copy,
-  ExternalLink,
   Info,
   ListChecks,
   Plus,
@@ -16,8 +16,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { getCategoryById, getPublishedTools, getToolBySlug } from '../data/tools';
-import { getCountryByCode } from '../data/countries';
-import { ApplianceRow, CalculationResult, CountryCode, SolarToolDefinition } from '../types';
+import { ApplianceRow, CalculationResult, SolarToolDefinition } from '../types';
 import { CalculatorValues, runSolarCalculation } from '../utils/solarCalculations';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolIcon } from '../components/ToolIcon';
@@ -34,7 +33,6 @@ import {
 interface ToolDetailPageProps {
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
-  preferredCountry: CountryCode | 'all';
 }
 
 const DEFAULT_APPLIANCES: ApplianceRow[] = [
@@ -57,18 +55,10 @@ const LATITUDE_PRESETS = [
   { label: 'Tokyo (35.7°)', lat: '35.7' },
 ];
 
-function buildInitialValues(
-  tool: SolarToolDefinition,
-  activeCountryCode?: CountryCode
-): CalculatorValues {
+function buildInitialValues(tool: SolarToolDefinition): CalculatorValues {
   const init: CalculatorValues = {};
-  const countryProfile = activeCountryCode ? getCountryByCode(activeCountryCode) : undefined;
   tool.inputs.forEach((field) => {
-    if (field.key === 'currency' && countryProfile) {
-      init[field.key] = countryProfile.currency;
-    } else {
-      init[field.key] = String(field.defaultValue);
-    }
+    init[field.key] = String(field.defaultValue);
   });
   return init;
 }
@@ -76,29 +66,18 @@ function buildInitialValues(
 export function ToolDetailPage({
   isBookmarked,
   onToggleBookmark,
-  preferredCountry,
 }: ToolDetailPageProps) {
   const { slug } = useParams<{ slug: string }>();
-  const [searchParams] = useSearchParams();
   const tool = slug ? getToolBySlug(slug) : undefined;
 
   if (!tool) {
     return <NotFoundPage />;
   }
 
-  const urlCountry = searchParams.get('country')?.toLowerCase() as CountryCode | undefined;
-  const resolvedCountry =
-    urlCountry && getCountryByCode(urlCountry)
-      ? urlCountry
-      : preferredCountry !== 'all'
-      ? preferredCountry
-      : undefined;
-
   return (
     <ToolCalculatorView
-      key={`${tool.slug}-${resolvedCountry || 'default'}`}
+      key={tool.slug}
       tool={tool}
-      activeCountry={resolvedCountry}
       bookmarked={isBookmarked(tool.slug)}
       isBookmarked={isBookmarked}
       onToggleBookmark={onToggleBookmark}
@@ -108,7 +87,6 @@ export function ToolDetailPage({
 
 interface ToolCalculatorViewProps {
   tool: SolarToolDefinition;
-  activeCountry?: CountryCode;
   bookmarked: boolean;
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
@@ -116,25 +94,18 @@ interface ToolCalculatorViewProps {
 
 function ToolCalculatorView({
   tool,
-  activeCountry,
   bookmarked,
   isBookmarked,
   onToggleBookmark,
 }: ToolCalculatorViewProps) {
-  const [values, setValues] = useState<CalculatorValues>(() =>
-    buildInitialValues(tool, activeCountry)
-  );
+  const [values, setValues] = useState<CalculatorValues>(() => buildInitialValues(tool));
   const [appliances, setAppliances] = useState<ApplianceRow[]>(() =>
     DEFAULT_APPLIANCES.map((row) => ({ ...row }))
   );
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [result, setResult] = useState<CalculationResult | null>(() => {
-    const initial = runSolarCalculation(
-      tool.slug,
-      buildInitialValues(tool, activeCountry),
-      DEFAULT_APPLIANCES
-    );
+    const initial = runSolarCalculation(tool.slug, buildInitialValues(tool), DEFAULT_APPLIANCES);
     return initial.result ?? null;
   });
 
@@ -143,7 +114,6 @@ function ToolCalculatorView({
   }, [tool.slug]);
 
   const categoryMeta = getCategoryById(tool.category);
-  const activeCountryProfile = activeCountry ? getCountryByCode(activeCountry) : undefined;
 
   useSeo({
     title: tool.metaTitle,
@@ -230,7 +200,7 @@ function ToolCalculatorView({
   };
 
   const handleReset = () => {
-    const fresh = buildInitialValues(tool, activeCountry);
+    const fresh = buildInitialValues(tool);
     const freshApps = DEFAULT_APPLIANCES.map((row) => ({ ...row }));
     setValues(fresh);
     setAppliances(freshApps);
@@ -313,15 +283,6 @@ function ToolCalculatorView({
                     <span>{tool.category}</span>
                     <span aria-hidden="true">&middot;</span>
                     <span>{tool.toolType}</span>
-                    {activeCountryProfile && (
-                      <>
-                        <span aria-hidden="true">&middot;</span>
-                        <span>
-                          {activeCountryProfile.flag} {activeCountryProfile.shortName} (
-                          {activeCountryProfile.currency})
-                        </span>
-                      </>
-                    )}
                   </div>
                   <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#102A43] dark:text-[#EFF6FF] tracking-tight mb-2">
                     {tool.name}
@@ -701,17 +662,13 @@ function ToolCalculatorView({
                   How to Use This Tool
                 </h2>
               </div>
-              {tool.infoGuideUrl && (
-                <a
-                  href={tool.infoGuideUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#073B5C] dark:text-[#38BDF8] hover:text-[#0878D1]"
-                >
-                  Learn how to use this solar calculator
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
+              <Link
+                to="/guides"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#073B5C] dark:text-[#38BDF8] hover:text-[#0878D1]"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Browse Solar Energy Guides
+              </Link>
             </div>
             <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] text-[#526B82] dark:text-[#9CB8D4]">
               {tool.howToUse.map((step) => (
@@ -827,7 +784,6 @@ function ToolCalculatorView({
                   tool={rel}
                   bookmarked={isBookmarked(rel.slug)}
                   onToggleBookmark={onToggleBookmark}
-                  countryCode={activeCountry}
                 />
               ))}
             </div>

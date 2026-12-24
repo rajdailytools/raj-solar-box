@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 
-export const SITE_URL = 'https://rajsolarbox.online';
+export const SITE_URL = 'https://www.rajsolarbox.online';
 export const SITE_NAME = 'RajSolarBox';
 
 export interface SeoConfig {
   title: string;
   description: string;
   path: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 

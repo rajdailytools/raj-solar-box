@@ -4,7 +4,9 @@ import {
   AlertTriangle,
   ArrowRight,
   BatteryCharging,
+  BookOpen,
   CheckCircle2,
+  Clock,
   Coins,
   Globe,
   Search,
@@ -15,11 +17,13 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { COUNTRIES } from '../data/countries';
 import { getPublishedTools, TOOL_CATEGORIES } from '../data/tools';
-import { CountryCode, ToolType } from '../types';
-import { useSeo } from '../utils/seo';
+import { SOLAR_GUIDES } from '../data/guides';
+import { PARENT_NETWORK } from '../data/network';
+import { ToolType } from '../types';
+import { SITE_URL, useSeo } from '../utils/seo';
 import { CategoryCarousel } from '../components/CategoryCarousel';
+import { NetworkSection } from '../components/NetworkSection';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { Adsterra300x250, AdsterraNativeBanner } from '../components/ads';
@@ -28,10 +32,6 @@ interface HomePageProps {
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
   bookmarksCount: number;
-  preferredCountry?: CountryCode;
-  rememberCountry: boolean;
-  onSelectCountry: (code: CountryCode) => void;
-  onToggleRememberCountry: (val: boolean) => void;
 }
 
 const HERO_HOUSE_IMAGE = '/src/assets/images/solar_rooftop_home_1796896616716.jpg';
@@ -75,38 +75,39 @@ const SUGGESTED_SEARCHES = [
 export function HomePage({
   isBookmarked,
   onToggleBookmark,
-  preferredCountry,
-  rememberCountry,
-  onSelectCountry,
-  onToggleRememberCountry,
 }: HomePageProps) {
   useSeo({
-    title: 'RajSolarBox – Free Solar Energy Calculators & Tools',
+    title: 'RajSolarBox – Free Solar Energy Calculators, Tools & Guides',
     description:
-      'Free international solar energy calculators and tools to estimate solar system size, panel output, battery backup, inverter rating, installation costs, savings and ROI across 10 countries.',
+      'Free solar energy calculators, planning tools and 20 educational guides to estimate solar system size, panel output, battery backup, inverter rating, installation costs, savings and ROI.',
     path: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'RajSolarBox',
-      url: 'https://rajsolarbox.online/',
+      url: `${SITE_URL}/`,
       description:
-        'Free international solar energy calculators and tools for system sizing, battery storage, costs, savings and ROI.',
+        'Free international solar energy calculators, tools, and educational guides for system sizing, battery storage, costs, savings and ROI.',
       publisher: {
         '@type': 'Organization',
-        name: 'RajToolBox Network',
-        founder: { '@type': 'Person', name: 'Raj Singh Sengar' },
+        name: PARENT_NETWORK.name,
+        url: PARENT_NETWORK.url,
+        founder: {
+          '@type': 'Person',
+          name: 'Raj Singh Sengar',
+          url: `${SITE_URL}/about-founder`,
+        },
       },
     },
   });
 
   const navigate = useNavigate();
   const allTools = useMemo(() => getPublishedTools(), []);
+  const featuredGuides = useMemo(() => SOLAR_GUIDES.slice(0, 6), []);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [filterCategory, setFilterCategory] = useState('all');
-  const [filterCountry, setFilterCountry] = useState<string>('all');
   const [filterType, setFilterType] = useState<ToolType | 'all'>('all');
   const searchBoxRef = useRef<HTMLDivElement>(null);
 
@@ -164,7 +165,6 @@ export function HomePage({
     const params = new URLSearchParams();
     if (searchQuery.trim()) params.set('q', searchQuery.trim());
     if (filterCategory !== 'all') params.set('category', filterCategory);
-    if (filterCountry !== 'all') params.set('country', filterCountry);
     if (filterType !== 'all') params.set('type', filterType);
     const qs = params.toString();
     navigate(qs ? `/tools?${qs}` : '/tools');
@@ -181,7 +181,6 @@ export function HomePage({
 
   const activeFilterCount =
     (filterCategory !== 'all' ? 1 : 0) +
-    (filterCountry !== 'all' ? 1 : 0) +
     (filterType !== 'all' ? 1 : 0);
 
   return (
@@ -230,7 +229,7 @@ export function HomePage({
             </h1>
             <p className="mt-3.5 text-sm sm:text-base text-[#DCEEFF] leading-relaxed max-w-lg">
               Plan your solar system, estimate costs, calculate savings and optimize solar
-              performance with powerful free tools across 10 countries.
+              performance with practical guides and international unit &amp; currency support.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -242,11 +241,11 @@ export function HomePage({
                 <ArrowRight className="w-4 h-4 stroke-[2.6]" />
               </Link>
               <Link
-                to="/countries"
+                to="/guides"
                 className="hidden sm:inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/12 hover:bg-white/20 text-white border border-white/25 text-sm font-bold backdrop-blur-xs transition-colors"
               >
-                <Globe className="w-4 h-4 text-[#38BDF8]" />
-                10 Countries
+                <BookOpen className="w-4 h-4 text-[#38BDF8]" />
+                Browse Solar Guides
               </Link>
             </div>
           </div>
@@ -395,7 +394,7 @@ export function HomePage({
         {/* Collapsible Filter Panel */}
         {filterOpen && (
           <div className="mt-3 rounded-2xl bg-white dark:bg-[#0D2038] border border-[#D5E4F5] dark:border-[#1B3656] p-4 sm:p-5 shadow-xl animate-fade-up">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block space-y-1">
                 <span className="text-xs font-bold text-[#526B82] dark:text-[#8FB0CE]">Category</span>
                 <select
@@ -407,22 +406,6 @@ export function HomePage({
                   {TOOL_CATEGORIES.map((c) => (
                     <option key={c.slug} value={c.slug}>
                       {c.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#526B82] dark:text-[#8FB0CE]">Country</span>
-                <select
-                  value={filterCountry}
-                  onChange={(e) => setFilterCountry(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-[#D5E4F5] dark:border-[#1B3656] bg-[#F3F7FF] dark:bg-[#071426] text-sm font-medium text-[#102A43] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
-                >
-                  <option value="all">All 10 Countries</option>
-                  {COUNTRIES.map((c) => (
-                    <option key={c.code} value={c.slug}>
-                      {c.flag} {c.name} ({c.currency})
                     </option>
                   ))}
                 </select>
@@ -449,7 +432,6 @@ export function HomePage({
                 type="button"
                 onClick={() => {
                   setFilterCategory('all');
-                  setFilterCountry('all');
                   setFilterType('all');
                   setSearchQuery('');
                 }}
@@ -502,7 +484,6 @@ export function HomePage({
               tool={tool}
               bookmarked={isBookmarked(tool.slug)}
               onToggleBookmark={onToggleBookmark}
-              countryCode={preferredCountry}
             />
           ))}
         </div>
@@ -511,61 +492,61 @@ export function HomePage({
       {/* Ad Placement cleanly separated from interactive hero/search/calculator controls */}
       <AdsterraNativeBanner />
 
-      {/* 8. INTERNATIONAL COUNTRIES SECTION (10 Countries) */}
-      <section aria-labelledby="countries-heading">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
+      {/* 8. SOLAR ENERGY GUIDES PREVIEW */}
+      <section aria-labelledby="guides-preview-heading">
+        <div className="flex items-center justify-between gap-3 mb-4 px-1">
           <h2
-            id="countries-heading"
+            id="guides-preview-heading"
             className="flex items-center gap-2.5 font-display text-lg sm:text-2xl font-extrabold text-[#102A43] dark:text-white tracking-tight"
           >
             <span className="inline-block w-1.5 h-6 rounded-full bg-gradient-to-b from-[#16A765] to-[#06B6D4]" aria-hidden="true" />
-            International Countries
+            Solar Energy Guides
           </h2>
-          <div className="flex items-center gap-4">
-            <label className="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-[#526B82] dark:text-[#9CB8D4] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={rememberCountry}
-                onChange={(e) => onToggleRememberCountry(e.target.checked)}
-                className="accent-[#0878D1] rounded"
-              />
-              Remember my country
-            </label>
-            <Link
-              to="/countries"
-              className="text-xs sm:text-sm font-bold text-[#7C3AED] hover:text-[#0878D1] dark:text-[#A78BFA] whitespace-nowrap"
-            >
-              View All →
-            </Link>
-          </div>
+          <Link
+            to="/guides"
+            className="text-xs sm:text-sm font-bold text-[#7C3AED] hover:text-[#0878D1] dark:text-[#A78BFA] whitespace-nowrap"
+          >
+            View All {SOLAR_GUIDES.length} Guides →
+          </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-          {COUNTRIES.map((country) => {
-            const isPreferred = preferredCountry === country.code;
-            return (
-              <Link
-                key={country.code}
-                to={`/country/${country.slug}`}
-                onClick={() => onSelectCountry(country.code)}
-                className={`group flex flex-col items-center text-center rounded-2xl p-4 bg-white dark:bg-[#0D2038] border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
-                  isPreferred
-                    ? 'border-[#0878D1] ring-2 ring-[#0878D1]/20'
-                    : 'border-[#D5E4F5] dark:border-[#1B3656] hover:border-[#0878D1]/60'
-                }`}
-              >
-                <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[#F3F7FF] to-[#E0F2FE] dark:from-[#071426] dark:to-[#132C4A] border-2 border-[#D5E4F5] dark:border-[#1E3E63] text-3xl shadow-sm mb-2.5 group-hover:scale-110 transition-transform">
-                  {country.flag}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {featuredGuides.map((guide) => (
+            <article
+              key={guide.slug}
+              className="group flex flex-col rounded-2xl bg-white dark:bg-[#0D2038] border border-[#D5E4F5] dark:border-[#1B3656] p-5 shadow-[0_8px_24px_-12px_rgba(7,59,92,0.14)] hover:shadow-[0_16px_34px_-10px_rgba(8,120,209,0.22)] hover:border-[#0878D1]/60 hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#16A765] dark:text-[#34D399]">
+                  {guide.category}
                 </span>
-                <span className="font-display text-sm font-bold text-[#102A43] dark:text-white group-hover:text-[#0878D1] dark:group-hover:text-[#FFC928] transition-colors">
-                  {country.shortName}
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#526B82] dark:text-[#8FB0CE]">
+                  <Clock className="w-3.5 h-3.5" />
+                  {guide.readingTime}
                 </span>
-                <span className="text-[11px] font-semibold text-[#526B82] dark:text-[#8FB0CE] mt-0.5">
-                  {country.currency} ({country.currencySymbol})
+              </div>
+              <h3 className="font-display text-base sm:text-[17px] font-bold text-[#102A43] dark:text-white leading-snug mb-2 group-hover:text-[#0878D1] dark:group-hover:text-[#FFC928] transition-colors">
+                <Link to={`/guides/${guide.slug}`} className="focus:outline-none">
+                  {guide.title}
+                </Link>
+              </h3>
+              <p className="text-sm text-[#526B82] dark:text-[#9CB8D4] leading-relaxed line-clamp-2 mb-4 flex-1">
+                {guide.excerpt}
+              </p>
+              <div className="pt-3 border-t border-[#E6EEF7] dark:border-[#17304D] flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#526B82] dark:text-[#8FB0CE]">
+                  Educational Guide
                 </span>
-              </Link>
-            );
-          })}
+                <Link
+                  to={`/guides/${guide.slug}`}
+                  className="inline-flex items-center gap-1 text-sm font-bold text-[#0878D1] dark:text-[#FFC928] group-hover:text-[#7C3AED] dark:group-hover:text-[#38BDF8] transition-colors whitespace-nowrap"
+                >
+                  Read Guide
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -593,7 +574,6 @@ export function HomePage({
               tool={tool}
               bookmarked={isBookmarked(tool.slug)}
               onToggleBookmark={onToggleBookmark}
-              countryCode={preferredCountry}
             />
           ))}
         </div>
@@ -624,7 +604,6 @@ export function HomePage({
                 tool={tool}
                 bookmarked={isBookmarked(tool.slug)}
                 onToggleBookmark={onToggleBookmark}
-                countryCode={preferredCountry}
               />
             ))}
           </div>
@@ -641,7 +620,7 @@ export function HomePage({
             Why Choose <span className="solar-gradient-text">RajSolarBox</span>?
           </h2>
           <p className="text-sm sm:text-base text-[#526B82] dark:text-[#9CB8D4] mt-1.5">
-            Built as a fast, focused, tools-only solar calculator platform under the RajToolBox Network.
+            A fast, transparent solar calculator and educational planning platform under the RajToolBox Network.
           </p>
         </div>
 
@@ -656,8 +635,8 @@ export function HomePage({
             {
               icon: Globe,
               color: 'text-[#0878D1] bg-[#0878D1]/10',
-              title: '10 Countries & 9 Currencies',
-              desc: 'Tailored voltage notes, irradiance guidance and currency formatting for global solar planning.',
+              title: 'International Units & 9 Currencies',
+              desc: 'Flexible currency options, metric & imperial inputs, and practical voltage guidance inside each calculator.',
             },
             {
               icon: CheckCircle2,
@@ -668,8 +647,8 @@ export function HomePage({
             {
               icon: ShieldCheck,
               color: 'text-[#D97706] bg-[#FFC928]/20',
-              title: '100% Tools-Only Focus',
-              desc: 'No cluttered blog feeds—just clean calculators. Read guides separately on RajSolarBox.info.',
+              title: `${SOLAR_GUIDES.length} Educational Guides`,
+              desc: 'Clear, beginner-friendly guides explaining solar sizing, equipment, safety, maintenance and ROI.',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -694,6 +673,9 @@ export function HomePage({
       <div className="flex justify-center">
         <Adsterra300x250 />
       </div>
+
+      {/* 12. EXPLORE THE RAJTOOLBOX NETWORK (ALL 26 WEBSITES) */}
+      <NetworkSection />
 
       {/* 12. FINANCIAL & CALCULATION DISCLAIMER */}
       <section

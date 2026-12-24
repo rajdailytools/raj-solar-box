@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { getCategoryBySlug, getToolsByCategory, TOOL_CATEGORIES } from '../data/tools';
-import { CountryCode, SortOption, ToolType } from '../types';
+import { SortOption, ToolType } from '../types';
 import { useSeo } from '../utils/seo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CategoryArt } from '../components/CategoryArt';
@@ -12,13 +12,11 @@ import { NotFoundPage } from './NotFoundPage';
 interface CategoryPageProps {
   isBookmarked: (slug: string) => boolean;
   onToggleBookmark: (slug: string) => void;
-  preferredCountry?: CountryCode;
 }
 
 export function CategoryPage({
   isBookmarked,
   onToggleBookmark,
-  preferredCountry,
 }: CategoryPageProps) {
   const { slug } = useParams<{ slug: string }>();
   const category = slug ? getCategoryBySlug(slug) : undefined;
@@ -210,7 +208,6 @@ export function CategoryPage({
               tool={tool}
               bookmarked={isBookmarked(tool.slug)}
               onToggleBookmark={onToggleBookmark}
-              countryCode={preferredCountry}
             />
           ))}
         </div>
